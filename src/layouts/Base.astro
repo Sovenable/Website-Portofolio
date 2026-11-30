@@ -19,6 +19,11 @@ const { title, description } = Astro.props;
     <meta name="description" content={description} />
     <script is:inline>
       document.documentElement.classList.add('js');
+      // Pengaman: kalau skrip reveal tidak pernah jalan, konten tidak dibiarkan tersembunyi.
+      window.setTimeout(function () {
+        var root = document.documentElement;
+        if (!root.dataset.revealInit) root.setAttribute('data-reveal-off', '');
+      }, 4000);
     </script>
   </head>
   <body>
@@ -27,5 +32,9 @@ const { title, description } = Astro.props;
     <main id="main">
       <slot />
     </main>
+    <script>
+      import { initReveal } from '../scripts/reveal';
+      initReveal();
+    </script>
   </body>
 </html>

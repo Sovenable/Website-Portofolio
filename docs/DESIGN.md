@@ -138,7 +138,7 @@ Teknik: CSS transition untuk gerak antarmuka. GSAP + ScrollTrigger hanya untuk p
 | Fade isi carousel, fade detail timeline | 150–200 ms | |
 | Panel burger | 200 ms | meluncur dari kanan, ease-out masuk / ease-in keluar |
 | Kipas folder | 300 ms | hanya di perangkat dengan hover |
-| Reveal section saat scroll | 300 ms | geser naik tipis plus fade, sekali saja |
+| Reveal section saat scroll | 500 ms | **pengecualian tercatat** (token 300 ms terlalu cepat: tidak terlihat saat scroll normal). Geser naik 24 px plus fade dengan kurva lembut `--ease-reveal`, sekali saja, dipicu saat bagian atas blok sudah 15% di dalam layar. Dipasang di blok `[data-reveal]` (isi About, timeline, strip skill, judul/folder/carousel Portofolio, isi Contact), bukan di hero. CSS transition plus listener scroll (bukan GSAP). Tersembunyi hanya saat JS aktif, skrip berjalan (pengaman 4 detik di Base.astro), dan gerak tidak dikurangi. |
 | **Animasi pembuka hero** | 600–700 ms per lapis, total sekitar 1,5 detik | **pengecualian tercatat:** satu-satunya gerak "wow", jalan sekali per muat halaman |
 
 Aturan:
@@ -147,6 +147,7 @@ Aturan:
 - Masuk memakai ease-out, keluar ease-in. Tidak ada pantulan atau overshoot. Tidak ada animasi berulang tanpa henti.
 - Parallax hero: cahaya latar paling pelan (0,3×), nama pelan (0,6×), foto dan teks normal (1×). Di mobile dibuat lebih halus atau dimatikan.
 - **Mode "kurangi gerakan" (`prefers-reduced-motion: reduce`):** parallax mati, kipas folder dimatikan (kartu tampil statis), animasi pembuka diganti fade ≤150 ms atau langsung tampil, reveal scroll dimatikan.
+- Menu aktif mengikuti scroll: link section yang sedang dibaca diberi `aria-current="true"` (garis acuan di 40% tinggi layar; di paling bawah halaman, Contact aktif). Tampilannya isi biru, bukan gerak.
 - Makna tidak pernah hanya lewat gerak: menu aktif pakai warna dan isi, item timeline terpilih pakai garis biru dan ikon, folder terpilih pakai garis tepi dan `aria-pressed`.
 - Efek hover hanya di dalam `@media (hover: hover)`. Setiap aksi utama bisa dilakukan tanpa hover.
 

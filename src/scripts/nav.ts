@@ -67,3 +67,47 @@ export function initNav(): void {
     if (e.matches) close(false);
   });
 }
+
+const SECTION_IDS = ['home', 'about', 'portfolio', 'contact'];
+
+/**
+ * Menandai link menu untuk section yang sedang dibaca dengan aria-current="true".
+ * Garis acuan di 40% tinggi layar; di paling bawah halaman, section terakhir
+ * (Contact) dianggap aktif walau pendek. Tanpa section (halaman detail project)
+ * tidak melakukan apa pun.
+ */
+export function initNavActive(): void {
+  const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+    (el): el is HTMLElement => el !== null,
+  );
+  if (sections.length === 0) return;
+
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-link[href]'));
+  let queued = false;
+
+  function update(): void {
+    queued = false;
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const line = window.innerHeight * 0.4;
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= line) current = section;
+    }
+    if (atBottom) current = sections[sections.length - 1];
+
+    for (const a of links) {
+      if (a.getAttribute('href')!.endsWith(`#${current.id}`)) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+  }
+
+  function schedule(): void {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(update);
+  }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  update();
+}

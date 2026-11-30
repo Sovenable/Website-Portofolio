@@ -9,14 +9,14 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 ---
 
 <section id="portfolio" class="pf" aria-labelledby="portfolio-title">
-  <h2 id="portfolio-title" class="pf__title">Portofolio</h2>
+  <h2 id="portfolio-title" class="pf__title" data-reveal>Portofolio</h2>
 
-  <div class="pf__folders" data-folders role="group" aria-label="Pilih isi portofolio">
+  <div class="pf__folders" data-folders data-reveal role="group" aria-label="Pilih isi portofolio">
     <FolderCard name="projects" label="Projects" count={projects.length} previews={projects.map((p) => ({ title: p.data.title, thumbnail: p.data.thumbnail }))} selected />
     <FolderCard name="certificates" label="Certificates" count={certificates.length} previews={certificates.map((c) => ({ title: c.name, thumbnail: c.thumbnail }))} />
   </div>
 
-  <div class="pf__carousel" data-carousel>
+  <div class="pf__carousel" data-carousel data-reveal>
     <div class="pf__panel" id="panel-projects" data-panel="projects" data-active="true" role="group" aria-labelledby="folder-projects">
       <p class="pf__panel-title">Projects</p>
       <ul class="pf__track pf__track--projects" data-track tabindex="0" aria-label="Daftar project, geser untuk melihat semua">

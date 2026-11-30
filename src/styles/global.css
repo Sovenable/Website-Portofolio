@@ -32,6 +32,7 @@
   --dur-300: 300ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-reveal: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
   /* Tinggi navbar yang menempel; dipakai agar judul section tidak tertutup. */
   --nav-h: 76px;
@@ -104,6 +105,26 @@ body::before {
 body::after {
   right: 4vw;
   top: 6rem;
+}
+
+/* Reveal saat scroll (DESIGN.md bagian 6): fade 500 ms plus naik 24 px, sekali
+   saja. Kurva lembut (--ease-reveal), bukan --ease-out: kurva itu sudah 80%
+   selesai di 20% waktu pertama, sehingga fade 300 ms hampir tidak terlihat
+   saat scroll normal. Tersembunyi hanya bila JavaScript aktif (kelas "js"), skrip reveal
+   benar-benar berjalan (data-reveal-off dipasang pengaman di Base.astro kalau
+   tidak), dan pengunjung tidak meminta "kurangi gerakan". Selain itu semuanya
+   tampil apa adanya. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    transition:
+      opacity 500ms var(--ease-reveal),
+      transform 500ms var(--ease-reveal);
+  }
+
+  html.js:not([data-reveal-off]) [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
 }
 
 h1,
