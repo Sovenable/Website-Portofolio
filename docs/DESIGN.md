@@ -114,6 +114,7 @@ Semua nilai di bagian ini adalah [default].
 - Desktop: kartu sudah mengintip dari saku sejak awal; saat disorot atau difokus keyboard, 3 kartu naik dan menyebar seperti kipas (300 ms), seperti di referensi. Hanya di perangkat yang punya hover; mati di mode "kurangi gerakan".
 - Mobile: kartu mengintip sejak awal (bentuk saja, tanpa teks), satu ketukan membuka. Carousel digeser dengan jari.
 - **Kartu project:** thumbnail, nama, satu kalimat masalah, peran, tombol "Lihat detail". Klik membuka halaman detail sendiri (`/projects/...`), bukan pop-up.
+- Kartu yang mengintip di folder Projects berisi thumbnail project (dekoratif, `alt=""`) dengan lapisan gelap tipis di bagian atas supaya nama terbaca. Di desktop kartu naik 60–70px saat hover sehingga gambarnya terbuka sekitar 100px; di HP hanya jalur sempit yang terlihat. Folder Certificates tanpa gambar.
 - **Kartu sertifikat:** nama program, progres (mis. 6 dari 8 kursus), batang progres, tombol "Verifikasi". Satu kartu per program.
 - Tidak ada pop-up dan tidak ada modal bertumpuk.
 

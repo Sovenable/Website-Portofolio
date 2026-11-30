@@ -1,13 +1,23 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
 // Folder dengan panel belakang (telinga di kanan) dan saku depan kaca (telinga di
-// kiri). Tiga kartu kecil berisi nama isi folder mengintip dari saku; saat folder
-// disorot kartu itu naik dan menyebar. Pola folder dari referensi, kodenya baru.
+// kiri). Tiga kartu kecil berisi nama isi folder (dan gambar bila ada) mengintip
+// dari saku; saat folder disorot kartu itu naik dan menyebar. Pola folder dari
+// referensi, kodenya baru.
+interface Preview {
+  title: string;
+  /** Gambar dekoratif di badan kartu; tanpa gambar, kartu hanya berisi nama. */
+  thumbnail?: ImageMetadata;
+}
+
 interface Props {
   name: string;
   label: string;
   count: number;
-  /** Nama isi folder untuk kartu yang mengintip (maksimal 3). */
-  previews: string[];
+  /** Isi folder untuk kartu yang mengintip (maksimal 3). */
+  previews: Preview[];
   selected?: boolean;
 }
 
@@ -25,8 +35,9 @@ const { name, label, count, previews, selected = false } = Astro.props;
   <span class="folder__body">
     <span class="folder__back" aria-hidden="true"></span>
     <span class="folder__peeks" aria-hidden="true">
-      {previews.slice(0, 3).map((title) => (
-        <span class="folder__peek" data-role="peek">
+      {previews.slice(0, 3).map(({ title, thumbnail }) => (
+        <span class="folder__peek" data-role="peek" data-has-img={thumbnail ? 'true' : 'false'}>
+          {thumbnail && <Image class="folder__peek-img" src={thumbnail} alt="" width={640} loading="lazy" />}
           <span class="folder__peek-title">{title}</span>
         </span>
       ))}
@@ -154,7 +165,34 @@ const { name, label, count, previews, selected = false } = Astro.props;
   }
 
   .folder__peek-title {
+    position: relative;
+    z-index: 2;
     display: none;
+  }
+
+  /* Kartu dengan gambar: gambar memenuhi badan kartu (bagian atasnya yang
+     tampil), lapisan gelap tipis di atasnya menjaga nama tetap terbaca. */
+  .folder__peek-img {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .folder__peek[data-has-img='true'] {
+    color: var(--color-text);
+  }
+
+  .folder__peek[data-has-img='true']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    /* HP: nama disembunyikan, jadi lapisan tipis saja. */
+    background: linear-gradient(to bottom, rgb(11 16 32 / 0.3) 0, rgb(11 16 32 / 0.05) 100%);
   }
 
   /* ---------- Saku depan (kaca), telinga di kiri ---------- */
@@ -247,7 +285,7 @@ const { name, label, count, previews, selected = false } = Astro.props;
     .folder {
       --fan: 72px;
       --pocket: 66%;
-      --lift-step: 14px;
+      --lift-step: 20px;
     }
 
     .folder__front {
@@ -270,6 +308,11 @@ const { name, label, count, previews, selected = false } = Astro.props;
       display: block;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    /* Nama terlihat: bagian atas kartu digelapkan supaya terbaca di atas gambar terang. */
+    .folder__peek[data-has-img='true']::after {
+      background: linear-gradient(to bottom, rgb(11 16 32 / 0.82) 0, rgb(11 16 32 / 0.6) 34px, rgb(11 16 32 / 0.08) 100%);
     }
 
     .folder__badge {
