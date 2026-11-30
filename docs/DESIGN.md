@@ -93,7 +93,7 @@ Semua nilai di bagian ini adalah [default].
 - Foto: 8.jpg dipotong dari latar putih. Teks alternatif jelas. Nama, peran, dan tombol harus terlihat tanpa scroll di 375px dan 1280px.
 
 **About**
-- Teks perkenalan dan foto 16.jpg. Di bawahnya timeline dua kolom, lalu strip Skill dan Tools.
+- Teks perkenalan dan foto 16.jpg versi tanpa latar (16-cutout.png). Di bawahnya timeline dua kolom, lalu strip Skill dan Tools.
 - **Timeline:** kolom kiri Pendidikan (pendek, diam). Kolom kanan Pengalaman, tinggi tetap dan di-scroll sendiri di desktop, dengan pudar tipis di tepi atas dan bawah. Kelompok bertanda kecil MAGANG lalu ORGANISASI, terbaru di atas. [Fakhri]
 - **Bentuk tiap item** (sesuai wireframe desktop Fakhri, 30 Nov 2026) [Fakhri]:
   - Lingkaran bernomor di garis vertikal (1, 2, 3 berurutan per grup), logo di bingkai terang, **judul = nama tempat atau organisasi**, baris kecil di bawahnya = jabatan atau program, lencana tahun di kanan.
@@ -164,7 +164,7 @@ Aturan lintas lebar:
 
 ## 8. Aset dan performa
 
-- Foto: 8.jpg (hero, dipotong dari latar putih), 16.jpg (About), 10.jpg (cadangan). Hapus data EXIF termasuk lokasi sebelum dipublikasikan. Kompres ke WebP atau AVIF, sediakan ukuran berbeda untuk mobile dan desktop. Semua gambar punya teks alternatif.
+- Foto: 8.jpg (hero, dipotong dari latar putih), 16.jpg (About, juga dipotong dari latarnya), 10.jpg (cadangan). Hapus data EXIF termasuk lokasi sebelum dipublikasikan. Kompres ke WebP atau AVIF, sediakan ukuran berbeda untuk mobile dan desktop. Semua gambar punya teks alternatif.
 - Logo timeline: enam logo (ITERA, SMAN 4 Bukittinggi, Moratelindo, KM ITERA, IKM, HMIF) sudah diterima dari Fakhri (30 Nov 2026), berlatar putih, dipasang di bingkai terang. Detail pemrosesan di CONTENT.md.
 - Thumbnail project: belum ada (isi dari Fakhri).
 - Target: Lighthouse mobile ≥ 90. Tidak ada blur berat, tidak ada video latar, gambar di bawah layar pertama dimuat malas.

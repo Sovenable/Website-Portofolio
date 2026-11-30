@@ -165,7 +165,7 @@ test('tidak ada gambar di dist yang memuat EXIF', ...)  // sharp(file).metadata(
 
 ### Task 3: About, timeline, dan strip skill
 
-**Prasyarat (Fakhri):** foto 16.jpg di `aset-asli/`; enam logo (HMIF.jpg, IKM.png, ITERA.png, KM_itera.jpg, MORATELINDO.jpg, SMA_4.jpg) di `aset-asli/logos/`.
+**Prasyarat (Fakhri):** `16-cutout.png` (16.jpg tanpa latar, PNG transparan) di `aset-asli/`; enam logo (HMIF.jpg, IKM.png, ITERA.png, KM_itera.jpg, MORATELINDO.jpg, SMA_4.jpg) di `aset-asli/logos/`.
 
 **Files:**
 - Create: `src/components/About.astro`, `src/components/Timeline.astro`, `src/data/timeline.ts`, `src/data/skills.ts`, `src/assets/about.webp`, `src/assets/logos/*.webp`
@@ -192,7 +192,7 @@ test('semua logo punya alt dan naturalWidth > 0', ...)
 test('tag "UI/UX" pada KM ITERA ada dan tidak melebihi lebar kolom di 768 dan 1280', ...)
 ```
 - [ ] **Step 2:** Jalankan tes. Harapan: GAGAL.
-- [ ] **Step 3: Proses gambar:** `about.webp` dari 16.jpg; logo ke `src/assets/logos/` (HMIF dan IKM `circle: true`; ITERA, KM ITERA, SMAN 4 `trim: true`; semua ukuran ≥ 96 px untuk tampil 48 px).
+- [ ] **Step 3: Proses gambar:** `about.webp` dari `16-cutout.png` (`trim: true`, WebP beralfa); logo ke `src/assets/logos/` (HMIF dan IKM `circle: true`; ITERA, KM ITERA, SMAN 4 `trim: true`; semua ukuran ≥ 96 px untuk tampil 48 px).
 - [ ] **Step 3b:** Tulis `timeline.ts` dan `skills.ts` dari CONTENT.md, kata demi kata.
 - [ ] **Step 4: Implementasikan `About.astro` + `Timeline.astro`** sesuai DESIGN.md (logo di bingkai putih 40–48 px, judul nama tempat, jabatan di bawahnya, lencana tahun, tag di samping tahun bila muat, garis biru pada item terbuka).
 - [ ] **Step 5:** Jalankan tes. Harapan: LULUS. Cek manual 375/768/1280 dan HP.

@@ -20,7 +20,7 @@ Tanda [BELUM] = belum diisi, jangan ditebak.
 ### Foto (3 foto wisuda dari Fakhri; nama file asli 10.jpg, 8.jpg, 16.jpg)
 Peran (disetujui Fakhri):
 - 8.jpg (topi toga, menoleh ke kiri, latar tembok putih) → hero
-- 16.jpg (close-up dengan medali ITERA, latar hijau) → About
+- 16.jpg (close-up dengan medali ITERA, latar hijau) → About, dipakai versi tanpa latar (16-cutout.png) supaya menyatu dengan latar gelap seperti hero [Fakhri, 30 Nov 2026]
 - 10.jpg (berdiri formal, latar gelap) → cadangan
 Aturan: buang metadata EXIF (termasuk GPS) sebelum dipublish; kompres ke format web ringan (WebP/AVIF); hero butuh versi potongan tanpa latar untuk parallax. File foto asli (dengan EXIF) tidak boleh masuk repo; hanya hasil proses.
 
@@ -106,7 +106,7 @@ Enam logo diterima dari Fakhri pada 30 Nov 2026: HMIF.jpg, IKM.png, ITERA.png, K
 ## Skill & Tools (dari versi PPT, diperiksa ulang nanti)
 - Tools: Figma (utama), Maze (usability testing), Canva (desain grafis dasar)
 - Riset: wawancara, persona, user journey map, design thinking
-- Desain: wireframing, prototyping, UI/visual design, interaction design
+- Desain: wireframing, prototyping, UI components, UI/visual design, interaction design
 - Evaluasi: usability testing, analisis feedback
 - Teknis: HTML & CSS dasar
 

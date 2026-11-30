@@ -12,10 +12,12 @@ import sharp from 'sharp';
 /**
  * @param {string} input   path gambar sumber
  * @param {string} output  path hasil
- * @param {{ width: number, format: 'webp' | 'avif' | 'png', circle?: boolean, trim?: boolean }} opts
+ * @param {{ width: number, format: 'webp' | 'avif' | 'png', circle?: boolean, circleScale?: number, trim?: boolean }} opts
+ *   circleScale (0–1, bawaan 1): ukuran lingkaran relatif terhadap sisi, dipakai untuk
+ *   membuang pinggiran sudut logo (mis. 0.98).
  */
 export async function processImage(input, output, opts) {
-  const { width, format, circle = false, trim = false } = opts;
+  const { width, format, circle = false, circleScale = 1, trim = false } = opts;
 
   // rotate() menerapkan orientasi EXIF ke piksel, karena EXIF dibuang di akhir.
   let pipeline = sharp(input).rotate();
@@ -40,7 +42,7 @@ export async function processImage(input, output, opts) {
       .toBuffer();
     const mask = Buffer.from(
       `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">` +
-        `<circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}" fill="#fff"/></svg>`,
+        `<circle cx="${size / 2}" cy="${size / 2}" r="${(size / 2) * circleScale}" fill="#fff"/></svg>`,
     );
     pipeline = sharp(square).ensureAlpha().composite([{ input: mask, blend: 'dest-in' }]);
   }
@@ -54,13 +56,33 @@ export async function processImage(input, output, opts) {
   await pipeline.toFile(output);
 }
 
-// Daftar pekerjaan. Task berikutnya menambah entri (foto About, logo).
+// Daftar pekerjaan. Task berikutnya menambah entri (thumbnail project, dst.).
+// Logo: ditampilkan 40–48 px di bingkai putih, jadi lebar 192 px cukup untuk layar 2x–4x.
+// HMIF dan IKM dipotong bulat sedikit di dalam tepi (0.98) supaya sudut hitam/putih
+// file aslinya tidak menyisakan pinggiran.
+const logo = (file, name, opts) => ({
+  input: `aset-asli/logos/${file}`,
+  output: `src/assets/logos/${name}.webp`,
+  opts: { width: 192, format: 'webp', ...opts },
+});
+
 export const JOBS = [
   {
     input: 'aset-asli/8-cutout.png',
     output: 'src/assets/hero-cutout.webp',
     opts: { width: 1200, format: 'webp', trim: true },
   },
+  {
+    input: 'aset-asli/16-cutout.png',
+    output: 'src/assets/about.webp',
+    opts: { width: 960, format: 'webp', trim: true },
+  },
+  logo('HMIF.jpg', 'hmif', { circle: true, circleScale: 0.98 }),
+  logo('IKM.png', 'ikm', { circle: true, circleScale: 0.98 }),
+  logo('ITERA.png', 'itera', { trim: true }),
+  logo('KM_itera.jpg', 'km-itera', { trim: true }),
+  logo('MORATELINDO.jpg', 'moratelindo', { trim: true }),
+  logo('SMA_4.jpg', 'sman4', { trim: true }),
 ];
 
 async function main() {
