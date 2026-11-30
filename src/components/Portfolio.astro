@@ -1,0 +1,258 @@
+---
+import { getCollection } from 'astro:content';
+import { certificates } from '../data/certificates';
+import FolderCard from './FolderCard.astro';
+import ProjectCard from './ProjectCard.astro';
+import CertCard from './CertCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="portfolio" class="pf" aria-labelledby="portfolio-title">
+  <h2 id="portfolio-title" class="pf__title">Portofolio</h2>
+
+  <div class="pf__folders" data-folders role="group" aria-label="Pilih isi portofolio">
+    <FolderCard name="projects" label="Projects" count={projects.length} previews={projects.map((p) => p.data.title)} selected />
+    <FolderCard name="certificates" label="Certificates" count={certificates.length} previews={certificates.map((c) => c.name)} />
+  </div>
+
+  <div class="pf__carousel" data-carousel>
+    <div class="pf__panel" id="panel-projects" data-panel="projects" data-active="true" role="group" aria-labelledby="folder-projects">
+      <p class="pf__panel-title">Projects</p>
+      <ul class="pf__track pf__track--projects" data-track tabindex="0" aria-label="Daftar project, geser untuk melihat semua">
+        {
+          projects.map((entry) => (
+            <li class="pf__item">
+              <ProjectCard entry={entry} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="pf__panel" id="panel-certificates" data-panel="certificates" data-active="false" role="group" aria-labelledby="folder-certificates">
+      <p class="pf__panel-title">Certificates</p>
+      <ul class="pf__track pf__track--certs" data-track tabindex="0" aria-label="Daftar sertifikat, geser untuk melihat semua">
+        {
+          certificates.map((cert) => (
+            <li class="pf__item">
+              <CertCard cert={cert} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initPortfolio } from '../scripts/portfolio';
+  initPortfolio();
+</script>
+
+<style is:global>
+  /* Gutter sama dengan hero dan About: 24px di HP, 40px di ≥768px, 80px di ≥1280px. */
+  .pf {
+    padding: 48px 24px 96px;
+  }
+
+  .pf__title {
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  /* Folder berbentuk folder biasa, tidak melebar: lebar maksimal 26rem,
+     dua folder berjajar di tengah. */
+  .pf__folders {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 26rem));
+    justify-content: center;
+    gap: 0 16px;
+  }
+
+  /* Tanpa JS (atau skrip gagal): tombol folder tidak berguna, judul panel
+     tampil sebagai pengganti, dan kedua panel bertumpuk. */
+  .pf:not([data-ready='true']) .pf__folders {
+    display: none;
+  }
+
+  .pf:not([data-ready='true']) .pf__panel {
+    margin-bottom: 40px;
+  }
+
+  .pf__panel-title {
+    margin: 0 0 12px;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* Dengan JS: kedua panel menempati satu sel grid, jadi tinggi area carousel
+     otomatis sama dengan panel tertinggi dan tidak berubah saat isi berganti. */
+  .pf[data-ready='true'] .pf__carousel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 24px;
+  }
+
+  .pf[data-ready='true'] .pf__panel {
+    grid-area: 1 / 1;
+    min-width: 0;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity var(--dur-200) var(--ease-out),
+      visibility 0s;
+  }
+
+  /* Panel yang ditutup hilang seketika; hanya panel yang dibuka yang memudar
+     masuk. Dengan begitu dua isi tidak pernah tampil bersamaan. */
+  .pf[data-ready='true'] .pf__panel[data-active='false'] {
+    opacity: 0;
+    visibility: hidden;
+    transition: none;
+  }
+
+  .pf[data-ready='true'] .pf__panel-title {
+    display: none;
+  }
+
+  .pf__track {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 4px 0 16px;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.24) transparent;
+  }
+
+  .pf__item {
+    flex: 0 0 min(82%, 20rem);
+    scroll-snap-align: start;
+  }
+
+  /* Kartu (dipakai kartu project dan kartu sertifikat). */
+  .pf-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    background: var(--color-card);
+  }
+
+  .pf-card:has(a:focus-visible) {
+    border-color: var(--color-link);
+  }
+
+  .pf-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 24px 24px;
+  }
+
+  .pf-card__title {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+
+  .pf-card__text {
+    margin: 0;
+    color: var(--color-text-2);
+  }
+
+  .pf-card__meta {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--color-text-2);
+  }
+
+  .pf-card__btn {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: auto;
+    padding: 0 16px;
+    border: 1px solid var(--color-text);
+    border-radius: 8px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    color: var(--color-text);
+  }
+
+  /* Seluruh kartu project bisa diketuk lewat tautan "Lihat detail". */
+  .pf-card__btn[data-role='detail']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  @media (hover: hover) {
+    .pf-card:hover {
+      border-color: rgb(255 255 255 / 0.3);
+    }
+
+    .pf-card__btn:hover {
+      background: var(--color-card);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .pf {
+      padding-inline: 40px;
+    }
+
+    .pf__folders {
+      gap: 0 48px;
+    }
+
+    .pf__item {
+      flex-basis: calc((100% - 16px) / 2.2);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .pf {
+      padding-inline: 80px;
+    }
+
+    .pf__folders {
+      gap: 0 96px;
+    }
+
+    .pf__track {
+      gap: 24px;
+    }
+
+    .pf__track--projects .pf__item {
+      flex-basis: calc((100% - 48px) / 3);
+    }
+
+    .pf__track--certs .pf__item {
+      flex-basis: calc((100% - 72px) / 4);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pf[data-ready='true'] .pf__panel {
+      transition-duration: var(--dur-100);
+    }
+  }
+</style>

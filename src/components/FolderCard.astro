@@ -1,0 +1,306 @@
+---
+// Folder dengan panel belakang (telinga di kanan) dan saku depan kaca (telinga di
+// kiri). Tiga kartu kecil berisi nama isi folder mengintip dari saku; saat folder
+// disorot kartu itu naik dan menyebar. Pola folder dari referensi, kodenya baru.
+interface Props {
+  name: string;
+  label: string;
+  count: number;
+  /** Nama isi folder untuk kartu yang mengintip (maksimal 3). */
+  previews: string[];
+  selected?: boolean;
+}
+
+const { name, label, count, previews, selected = false } = Astro.props;
+---
+
+<button
+  type="button"
+  class="folder"
+  id={`folder-${name}`}
+  data-folder={name}
+  aria-pressed={selected ? 'true' : 'false'}
+  aria-controls={`panel-${name}`}
+>
+  <span class="folder__body">
+    <span class="folder__back" aria-hidden="true"></span>
+    <span class="folder__peeks" aria-hidden="true">
+      {previews.slice(0, 3).map((title) => (
+        <span class="folder__peek" data-role="peek">
+          <span class="folder__peek-title">{title}</span>
+        </span>
+      ))}
+    </span>
+    <span class="folder__front">
+      <span class="folder__label">
+        <span class="folder__count">{count}</span>
+        <span class="folder__name">{label}</span>
+      </span>
+      <span class="folder__badge" aria-hidden="true">
+        <svg class="folder__arrow" viewBox="0 0 24 24" width="22" height="22">
+          <path
+            d="m9 6 6 6-6 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </span>
+    </span>
+  </span>
+</button>
+
+<style is:global>
+  .folder {
+    /* Ruang di atas folder: telinga dan kartu yang naik saat disorot. */
+    --fan: 28px;
+    --pocket: 72%;
+    --lift: 0px;
+    --lift-step: 8px;
+    --shift: 0px;
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: var(--fan) 0 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: left;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .folder:focus-visible {
+    outline: none;
+  }
+
+  .folder:focus-visible .folder__front {
+    outline: 2px solid var(--color-link);
+    outline-offset: 3px;
+  }
+
+  .folder__body {
+    position: relative;
+    display: block;
+    aspect-ratio: 5 / 4;
+  }
+
+  /* ---------- Panel belakang, telinga di kanan ---------- */
+  .folder__back {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--color-navy) 55%, var(--color-edge));
+  }
+
+  .folder__back::before {
+    content: '';
+    position: absolute;
+    top: -16px;
+    right: -1px;
+    width: min(42%, 9rem);
+    height: 17px;
+    border: 1px solid var(--color-line);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    background: color-mix(in srgb, var(--color-navy) 55%, var(--color-edge));
+  }
+
+  /* ---------- Kartu yang mengintip dari saku ---------- */
+  .folder__peeks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .folder__peek {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    top: 17%;
+    height: 62%;
+    padding: 6px 14px;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--color-text) 11%, var(--color-navy));
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--color-text-2);
+    transition: transform var(--dur-300) var(--ease-out);
+  }
+
+  /* Tiga lapis bertumpuk: yang paling belakang paling tinggi dan paling sempit. */
+  .folder__peek:nth-child(1) {
+    top: 3%;
+    left: 12%;
+    right: 12%;
+    transform: translate(0, 0);
+  }
+
+  .folder__peek:nth-child(2) {
+    top: 10%;
+    left: 9%;
+    right: 9%;
+    transform: translate(0, 0);
+  }
+
+  .folder__peek:nth-child(3) {
+    transform: translate(0, 0);
+  }
+
+  .folder__peek-title {
+    display: none;
+  }
+
+  /* ---------- Saku depan (kaca), telinga di kiri ---------- */
+  .folder__front {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    height: var(--pocket);
+    padding: 14px;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--color-navy) 72%, transparent);
+    backdrop-filter: blur(6px);
+  }
+
+  .folder__front::before {
+    content: '';
+    position: absolute;
+    top: -14px;
+    left: -1px;
+    width: min(40%, 8rem);
+    height: 15px;
+    border: 1px solid var(--color-line);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    background: color-mix(in srgb, var(--color-navy) 72%, transparent);
+    backdrop-filter: blur(6px);
+  }
+
+  .folder[aria-pressed='true'] .folder__back,
+  .folder[aria-pressed='true'] .folder__back::before,
+  .folder[aria-pressed='true'] .folder__front,
+  .folder[aria-pressed='true'] .folder__front::before {
+    border-color: var(--color-link);
+  }
+
+  .folder__label {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .folder__count {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .folder__name {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  /* Tombol bulat di sudut: arah panah (kanan → bawah) menandai folder terpilih,
+     bukan hanya warna garis. */
+  .folder__badge {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: var(--color-card);
+    color: var(--color-text-2);
+  }
+
+  .folder__arrow {
+    transition: transform var(--dur-150) var(--ease-out);
+  }
+
+  .folder[aria-pressed='true'] .folder__badge {
+    border-color: var(--color-link);
+    color: var(--color-link);
+  }
+
+  .folder[aria-pressed='true'] .folder__arrow {
+    transform: rotate(90deg);
+  }
+
+  /* ---------- Layar ≥768px: folder besar, nama isi terbaca di kartu ---------- */
+  @media (min-width: 768px) {
+    .folder {
+      --fan: 72px;
+      --pocket: 66%;
+      --lift-step: 14px;
+    }
+
+    .folder__front {
+      padding: 20px 24px;
+    }
+
+    .folder__count {
+      font-size: 2.75rem;
+    }
+
+    .folder__name {
+      font-size: 1.25rem;
+    }
+
+    .folder__peek {
+      padding: 7px 16px;
+    }
+
+    .folder__peek-title {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .folder__badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+    }
+  }
+
+  /* ---------- Hover (dan fokus keyboard): kartu naik dan menyebar ---------- */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .folder:hover .folder__peek:nth-child(1),
+    .folder:focus-visible .folder__peek:nth-child(1) {
+      transform: translate(-14px, calc(var(--lift-step) * -3)) rotate(-4deg);
+    }
+
+    .folder:hover .folder__peek:nth-child(2),
+    .folder:focus-visible .folder__peek:nth-child(2) {
+      transform: translate(0, calc(var(--lift-step) * -3.5));
+    }
+
+    .folder:hover .folder__peek:nth-child(3),
+    .folder:focus-visible .folder__peek:nth-child(3) {
+      transform: translate(14px, calc(var(--lift-step) * -3)) rotate(4deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .folder__peek,
+    .folder__arrow {
+      transition: none;
+    }
+  }
+</style>

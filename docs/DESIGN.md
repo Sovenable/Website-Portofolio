@@ -93,11 +93,12 @@ Semua nilai di bagian ini adalah [default].
 - Foto: 8.jpg dipotong dari latar putih. Teks alternatif jelas. Nama, peran, dan tombol harus terlihat tanpa scroll di 375px dan 1280px.
 
 **About**
-- Teks perkenalan dan foto 16.jpg versi tanpa latar (16-cutout.png). Di bawahnya timeline dua kolom, lalu strip Skill dan Tools.
+- Teks perkenalan dan foto 16.jpg versi tanpa latar (16-cutout.png). Desktop: dua kolom sama lebar; teks di kiri-tengah (rata tengah vertikal dengan foto), foto tinggi maksimal 40rem di tengah kolom kanan, di ≥1280px digeser ±40px ke kanan [Fakhri, 30 Nov 2026]. Kaki foto memudar. Di bawahnya timeline dua kolom, lalu strip Skill dan Tools.
 - **Timeline:** kolom kiri Pendidikan (pendek, diam). Kolom kanan Pengalaman, tinggi tetap dan di-scroll sendiri di desktop, dengan pudar tipis di tepi atas dan bawah. Kelompok bertanda kecil MAGANG lalu ORGANISASI, terbaru di atas. [Fakhri]
 - **Bentuk tiap item** (sesuai wireframe desktop Fakhri, 30 Nov 2026) [Fakhri]:
   - Lingkaran bernomor di garis vertikal (1, 2, 3 berurutan per grup), logo di bingkai terang, **judul = nama tempat atau organisasi**, baris kecil di bawahnya = jabatan atau program, lencana tahun di kanan.
-  - Tag (mis. UI/UX) di samping lencana tahun kalau muat. Di 1280px muat. Di 768px pindah ke baris jabatan kalau sempit. Diputuskan saat koding.
+  - Tag hanya untuk info tambahan (sekarang "UI/UX" di KM ITERA); "Magang" dan "Organisasi" tidak dipakai karena sudah jadi label grup. Tag di samping lencana tahun kalau muat (1280px muat); kalau sempit (HP, kolom 768px) pindah ke baris di bawah jabatan lewat container query.
+  - Detail terbuka: nama lengkap (tebal), tanggal rinci bila ada, lalu butir berpoin; kalimat ringkasan jadi butir pertama. Teks dan butir rata kiri di garis yang sama, titik penanda digantung di luar kolom teks. Bingkai logo tetap 48×48 dan logo dimasukkan dengan ukuran pasti di dalamnya.
   - Nama lengkap organisasi (mis. Ikatan Keluarga Minangkabau, PT Mora Telematika Indonesia Tbk) tampil di detail yang terbuka.
   - Item pengalaman punya panah buka dan **tertutup secara default**. Klik atau ketuk membuka detail langsung tanpa animasi tinggi, hanya fade 150 ms. Item terbuka ditandai garis biru di sisinya dan ikon yang berubah. Item pendidikan tidak punya detail.
 - **Logo:** ditaruh di bingkai putih atau terang (40–48 px, sudut membulat) supaya terlihat di latar gelap. Dipakai apa adanya, hanya boleh dipotong dan diubah ukurannya. HMIF dan IKM dipotong bulat. Cadangan kalau tidak ada: inisial di lingkaran. Rincian pemrosesan per logo ada di CONTENT.md. [Fakhri]
@@ -105,10 +106,11 @@ Semua nilai di bagian ini adalah [default].
 - Strip Skill dan Tools: deretan chip kaca ringan (Figma sebagai utama, Maze, Canva, HTML dan CSS dasar) dan tiga kelompok kemampuan (research, design, evaluation). [default; isi masih dicek ulang di CONTENT.md]
 
 **Portofolio: kartu folder**
-- Dua folder berdampingan, **Projects (3)** dan **Certificates (4)**. Tidak ada folder Awards. Bentuk folder dengan "telinga", panel depan kaca ringan berisi angka, nama, dan ikon panah.
-- **Folder Projects terbuka sejak awal.** Carousel isinya tampil di bawah folder tanpa perlu klik. Klik Certificates mengganti isi dengan fade 200 ms. Area carousel **tingginya dikunci** supaya halaman tidak loncat. Folder terpilih diberi garis tepi biru. [Fakhri menyetujui carousel di tempat; Projects terbuka dari awal adalah usulan Claude yang disetujui]
-- Desktop: saat disorot, 3–4 kartu di dalam folder naik dan menyebar seperti kipas (300 ms), seperti di referensi. Hanya di perangkat yang punya hover.
-- Mobile: kartu sudah mengintip dari mulut folder sejak awal, satu ketukan membuka. Carousel digeser dengan jari.
+- Dua folder berdampingan di tengah, **Projects (3)** dan **Certificates (4)**. Tidak ada folder Awards. Judul section: "Portofolio" [default, mengikuti label menu].
+- **Bentuk folder** (pola dari referensi, kode sendiri) [Fakhri, 30 Nov 2026]: dua lapis. Panel belakang bertelinga di kanan, saku depan dari kaca bertelinga di kiri (menutupi ±⅔ bawah). Angka besar dan nama di kiri bawah saku, tombol kotak membulat berisi panah di kanan bawah (panah putar ke bawah di folder terpilih). Perbandingan 5:4, lebar maksimal 26rem; jarak antar folder 16px (HP), 48px (≥768px), 96px (≥1280px). Tiga kartu kecil bertumpuk mengintip dari saku; di ≥768px berisi nama isinya (nama project atau nama sertifikat). Nanti diganti thumbnail kalau sudah ada.
+- **Folder Projects terbuka sejak awal.** Carousel isinya tampil di bawah folder tanpa perlu klik. Klik Certificates: isi lama hilang seketika, isi baru memudar masuk 200 ms (tidak pernah dua isi tampil bersamaan). Area carousel **tingginya dikunci** dengan menumpuk kedua panel di satu sel grid, jadi tinggi otomatis = panel tertinggi dan halaman tidak loncat. Folder terpilih diberi garis tepi biru dan panah ke bawah. Tanpa JavaScript, kedua isi tampil bertumpuk dan tombol folder disembunyikan. [Fakhri menyetujui carousel di tempat; Projects terbuka dari awal adalah usulan Claude yang disetujui]
+- Desktop: kartu sudah mengintip dari saku sejak awal; saat disorot atau difokus keyboard, 3 kartu naik dan menyebar seperti kipas (300 ms), seperti di referensi. Hanya di perangkat yang punya hover; mati di mode "kurangi gerakan".
+- Mobile: kartu mengintip sejak awal (bentuk saja, tanpa teks), satu ketukan membuka. Carousel digeser dengan jari.
 - **Kartu project:** thumbnail, nama, satu kalimat masalah, peran, tombol "Lihat detail". Klik membuka halaman detail sendiri (`/projects/...`), bukan pop-up.
 - **Kartu sertifikat:** nama program, progres (mis. 6 dari 8 kursus), batang progres, tombol "Verifikasi". Satu kartu per program.
 - Tidak ada pop-up dan tidak ada modal bertumpuk.

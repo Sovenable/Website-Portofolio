@@ -20,7 +20,7 @@ Tanda [BELUM] = belum diisi, jangan ditebak.
 ### Foto (3 foto wisuda dari Fakhri; nama file asli 10.jpg, 8.jpg, 16.jpg)
 Peran (disetujui Fakhri):
 - 8.jpg (topi toga, menoleh ke kiri, latar tembok putih) → hero
-- 16.jpg (close-up dengan medali ITERA, latar hijau) → About, dipakai versi tanpa latar (16-cutout.png) supaya menyatu dengan latar gelap seperti hero [Fakhri, 30 Nov 2026]
+- 16.jpg → About, dipakai versi tanpa latar (16-cutout.png) supaya menyatu dengan latar gelap seperti hero. Hasil cutout: berdiri berjas hitam dan dasi biru, tangan di saku, terpotong di paha, tanpa medali; Fakhri menyetujui tampilannya [Fakhri, 30 Nov 2026]
 - 10.jpg (berdiri formal, latar gelap) → cadangan
 Aturan: buang metadata EXIF (termasuk GPS) sebelum dipublish; kompres ke format web ringan (WebP/AVIF); hero butuh versi potongan tanpa latar untuk parallax. File foto asli (dengan EXIF) tidak boleh masuk repo; hanya hasil proses.
 
@@ -36,7 +36,8 @@ Tiap item di kedua kolom memakai pola yang sama:
 - Logo tempat/organisasi (di dalam bingkai terang, lihat bagian Logo)
 - **Judul = nama tempat atau organisasi** (huruf tebal)
 - Baris di bawahnya = jabatan/program (huruf kecil)
-- Lencana tahun di kanan; tag (mis. UI/UX) di samping tahun kalau muat, kalau sempit pindah ke baris jabatan
+- Lencana tahun di kanan; tag hanya kalau menambah informasi di luar label grup (sekarang hanya "UI/UX" di KM ITERA; "Magang" dan "Organisasi" tidak dipakai karena sudah jadi label grup) [Fakhri, 30 Nov 2026]. Tag di samping tahun kalau muat, kalau sempit pindah ke baris jabatan
+- Isi detail yang terbuka: nama lengkap (tebal), tanggal rinci (khusus Moratelindo), lalu daftar berpoin; kalimat ringkasan jadi poin pertama. Semua rata kiri di garis yang sama [Fakhri, 30 Nov 2026]
 - Item pengalaman punya panah buka (tertutup secara default); item pendidikan tidak punya detail
 - Nama lengkap organisasi/perusahaan ditaruh di detail yang terbuka
 
@@ -50,7 +51,7 @@ Urutan: grup Magang dulu, lalu grup Organisasi; di tiap grup urut dari yang terb
 ### Magang
 1. **Judul: Moratelindo** — baris bawah: Intern, Divisi Development
    - Nama lengkap (tampil di detail): PT Mora Telematika Indonesia Tbk, Jakarta
-   - Periode: 9 Jun – 18 Jul 2025 (6 minggu, on-site) · Tag: Magang
+   - Periode: 9 Jun – 18 Jul 2025 (6 minggu, on-site)
    - Ringkas: Mempelajari alur sistem CRM Retail dari Customer Care sampai teknisi lapangan, lalu mengembangkan tiga dashboard bersama satu rekan.
    - Detail:
      - Mempelajari alur kerja CRM Retail dari Customer Care, BOR, Dispatch, sampai teknisi IKR
@@ -72,7 +73,7 @@ Urutan: grup Magang dulu, lalu grup Organisasi; di tiap grup urut dari yang terb
      - Memperbarui website 1 kabinet
 3. **Judul: IKM** — baris bawah: Ketua Divisi Publikasi dan Dokumentasi
    - Nama lengkap (tampil di detail): Ikatan Keluarga Minangkabau
-   - Periode: 2024–2025 · Tag: Organisasi
+   - Periode: 2024–2025
    - Ringkas: Memimpin 6 anggota divisi; membuat video profil, organigram BPH, recap kabinet, dan konten media sosial IKM.
    - Detail (daftar final dari Fakhri):
      - Memimpin 6 anggota divisi
@@ -86,7 +87,7 @@ Urutan: grup Magang dulu, lalu grup Organisasi; di tiap grup urut dari yang terb
      - Mengarsipkan dokumentasi semua event IKM
 4. **Judul: HMIF** — baris bawah: Staf Divisi Publikasi dan Dokumentasi
    - Nama lengkap (tampil di detail): Himpunan Mahasiswa Informatika
-   - Periode: 2024–2025 · Tag: Organisasi
+   - Periode: 2024–2025
    - Ringkas: Membuat konten media sosial, broadcast, dan organigram BPH; mendokumentasikan 4 acara.
    - Detail (daftar final dari Fakhri):
      - Membuat konten media sosial
@@ -119,14 +120,17 @@ Struktur tiap project: judul, 1 kalimat masalah, peran, tools, proses (3–4 poi
    - Proses: sketsa Crazy Eight → wireframe → prototype lo-fi dan hi-fi → dua putaran usability testing
    - Perbaikan: peta rak dengan kode warna dan huruf per blok; tombol Daftar Belanja dinaikkan + drop shadow; status stok warna kontras + pencarian suara
    - Link: Lo-Fi https://sl1nk.com/5m95kar · Hi-Fi https://sl1nk.com/isw4m0g
+   - Peran di kartu: UI/UX designer (individu) [disusun dari keterangan di atas]
    - Thumbnail: [BELUM]
 2. Website KM ITERA — website digitalisasi informasi dan profil Keluarga Mahasiswa ITERA
    - Kerja tim, Figma, Kabinet Resonara 2025–2026
    - Bagian yang dikerjakan: Landing Page, About – Kabinet, animasi masuk
    - Link: https://km-itera.com
+   - Peran di kartu: UI/UX designer (tim) [disusun dari keterangan di atas]
    - Thumbnail: [BELUM]
 3. ChroniCare+ — aplikasi kesehatan mobile untuk informasi awal penyakit kronis (chatbot, chat dokter, health store, artikel)
    - Kelompok 5 orang, mata kuliah IMK, semester 5 (2024), Figma dan Maze
+   - Peran di kartu: Ketua kelompok (dari teks About)
    - Hasil usability testing: keberhasilan 100% dari 3 skenario; misclick di health store (31,9%) dan chatbot (37,7%) masih tinggi
    - Link Figma: [BELUM]
    - Thumbnail: [BELUM]
@@ -134,7 +138,7 @@ Struktur tiap project: judul, 1 kalimat masalah, peran, tools, proses (3–4 poi
 
 ## Sertifikat (folder Certificates, kartu per program)
 Tiap kartu: nama program, penerbit, status/progres, tahun, tombol "Verifikasi" (link verifikasi Coursera).
-1. Google UX Design Professional Certificate — 6 dari 8 kursus selesai (daftar kursus selesai tampil di dalam kartu) [daftar 6 kursus + link verifikasi: BELUM]
+1. Google UX Design Professional Certificate — 6 dari 8 kursus selesai (daftar kursus selesai tampil di dalam kartu) [daftar 6 kursus + link verifikasi: BELUM]. Penerbit di kartu ditulis "Google" (diambil dari nama sertifikat; Fakhri belum memastikan).
 2. Beginner Figma UI/UX Design Essentials — selesai, Coursera, 2026 [link: BELUM]
 3. Figma Pro — 2 dari 4 bagian selesai, Coursera, 2026 [link: BELUM]
 4. Generative AI for UI UX Design — IBM & SkillUp (Coursera), 23 Nov 2026 — verifikasi: https://coursera.org/verify/specialization/A1PTCTC1NKSD
