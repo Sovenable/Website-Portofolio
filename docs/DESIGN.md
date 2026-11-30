@@ -106,10 +106,11 @@ Semua nilai di bagian ini adalah [default].
 - Strip Skill dan Tools: deretan chip kaca ringan (Figma sebagai utama, Maze, Canva, HTML dan CSS dasar) dan tiga kelompok kemampuan (research, design, evaluation). [default; isi masih dicek ulang di CONTENT.md]
 
 **Portofolio: kartu folder**
-- Dua folder berdampingan, **Projects (3)** dan **Certificates (4)**. Tidak ada folder Awards. Bentuk folder dengan "telinga", panel depan kaca ringan berisi angka, nama, dan ikon panah.
-- **Folder Projects terbuka sejak awal.** Carousel isinya tampil di bawah folder tanpa perlu klik. Klik Certificates mengganti isi dengan fade 200 ms. Area carousel **tingginya dikunci** supaya halaman tidak loncat. Folder terpilih diberi garis tepi biru. [Fakhri menyetujui carousel di tempat; Projects terbuka dari awal adalah usulan Claude yang disetujui]
-- Desktop: saat disorot, 3–4 kartu di dalam folder naik dan menyebar seperti kipas (300 ms), seperti di referensi. Hanya di perangkat yang punya hover.
-- Mobile: kartu sudah mengintip dari mulut folder sejak awal, satu ketukan membuka. Carousel digeser dengan jari.
+- Dua folder berdampingan di tengah, **Projects (3)** dan **Certificates (4)**. Tidak ada folder Awards. Judul section: "Portofolio" [default, mengikuti label menu].
+- **Bentuk folder** (pola dari referensi, kode sendiri) [Fakhri, 30 Nov 2026]: dua lapis. Panel belakang bertelinga di kanan, saku depan dari kaca bertelinga di kiri (menutupi ±⅔ bawah). Angka besar dan nama di kiri bawah saku, tombol kotak membulat berisi panah di kanan bawah (panah putar ke bawah di folder terpilih). Perbandingan 5:4, lebar maksimal 26rem; jarak antar folder 16px (HP), 48px (≥768px), 96px (≥1280px). Tiga kartu kecil bertumpuk mengintip dari saku; di ≥768px berisi nama isinya (nama project atau nama sertifikat). Nanti diganti thumbnail kalau sudah ada.
+- **Folder Projects terbuka sejak awal.** Carousel isinya tampil di bawah folder tanpa perlu klik. Klik Certificates: isi lama hilang seketika, isi baru memudar masuk 200 ms (tidak pernah dua isi tampil bersamaan). Area carousel **tingginya dikunci** dengan menumpuk kedua panel di satu sel grid, jadi tinggi otomatis = panel tertinggi dan halaman tidak loncat. Folder terpilih diberi garis tepi biru dan panah ke bawah. Tanpa JavaScript, kedua isi tampil bertumpuk dan tombol folder disembunyikan. [Fakhri menyetujui carousel di tempat; Projects terbuka dari awal adalah usulan Claude yang disetujui]
+- Desktop: kartu sudah mengintip dari saku sejak awal; saat disorot atau difokus keyboard, 3 kartu naik dan menyebar seperti kipas (300 ms), seperti di referensi. Hanya di perangkat yang punya hover; mati di mode "kurangi gerakan".
+- Mobile: kartu mengintip sejak awal (bentuk saja, tanpa teks), satu ketukan membuka. Carousel digeser dengan jari.
 - **Kartu project:** thumbnail, nama, satu kalimat masalah, peran, tombol "Lihat detail". Klik membuka halaman detail sendiri (`/projects/...`), bukan pop-up.
 - **Kartu sertifikat:** nama program, progres (mis. 6 dari 8 kursus), batang progres, tombol "Verifikasi". Satu kartu per program.
 - Tidak ada pop-up dan tidak ada modal bertumpuk.

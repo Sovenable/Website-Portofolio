@@ -120,14 +120,17 @@ Struktur tiap project: judul, 1 kalimat masalah, peran, tools, proses (3–4 poi
    - Proses: sketsa Crazy Eight → wireframe → prototype lo-fi dan hi-fi → dua putaran usability testing
    - Perbaikan: peta rak dengan kode warna dan huruf per blok; tombol Daftar Belanja dinaikkan + drop shadow; status stok warna kontras + pencarian suara
    - Link: Lo-Fi https://sl1nk.com/5m95kar · Hi-Fi https://sl1nk.com/isw4m0g
+   - Peran di kartu: UI/UX designer (individu) [disusun dari keterangan di atas]
    - Thumbnail: [BELUM]
 2. Website KM ITERA — website digitalisasi informasi dan profil Keluarga Mahasiswa ITERA
    - Kerja tim, Figma, Kabinet Resonara 2025–2026
    - Bagian yang dikerjakan: Landing Page, About – Kabinet, animasi masuk
    - Link: https://km-itera.com
+   - Peran di kartu: UI/UX designer (tim) [disusun dari keterangan di atas]
    - Thumbnail: [BELUM]
 3. ChroniCare+ — aplikasi kesehatan mobile untuk informasi awal penyakit kronis (chatbot, chat dokter, health store, artikel)
    - Kelompok 5 orang, mata kuliah IMK, semester 5 (2024), Figma dan Maze
+   - Peran di kartu: Ketua kelompok (dari teks About)
    - Hasil usability testing: keberhasilan 100% dari 3 skenario; misclick di health store (31,9%) dan chatbot (37,7%) masih tinggi
    - Link Figma: [BELUM]
    - Thumbnail: [BELUM]
@@ -135,7 +138,7 @@ Struktur tiap project: judul, 1 kalimat masalah, peran, tools, proses (3–4 poi
 
 ## Sertifikat (folder Certificates, kartu per program)
 Tiap kartu: nama program, penerbit, status/progres, tahun, tombol "Verifikasi" (link verifikasi Coursera).
-1. Google UX Design Professional Certificate — 6 dari 8 kursus selesai (daftar kursus selesai tampil di dalam kartu) [daftar 6 kursus + link verifikasi: BELUM]
+1. Google UX Design Professional Certificate — 6 dari 8 kursus selesai (daftar kursus selesai tampil di dalam kartu) [daftar 6 kursus + link verifikasi: BELUM]. Penerbit di kartu ditulis "Google" (diambil dari nama sertifikat; Fakhri belum memastikan).
 2. Beginner Figma UI/UX Design Essentials — selesai, Coursera, 2026 [link: BELUM]
 3. Figma Pro — 2 dari 4 bagian selesai, Coursera, 2026 [link: BELUM]
 4. Generative AI for UI UX Design — IBM & SkillUp (Coursera), 23 Nov 2026 — verifikasi: https://coursera.org/verify/specialization/A1PTCTC1NKSD
