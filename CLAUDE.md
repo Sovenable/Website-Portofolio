@@ -115,6 +115,8 @@ npm run dev      server pengembangan di http://localhost:4321
 npm run build    bangun situs statis ke dist/
 npm run preview  lihat hasil build di http://localhost:4321
 npm test         build + preview + Playwright
+npm run test:unit  tes unit skrip gambar (node --test)
+npm run images   proses foto dari aset-asli/ ke src/assets/ (WebP, tanpa EXIF)
                  (sekali saja sebelumnya: npx playwright install chromium)
 npm test -- tests/<nama>.spec.ts    jalankan satu file tes
 ```

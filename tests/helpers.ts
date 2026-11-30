@@ -15,3 +15,8 @@ export async function hasHorizontalOverflow(page: Page): Promise<boolean> {
     return el.scrollWidth > el.clientWidth;
   });
 }
+
+/** Menunggu animasi pembuka hero selesai (initHero memasang data-hero-ready="true"). */
+export async function waitHeroReady(page: Page): Promise<void> {
+  await page.waitForFunction(() => document.documentElement.dataset.heroReady === 'true');
+}
