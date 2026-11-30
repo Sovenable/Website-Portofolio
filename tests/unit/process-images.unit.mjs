@@ -65,3 +65,19 @@ test('trim: tepi kosong dibuang sebelum ukuran diubah', async () => {
   assert.ok(corner.r > 200, `merah diharapkan, dapat r=${corner.r}`);
   assert.ok(corner.g < 60, `merah diharapkan, dapat g=${corner.g}`);
 });
+
+test('circleScale: lingkaran diperkecil, pinggiran luar transparan', async () => {
+  const dir = tmp();
+  const input = path.join(dir, 'in.png');
+  await sharp({ create: { width: 200, height: 200, channels: 3, background: '#ff0000' } }).png().toFile(input);
+
+  const full = path.join(dir, 'full.png');
+  const kecil = path.join(dir, 'kecil.png');
+  await processImage(input, full, { width: 100, format: 'png', circle: true });
+  await processImage(input, kecil, { width: 100, format: 'png', circle: true, circleScale: 0.9 });
+
+  // (50, 2) berjarak 48 dari pusat: di dalam lingkaran penuh (r=50), di luar yang diperkecil (r=45)
+  assert.equal((await pixel(full, 50, 2)).a, 255);
+  assert.equal((await pixel(kecil, 50, 2)).a, 0);
+  assert.equal((await pixel(kecil, 50, 50)).a, 255);
+});

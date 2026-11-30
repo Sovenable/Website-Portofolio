@@ -1,0 +1,73 @@
+---
+// Timeline dua kolom: Pendidikan (kiri, pendek) dan Pengalaman (kanan, tinggi
+// tetap dan di-scroll sendiri di ≥768px). Di HP kedua kolom ditumpuk tanpa
+// scroll di dalam scroll.
+import TimelineGroup from './TimelineGroup.astro';
+import { education, experience } from '../data/timeline';
+
+const magang = experience.filter((item) => item.group === 'magang');
+const organisasi = experience.filter((item) => item.group === 'organisasi');
+---
+
+<div class="timeline">
+  <section class="timeline__col" aria-labelledby="tl-pendidikan">
+    <h3 id="tl-pendidikan" class="timeline__title">Pendidikan</h3>
+    <TimelineGroup group="pendidikan" items={education} />
+  </section>
+
+  <section class="timeline__col" aria-labelledby="tl-pengalaman">
+    <h3 id="tl-pengalaman" class="timeline__title">Pengalaman</h3>
+    <div class="timeline__scroll" data-timeline-scroll tabindex="0" role="region" aria-label="Daftar pengalaman">
+      <TimelineGroup group="magang" items={magang} label="MAGANG" />
+      <TimelineGroup group="organisasi" items={organisasi} label="ORGANISASI" />
+    </div>
+  </section>
+</div>
+
+<style is:global>
+  .timeline {
+    display: grid;
+    gap: 48px;
+    margin-top: 72px;
+  }
+
+  .timeline__title {
+    margin: 0 0 16px;
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .timeline__scroll > .tl-label:first-child {
+    margin-top: 0;
+  }
+
+  @media (min-width: 768px) {
+    .timeline {
+      grid-template-columns: 5fr 7fr;
+      gap: 32px;
+    }
+
+    /* Tinggi tetap: membuka item tidak menggeser isi di bawahnya. Tepi atas
+       dan bawah memudar tipis sebagai petunjuk bahwa isinya bisa di-scroll. */
+    .timeline__scroll {
+      height: 30rem;
+      padding: 20px 8px 20px 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgb(255 255 255 / 0.24) transparent;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
+    }
+
+    .timeline__scroll:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .timeline {
+      gap: 64px;
+    }
+  }
+</style>
