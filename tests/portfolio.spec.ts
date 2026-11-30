@@ -10,7 +10,7 @@ import { hasHorizontalOverflow } from './helpers';
  *   Isi     = [data-panel="projects" | "certificates"] di dalam [data-carousel]; di tiap panel
  *             ada [data-track] (tabindex=0, aria-label) yang berisi kartu.
  *   Kartu   = [data-card="project"] (a[data-role="detail"], [data-role="role"],
- *             [data-role="thumb-empty"] bila thumbnail belum ada) dan
+ *             [data-role="thumb-empty"] hanya bila thumbnail tidak ada) dan
  *             [data-card="certificate"] ([role="progressbar"], a[data-role="verify"] bila ada verifyUrl).
  */
 
@@ -94,7 +94,7 @@ test.describe('folder dan isi (desktop 1280)', () => {
     expect(terfokusDiPanelTertutup, 'elemen fokus di panel tertutup harus visibility:hidden').toBe(false);
   });
 
-  test('kartu project: judul, peran, tombol "Lihat detail", dan blok netral karena thumbnail belum ada', async ({ page }) => {
+  test('kartu project: judul, peran, tombol "Lihat detail", dan thumbnail yang ke-load', async ({ page }) => {
     await openPortfolio(page);
     await expect(projectCards(page).locator('h3')).toHaveText(['Lacak Mart', 'Website KM ITERA', 'ChroniCare+']);
     await expect(projectCards(page).locator('[data-role="role"]')).toHaveText([
@@ -105,17 +105,20 @@ test.describe('folder dan isi (desktop 1280)', () => {
     for (const kartu of await projectCards(page).all()) {
       await expect(kartu.locator('a[data-role="detail"]')).toContainText('Lihat detail');
       await expect(kartu.locator('a[data-role="detail"]')).toHaveAttribute('aria-label', /^Lihat detail .+/);
-      await expect(kartu.locator('[data-role="thumb-empty"]')).toHaveCount(1);
-      await expect(kartu.locator('img')).toHaveCount(0);
+      await expect(kartu.locator('[data-role="thumb-empty"]')).toHaveCount(0);
+      const thumb = kartu.locator('.pf-card__thumb img');
+      await expect(thumb).toHaveCount(1);
+      await thumb.scrollIntoViewIfNeeded();
+      await expect.poll(() => thumb.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
     }
   });
 
   test('kartu project menuju /projects/<slug>/', async ({ page }) => {
     await openPortfolio(page);
     const tautan = projectCards(page).locator('a[data-role="detail"]');
-    await expect(tautan).toHaveAttribute('href', /^\/projects\/[a-z0-9-]+\/$/);
     const semua = await tautan.evaluateAll((els) => els.map((el) => el.getAttribute('href')));
     expect(semua).toEqual(['/projects/lacak-mart/', '/projects/km-itera/', '/projects/chronicare/']);
+    for (const href of semua) expect(href).toMatch(/^\/projects\/[a-z0-9-]+\/$/);
   });
 
   test('empat sertifikat sesuai CONTENT.md; Google UX "6 dari 8 kursus", Figma Pro "2 dari 4"', async ({ page }) => {

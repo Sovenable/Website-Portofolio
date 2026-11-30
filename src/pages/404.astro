@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Halaman tidak ditemukan | Muhammad Fakhri Nur" description="Halaman yang kamu cari tidak ada atau sudah dipindah.">
+  <section class="nf" aria-labelledby="nf-title">
+    <p class="nf__code">404</p>
+    <h1 id="nf-title" class="nf__title">Halaman tidak ditemukan</h1>
+    <p class="nf__text">Alamat yang kamu buka tidak ada atau sudah dipindah. Kembali ke beranda untuk melihat portofolio.</p>
+    <a class="btn btn-primary" href="/">Kembali ke Home</a>
+  </section>
+</Base>
+
+<style is:global>
+  .nf {
+    max-width: 40rem;
+    margin-inline: auto;
+    padding: 160px 24px 96px;
+  }
+
+  .nf__code {
+    margin: 0 0 8px;
+    color: var(--color-text-2);
+    font-weight: 600;
+  }
+
+  .nf__title {
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .nf__text {
+    margin: 0 0 32px;
+    max-width: 60ch;
+    color: var(--color-text-2);
+    font-size: 1.125rem;
+  }
+</style>

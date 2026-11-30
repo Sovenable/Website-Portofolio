@@ -1,4 +1,6 @@
 ---
+// Di halaman selain beranda, link section harus mengarah ke beranda (/#about, dst).
+const prefix = Astro.url.pathname === '/' ? '' : '/';
 const links = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
@@ -25,7 +27,7 @@ const links = [
         {
           links.map((link) => (
             <li>
-              <a class="nav-link" href={link.href}>
+              <a class="nav-link" href={`${prefix}${link.href}`}>
                 {link.label}
               </a>
             </li>

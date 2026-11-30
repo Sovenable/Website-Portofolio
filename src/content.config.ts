@@ -12,6 +12,7 @@ const projects = defineCollection({
       /** Satu kalimat tentang project, tampil di kartu. */
       summary: z.string(),
       problem: z.string().optional(),
+      context: z.string().optional(),
       role: z.string(),
       duration: z.string().optional(),
       tools: z.array(z.string()),
