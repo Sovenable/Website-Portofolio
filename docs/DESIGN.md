@@ -93,11 +93,12 @@ Semua nilai di bagian ini adalah [default].
 - Foto: 8.jpg dipotong dari latar putih. Teks alternatif jelas. Nama, peran, dan tombol harus terlihat tanpa scroll di 375px dan 1280px.
 
 **About**
-- Teks perkenalan dan foto 16.jpg versi tanpa latar (16-cutout.png). Di bawahnya timeline dua kolom, lalu strip Skill dan Tools.
+- Teks perkenalan dan foto 16.jpg versi tanpa latar (16-cutout.png). Desktop: dua kolom sama lebar; teks di kiri-tengah (rata tengah vertikal dengan foto), foto tinggi maksimal 40rem di tengah kolom kanan, di ≥1280px digeser ±40px ke kanan [Fakhri, 30 Nov 2026]. Kaki foto memudar. Di bawahnya timeline dua kolom, lalu strip Skill dan Tools.
 - **Timeline:** kolom kiri Pendidikan (pendek, diam). Kolom kanan Pengalaman, tinggi tetap dan di-scroll sendiri di desktop, dengan pudar tipis di tepi atas dan bawah. Kelompok bertanda kecil MAGANG lalu ORGANISASI, terbaru di atas. [Fakhri]
 - **Bentuk tiap item** (sesuai wireframe desktop Fakhri, 30 Nov 2026) [Fakhri]:
   - Lingkaran bernomor di garis vertikal (1, 2, 3 berurutan per grup), logo di bingkai terang, **judul = nama tempat atau organisasi**, baris kecil di bawahnya = jabatan atau program, lencana tahun di kanan.
-  - Tag (mis. UI/UX) di samping lencana tahun kalau muat. Di 1280px muat. Di 768px pindah ke baris jabatan kalau sempit. Diputuskan saat koding.
+  - Tag hanya untuk info tambahan (sekarang "UI/UX" di KM ITERA); "Magang" dan "Organisasi" tidak dipakai karena sudah jadi label grup. Tag di samping lencana tahun kalau muat (1280px muat); kalau sempit (HP, kolom 768px) pindah ke baris di bawah jabatan lewat container query.
+  - Detail terbuka: nama lengkap (tebal), tanggal rinci bila ada, lalu butir berpoin; kalimat ringkasan jadi butir pertama. Teks dan butir rata kiri di garis yang sama, titik penanda digantung di luar kolom teks. Bingkai logo tetap 48×48 dan logo dimasukkan dengan ukuran pasti di dalamnya.
   - Nama lengkap organisasi (mis. Ikatan Keluarga Minangkabau, PT Mora Telematika Indonesia Tbk) tampil di detail yang terbuka.
   - Item pengalaman punya panah buka dan **tertutup secara default**. Klik atau ketuk membuka detail langsung tanpa animasi tinggi, hanya fade 150 ms. Item terbuka ditandai garis biru di sisinya dan ikon yang berubah. Item pendidikan tidak punya detail.
 - **Logo:** ditaruh di bingkai putih atau terang (40–48 px, sudut membulat) supaya terlihat di latar gelap. Dipakai apa adanya, hanya boleh dipotong dan diubah ukurannya. HMIF dan IKM dipotong bulat. Cadangan kalau tidak ada: inisial di lingkaran. Rincian pemrosesan per logo ada di CONTENT.md. [Fakhri]
