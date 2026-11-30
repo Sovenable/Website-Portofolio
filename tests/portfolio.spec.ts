@@ -180,6 +180,67 @@ test.describe('gerak folder', () => {
   });
 });
 
+test.describe('gambar di kartu folder Projects', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('tiap kartu yang mengintip di folder Projects punya gambar thumbnail yang ke-load (dekoratif, alt kosong)', async ({ page }) => {
+    await openPortfolio(page);
+    const peeks = folder(page, 'projects').locator('[data-role="peek"]');
+    await expect(peeks).toHaveCount(3);
+    for (const peek of await peeks.all()) {
+      const img = peek.locator('img');
+      await expect(img).toHaveCount(1);
+      await expect(img).toHaveAttribute('alt', '');
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    }
+  });
+
+  test('folder Certificates tidak punya gambar', async ({ page }) => {
+    await openPortfolio(page);
+    await expect(folder(page, 'certificates').locator('img')).toHaveCount(0);
+  });
+
+  test('nama project di kartu tetap di atas gambar (z-index lebih tinggi) dan teksnya benar', async ({ page }) => {
+    await openPortfolio(page);
+    const peeks = folder(page, 'projects').locator('[data-role="peek"]');
+    await expect(peeks.locator('.folder__peek-title')).toHaveText(['Lacak Mart', 'Website KM ITERA', 'ChroniCare+']);
+    for (const peek of await peeks.all()) {
+      const z = await peek.evaluate((el) => ({
+        judul: Number(getComputedStyle(el.querySelector('.folder__peek-title')!).zIndex),
+        gambar: Number(getComputedStyle(el.querySelector('img')!).zIndex),
+      }));
+      expect(z.judul).toBeGreaterThan(z.gambar);
+    }
+  });
+
+  test('hover: gambar di kartu tengah terbuka minimal 120px di atas saku depan', async ({ page }) => {
+    await openPortfolio(page);
+    const kotak = folder(page, 'projects');
+    await kotak.hover();
+    await page.waitForTimeout(500);
+    const saku = (await kotak.locator('.folder__front').boundingBox())!;
+    const tengah = (await kotak.locator('[data-role="peek"]').nth(1).boundingBox())!;
+    expect(saku.y - tengah.y).toBeGreaterThanOrEqual(120);
+  });
+
+  test('HP 375: gambar tetap ke-load, jalur kartu yang mengintip minimal 10px, tanpa overflow', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await openPortfolio(page);
+    const kotak = folder(page, 'projects');
+    const peeks = kotak.locator('[data-role="peek"]');
+    const saku = (await kotak.locator('.folder__front').boundingBox())!;
+    for (const peek of await peeks.all()) {
+      const img = peek.locator('img');
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    }
+    const belakang = (await peeks.nth(2).boundingBox())!;
+    expect(saku.y - belakang.y).toBeGreaterThanOrEqual(10);
+    expect(await hasHorizontalOverflow(page)).toBe(false);
+  });
+});
+
 test.describe('kurangi gerakan', () => {
   test.use({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
 
