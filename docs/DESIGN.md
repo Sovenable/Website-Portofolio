@@ -115,7 +115,7 @@ Semua nilai di bagian ini adalah [default].
 - Mobile: kartu mengintip sejak awal (bentuk saja, tanpa teks), satu ketukan membuka. Carousel digeser dengan jari.
 - **Kartu project:** thumbnail, nama, satu kalimat masalah, peran, tombol "Lihat detail". Klik membuka halaman detail sendiri (`/projects/...`), bukan pop-up.
 - Kartu yang mengintip di folder Projects berisi thumbnail project (dekoratif, `alt=""`) dengan lapisan gelap tipis di bagian atas supaya nama terbaca. Di desktop kartu naik 60–70px saat hover sehingga gambarnya terbuka sekitar 100px; di HP hanya jalur sempit yang terlihat. Folder Certificates tanpa gambar.
-- **Kartu sertifikat:** nama program, progres (mis. 6 dari 8 kursus), batang progres, tombol "Verifikasi". Satu kartu per program.
+- **Kartu sertifikat:** nama program, progres (mis. 6 dari 8 kursus), batang progres, tombol "Verifikasi". Satu kartu per program. Program yang sudah punya sertifikat keseluruhan (Beginner Figma, Generative AI) punya tombol "Verifikasi" program. Program yang belum (Google UX, Figma Pro) menampilkan tombol "Lihat N kursus" (`<details>`, tertutup bawaan, jalan tanpa JavaScript) yang membuka daftar kursus selesai, tiap kursus berupa link verifikasi sendiri (area sentuh ≥ 44 px, tab baru).
 - Tidak ada pop-up dan tidak ada modal bertumpuk.
 
 **Halaman detail project:** judul, ringkasan satu kalimat, meta (peran, durasi, tools, individu/tim), masalah, proses dengan gambar, hasil, link prototype, project sebelumnya/berikutnya, tombol kembali ke Portofolio. Versi pertama 3–4 gambar per project, nanti 4–6.

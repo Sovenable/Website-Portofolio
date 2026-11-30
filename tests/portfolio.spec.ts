@@ -11,7 +11,8 @@ import { hasHorizontalOverflow } from './helpers';
  *             ada [data-track] (tabindex=0, aria-label) yang berisi kartu.
  *   Kartu   = [data-card="project"] (a[data-role="detail"], [data-role="role"],
  *             [data-role="thumb-empty"] hanya bila thumbnail tidak ada) dan
- *             [data-card="certificate"] ([role="progressbar"], a[data-role="verify"] bila ada verifyUrl).
+ *             [data-card="certificate"] ([role="progressbar"], a[data-role="verify"] bila program punya verifyUrl,
+ *             details[data-role="courses"] > a[data-role="verify-course"] bila ada daftar kursus).
  */
 
 const portfolio = (page: Page) => page.locator('#portfolio');
@@ -28,6 +29,21 @@ async function openPortfolio(page: Page) {
 }
 
 const transformOf = (el: Locator) => el.evaluate((node) => getComputedStyle(node).transform);
+
+// Kursus yang sudah selesai, disalin dari PDF sertifikat Coursera (nama dan kode verifikasi).
+const GOOGLE_UX = 'Google UX Design Professional Certificate';
+const GOOGLE_KURSUS: readonly (readonly [string, string])[] = [
+  ['Foundations of User Experience (UX) Design', 'CL1YPPKRWV4V'],
+  ['Start the UX Design Process: Empathize, Define, and Ideate', '3BI0XXT7GYR0'],
+  ['Build Wireframes and Low-Fidelity Prototypes', 'ACTSIZESQVAR'],
+  ['Conduct UX Research and Test Early Concepts', '1VQZQQ9IOIYK'],
+  ['Create High-Fidelity Designs and Prototypes in Figma', '8R44ZPJAP9NU'],
+  ['Build Dynamic User Interfaces (UI) for Websites', 'VBTZON0T2HNN'],
+];
+const FIGMA_PRO_BAGIAN: readonly (readonly [string, string])[] = [
+  ['Figma Pro Pt. 1: Auto Layouts, Grids & Components', 'J10G96E45B0G'],
+  ['Figma Pro Pt. 2: Interactions, Prototyping & UI Motion', '9P4FBYYKRXKQ'],
+];
 
 test.describe('folder dan isi (desktop 1280)', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
@@ -139,17 +155,83 @@ test.describe('folder dan isi (desktop 1280)', () => {
     await expect(batang).toHaveAttribute('aria-label', /\S+/);
   });
 
-  test('tombol "Verifikasi" hanya ada di kartu yang punya verifyUrl (Generative AI), dengan rel aman', async ({ page }) => {
+  test('"Verifikasi" program ada di Beginner Figma dan Generative AI dengan rel aman; Google UX dan Figma Pro tidak punya tombol program', async ({ page }) => {
     await openPortfolio(page);
-    await expect(certCards(page).locator('a[data-role="verify"]')).toHaveCount(1);
-    for (const nama of ['Google UX Design Professional Certificate', 'Beginner Figma', 'Figma Pro']) {
+    await expect(certCards(page).locator('a[data-role="verify"]')).toHaveCount(2);
+    for (const nama of [GOOGLE_UX, 'Figma Pro']) {
       await expect(certCard(page, nama).locator('a[data-role="verify"]'), nama).toHaveCount(0);
     }
-    const verifikasi = certCard(page, 'Generative AI').locator('a[data-role="verify"]');
-    await expect(verifikasi).toContainText('Verifikasi');
-    await expect(verifikasi).toHaveAttribute('href', 'https://coursera.org/verify/specialization/A1PTCTC1NKSD');
-    await expect(verifikasi).toHaveAttribute('rel', /noopener/);
-    await expect(verifikasi).toHaveAttribute('rel', /noreferrer/);
+    const program: [string, string][] = [
+      ['Beginner Figma', 'https://coursera.org/verify/specialization/U2DGRO36QKPB'],
+      ['Generative AI', 'https://coursera.org/verify/specialization/A1PTCTC1NKSD'],
+    ];
+    for (const [nama, href] of program) {
+      const verifikasi = certCard(page, nama).locator('a[data-role="verify"]');
+      await expect(verifikasi, nama).toContainText('Verifikasi');
+      await expect(verifikasi, nama).toHaveAttribute('href', href);
+      await expect(verifikasi, nama).toHaveAttribute('target', '_blank');
+      await expect(verifikasi, nama).toHaveAttribute('rel', /noopener/);
+      await expect(verifikasi, nama).toHaveAttribute('rel', /noreferrer/);
+    }
+  });
+
+  test('Google UX: daftar kursus tertutup dulu; "Lihat 6 kursus" membuka enam link verifikasi sesuai urutan', async ({ page }) => {
+    await openPortfolio(page);
+    await folder(page, 'certificates').click();
+    const kartu = certCard(page, GOOGLE_UX);
+    const detail = kartu.locator('details[data-role="courses"]');
+    const tautan = kartu.locator('a[data-role="verify-course"]');
+    await expect(detail).not.toHaveAttribute('open');
+    await expect(tautan.first()).toBeHidden();
+    await expect(detail.locator('summary')).toHaveText('Lihat 6 kursus');
+    await detail.locator('summary').click();
+    await expect(tautan).toHaveCount(6);
+    for (const el of await tautan.all()) await expect(el).toBeVisible();
+    await expect(tautan).toHaveText(GOOGLE_KURSUS.map(([nama]) => nama));
+    const href = await tautan.evaluateAll((els) => els.map((el) => el.getAttribute('href')));
+    expect(href).toEqual(GOOGLE_KURSUS.map(([, kode]) => `https://coursera.org/verify/${kode}`));
+    for (const el of await tautan.all()) {
+      await expect(el).toHaveAttribute('target', '_blank');
+      await expect(el).toHaveAttribute('rel', /noopener/);
+      await expect(el).toHaveAttribute('rel', /noreferrer/);
+      await expect(el).toHaveAttribute('aria-label', /^Verifikasi .+ \(tab baru\)$/);
+    }
+  });
+
+  test('Figma Pro: "Lihat 2 bagian" membuka dua link verifikasi; kartu lain tanpa daftar kursus', async ({ page }) => {
+    await openPortfolio(page);
+    await folder(page, 'certificates').click();
+    const kartu = certCard(page, 'Figma Pro');
+    await expect(kartu.locator('details[data-role="courses"] summary')).toHaveText('Lihat 2 bagian');
+    await kartu.locator('details[data-role="courses"] summary').click();
+    const tautan = kartu.locator('a[data-role="verify-course"]');
+    await expect(tautan).toHaveText(FIGMA_PRO_BAGIAN.map(([nama]) => nama));
+    const href = await tautan.evaluateAll((els) => els.map((el) => el.getAttribute('href')));
+    expect(href).toEqual(FIGMA_PRO_BAGIAN.map(([, kode]) => `https://coursera.org/verify/${kode}`));
+    for (const nama of ['Beginner Figma', 'Generative AI']) {
+      await expect(certCard(page, nama).locator('details'), nama).toHaveCount(0);
+    }
+  });
+
+  test('membuka daftar kursus tidak memanjangkan kartu lain; ditutup lagi, semua kartu sama tinggi lagi', async ({ page }) => {
+    await openPortfolio(page);
+    await folder(page, 'certificates').click();
+    const tinggi = async () => Promise.all((await certCards(page).all()).map(async (kartu) => (await kartu.boundingBox())!.height));
+    const selisih = (t: number[]) => Math.max(...t) - Math.min(...t);
+    expect(selisih(await tinggi()), 'tertutup: semua kartu sama tinggi').toBeLessThanOrEqual(1);
+    const google = certCard(page, GOOGLE_UX);
+    await google.locator('summary').click();
+    await expect
+      .poll(
+        async () => {
+          const t = await tinggi();
+          return t[0] - Math.max(t[1], t[2], t[3]);
+        },
+        { message: 'terbuka: kartu Google lebih tinggi, kartu lain tetap pendek' },
+      )
+      .toBeGreaterThan(100);
+    await google.locator('summary').click();
+    await expect.poll(async () => selisih(await tinggi())).toBeLessThanOrEqual(1);
   });
 
   test('tidak ada <a href=""> atau href="#" dan tidak ada gambar rusak (naturalWidth = 0)', async ({ page }) => {
@@ -196,9 +278,27 @@ test.describe('gambar di kartu folder Projects', () => {
     }
   });
 
-  test('folder Certificates tidak punya gambar', async ({ page }) => {
+  test('tiap kartu yang mengintip di folder Certificates punya gambar sertifikat yang ke-load (dekoratif, alt kosong)', async ({ page }) => {
     await openPortfolio(page);
-    await expect(folder(page, 'certificates').locator('img')).toHaveCount(0);
+    const peeks = folder(page, 'certificates').locator('[data-role="peek"]');
+    await expect(peeks).toHaveCount(3);
+    await expect(peeks.locator('.folder__peek-title')).toHaveText([
+      'Google UX Design Professional Certificate',
+      'Beginner Figma UI/UX Design Essentials',
+      'Figma Pro',
+    ]);
+    for (const peek of await peeks.all()) {
+      const img = peek.locator('img');
+      await expect(img).toHaveCount(1);
+      await expect(img).toHaveAttribute('alt', '');
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+      const z = await peek.evaluate((el) => ({
+        judul: Number(getComputedStyle(el.querySelector('.folder__peek-title')!).zIndex),
+        gambar: Number(getComputedStyle(el.querySelector('img')!).zIndex),
+      }));
+      expect(z.judul).toBeGreaterThan(z.gambar);
+    }
   });
 
   test('nama project di kartu tetap di atas gambar (z-index lebih tinggi) dan teksnya benar', async ({ page }) => {
@@ -313,6 +413,37 @@ test.describe('layar sempit dan sedang', () => {
       }
     });
   }
+});
+
+test.describe('daftar kursus sertifikat: ukuran layar dan tanpa JavaScript', () => {
+  for (const lebar of [320, 375, 768, 1280]) {
+    test(`${lebar}: daftar kursus Google UX terbuka tanpa overflow halaman; tombol dan link ≥ 44 px`, async ({ page }) => {
+      await page.setViewportSize({ width: lebar, height: 800 });
+      await openPortfolio(page);
+      await folder(page, 'certificates').click();
+      const kartu = certCard(page, GOOGLE_UX);
+      const ringkasan = kartu.locator('details[data-role="courses"] summary');
+      await ringkasan.scrollIntoViewIfNeeded();
+      expect((await ringkasan.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      await ringkasan.click();
+      for (const el of await kartu.locator('a[data-role="verify-course"]').all()) {
+        expect((await el.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      }
+      expect(await hasHorizontalOverflow(page)).toBe(false);
+    });
+  }
+
+  test.describe('tanpa JavaScript', () => {
+    test.use({ javaScriptEnabled: false, viewport: { width: 1280, height: 800 } });
+
+    test('daftar kursus tetap bisa dibuka (details bawaan browser)', async ({ page }) => {
+      await page.goto('/');
+      const kartu = certCard(page, GOOGLE_UX);
+      await kartu.locator('details[data-role="courses"] summary').click();
+      await expect(kartu.locator('a[data-role="verify-course"]')).toHaveCount(6);
+      await expect(kartu.locator('a[data-role="verify-course"]').first()).toBeVisible();
+    });
+  });
 });
 
 test.describe('navigasi ke #portfolio', () => {

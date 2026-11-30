@@ -13,7 +13,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
   <div class="pf__folders" data-folders role="group" aria-label="Pilih isi portofolio">
     <FolderCard name="projects" label="Projects" count={projects.length} previews={projects.map((p) => ({ title: p.data.title, thumbnail: p.data.thumbnail }))} selected />
-    <FolderCard name="certificates" label="Certificates" count={certificates.length} previews={certificates.map((c) => ({ title: c.name }))} />
+    <FolderCard name="certificates" label="Certificates" count={certificates.length} previews={certificates.map((c) => ({ title: c.name, thumbnail: c.thumbnail }))} />
   </div>
 
   <div class="pf__carousel" data-carousel>

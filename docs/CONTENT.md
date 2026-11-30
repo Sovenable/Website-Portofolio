@@ -143,11 +143,15 @@ Struktur tiap project: judul, 1 kalimat masalah, peran, tools, proses (3–4 poi
 
 ## Sertifikat (folder Certificates, kartu per program)
 Tiap kartu: nama program, penerbit, status/progres, tahun, tombol "Verifikasi" (link verifikasi Coursera).
-1. Google UX Design Professional Certificate — 6 dari 8 kursus selesai (daftar kursus selesai tampil di dalam kartu) [daftar 6 kursus + link verifikasi: BELUM]. Penerbit di kartu ditulis "Google" (diambil dari nama sertifikat; Fakhri belum memastikan).
-2. Beginner Figma UI/UX Design Essentials — selesai, Coursera, 2026 [link: BELUM]
-3. Figma Pro — 2 dari 4 bagian selesai, Coursera, 2026 [link: BELUM]
+1. Google UX Design Professional Certificate — 6 dari 8 kursus selesai; belum ada sertifikat keseluruhan, jadi kartu memuat daftar enam kursus (dibuka lewat "Lihat 6 kursus", tertutup bawaan), tiap kursus berlink verifikasi Coursera https://coursera.org/verify/<kode>: Foundations of User Experience (UX) Design CL1YPPKRWV4V; Start the UX Design Process: Empathize, Define, and Ideate 3BI0XXT7GYR0; Build Wireframes and Low-Fidelity Prototypes ACTSIZESQVAR; Conduct UX Research and Test Early Concepts 1VQZQQ9IOIYK; Create High-Fidelity Designs and Prototypes in Figma 8R44ZPJAP9NU; Build Dynamic User Interfaces (UI) for Websites VBTZON0T2HNN. Penerbit di kartu ditulis "Google" (diambil dari nama sertifikat; Fakhri belum memastikan).
+2. Beginner Figma UI/UX Design Essentials — selesai (3 kursus), Coursera/Skillshare, 24 Nov 2026 — verifikasi program: https://coursera.org/verify/specialization/U2DGRO36QKPB
+3. Figma Pro — 2 dari 4 bagian selesai, Coursera/Skillshare, 2026; kartu memuat daftar dua bagian (dibuka lewat "Lihat 2 bagian"): Figma Pro Pt. 1: Auto Layouts, Grids & Components J10G96E45B0G; Figma Pro Pt. 2: Interactions, Prototyping & UI Motion 9P4FBYYKRXKQ (link https://coursera.org/verify/<kode>)
 4. Generative AI for UI UX Design — IBM & SkillUp (Coursera), 23 Nov 2026 — verifikasi: https://coursera.org/verify/specialization/A1PTCTC1NKSD
    - Jangan salin kalimat promosi "job-ready skills" dari sertifikat.
+
+## Gambar sertifikat (folder Certificates)
+- Thumbnail di kartu yang mengintip dirender dari PDF sertifikat Coursera (halaman 1, 1200px, WebP, tanpa EXIF) di `src/assets/certificates/<id>.webp`: google-ux (sertifikat kursus Foundations of User Experience (UX) Design, karena belum ada sertifikat program), figma-essentials (sertifikat program), figma-pro (sertifikat Pt. 1), genai-ui-ux (sertifikat program).
+- Gambar Google UX dan Figma Pro adalah sertifikat satu kursus, bukan sertifikat program. Kartunya tetap jujur: "6 dari 8 kursus" dan "2 dari 4 bagian". Ganti dengan sertifikat program begitu ada.
 
 ## Tidak ditampilkan
 Folder Awards (belum ada), chip status di hero, nama pembimbing dan rekan PKL, klaim PHP/MySQL, nomor HP, alamat rumah, Figma Community dan GitHub (untuk sementara).
