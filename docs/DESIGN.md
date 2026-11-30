@@ -124,7 +124,7 @@ Susunan halaman detail (30 Nov 2026): tombol "Kembali ke Portofolio" di atas, ju
 
 Aturan menulis isi proses: tiap tahap satu `##`, sub-bagian `###`, daftar poin atau bernomor boleh. Gambar ditaruh di samping tahapnya dengan `![alt](../../assets/projects/<slug>/01-nama.png)`, diikuti satu paragraf miring sebagai keterangan. Gambar selebar kolom isi dan tidak pernah melebihi layar. Satu gambar per tahap, bukan tangkapan seluruh halaman PDF (teksnya tidak terbaca di HP).
 
-**Contact:** email (dirakit lewat JavaScript supaya tidak mudah diambil bot), LinkedIn, tombol CV. Tanpa formulir. Tanpa nomor HP dan alamat rumah.
+**Contact:** email (dirakit lewat JavaScript supaya tidak mudah diambil bot), LinkedIn, tombol CV. Tanpa formulir. Tanpa nomor HP dan alamat rumah. Tata letak (30 Nov 2026, [Fakhri minta lebih "waw"]): ≥1280px dua kolom, teks di kiri (judul, kalimat pembuka besar dengan font heading, kalimat pengantar) dan panel kaca di kanan berisi alamat email besar, tombol "Salin email" (konfirmasi lewat teks "Tersalin", bukan gerak), lalu "Buka LinkedIn" dan "Unduh CV" (tombol utama). Di bawah 1280px panel turun di bawah teks. Cahaya indigo di belakang seperti hero. Tanpa JavaScript: blok email hilang dan pesan cadangan mengarah ke LinkedIn.
 
 **404:** kode 404, judul "Halaman tidak ditemukan", satu kalimat penjelasan, dan tombol "Kembali ke Home".
 
@@ -161,7 +161,7 @@ Mobile-first. Tiga lebar patokan: **375px**, **768px**, **1280px**. Tailwind: `m
 | About | teks lalu foto, ditumpuk | dua kolom | dua kolom |
 | Timeline | dua kolom ditumpuk, tanpa scroll dalam, tag pindah ke baris jabatan | dua kolom, kanan di-scroll sendiri | idem, tag di samping tahun |
 | Portofolio | folder berjajar atau ditumpuk sesuai lebar, kartu digeser jari | dua folder berdampingan | idem, tiga kartu project terlihat sekaligus |
-| Contact | ditumpuk | satu baris | satu baris |
+| Contact | teks lalu panel, tombol ditumpuk | teks lalu panel, tombol satu baris | dua kolom: teks kiri, panel kanan |
 | Detail project | satu kolom | satu kolom, gambar lebih besar | meta di samping isi |
 
 Aturan lintas lebar:

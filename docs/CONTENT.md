@@ -15,7 +15,7 @@ Tanda [BELUM] = belum diisi, jangan ditebak.
 - Email: fakhrinur16@gmail.com — dirakit lewat JavaScript supaya tidak terbaca bot spam di kode mentah
 - LinkedIn: https://www.linkedin.com/in/m-fakhri-nur/
 - Figma Community dan GitHub: TIDAK ditampilkan dulu (masih kosong / belum rapi). Ditambahkan nanti, lihat bagian "Setelah website jadi".
-- CV: sementara memakai salinan dari CV Siap Kerja (file asli dari Fakhri), dengan dua perubahan: nomor HP dihapus, dan tanggal sertifikasi hanya "November 2026" (rentang "– November 2060" adalah bug generator Siap Kerja). Salinan dibuat saat setup repo, disimpan sebagai file tetap (public/cv.pdf), akan ditimpa CV ATS baru setelah website kelar. Tombol CV aktif begitu file ada.
+- CV: `public/cv.pdf`, CV ATS baru buatan 30 Nov 2026 (A4, satu halaman, satu kolom, teks bisa diseleksi). Versi publik tanpa nomor HP, lokasi hanya "Bandar Lampung", memuat link portofolio https://portofolio-fakhrinur.vercel.app/ dan LinkedIn. Versi untuk melamar (ada nomor HP) tidak dipasang di website. Isi CV tidak boleh menambah klaim di luar dokumen ini. Tombol CV aktif karena file ada.
 
 ### Foto (3 foto wisuda dari Fakhri; nama file asli 10.jpg, 8.jpg, 16.jpg)
 Peran (disetujui Fakhri):
@@ -155,7 +155,6 @@ Folder Awards (belum ada), chip status di hero, nama pembimbing dan rekan PKL, k
 ## Setelah website jadi (daftar tugas Fakhri)
 - Rapikan Figma Community: nama lengkap, handle (misalnya fakhrinur), title "UI/UX designer"; isi dengan sesuatu yang layak dilihat
 - Rapikan GitHub (akun Sovenable): README profil singkat, pin repo website ini, jadikan repo tugas kosong/tidak relevan private
-- Buat CV ATS baru (dibantu Claude), timpa cv.pdf, ganti link portofolio di CV ke website
 - Tambahkan Figma Community dan GitHub ke blok Kontak
 - Tambahkan project ke-4 (website portofolio ini)
 
