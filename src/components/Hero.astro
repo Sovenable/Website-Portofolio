@@ -1,0 +1,224 @@
+---
+import { Image } from 'astro:assets';
+import heroCutout from '../assets/hero-cutout.webp';
+
+const TAGLINE = 'Lulusan Teknik Informatika ITERA yang berfokus pada UI/UX design.';
+---
+
+<section id="home" class="hero" aria-label="Perkenalan">
+  <div class="hero__glow" data-layer="glow" aria-hidden="true"></div>
+
+  <h1 class="hero__name" data-layer="name"><span class="hero__name-line">Muhammad</span> <span class="hero__name-line">Fakhri Nur</span></h1>
+
+  <div class="hero__photo" data-layer="photo">
+    <Image
+      src={heroCutout}
+      alt="Muhammad Fakhri Nur mengenakan toga dan topi wisuda, menoleh ke kiri"
+      widths={[480, 720, 960]}
+      sizes="(min-width: 768px) 45vw, 90vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+
+  <div class="hero__text" data-layer="text">
+    <p class="hero__tagline">{TAGLINE}</p>
+    <div class="hero__actions">
+      <a class="btn btn-primary" href="#portfolio">Lihat Project</a>
+      <a class="btn btn-secondary" href="/cv.pdf" target="_blank" rel="noopener noreferrer">Unduh CV</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initHero } from '../scripts/hero';
+  initHero();
+</script>
+
+<style>
+  /* ---------- Mobile (dasar): nama, tagline, foto, tombol ditumpuk ---------- */
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding: calc(var(--nav-h) + 8px) 24px 24px;
+    overflow: clip;
+  }
+
+  .hero__glow {
+    position: absolute;
+    z-index: 0;
+    top: 36%;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: min(110vw, 34rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--color-glow-indigo), transparent);
+    pointer-events: none;
+  }
+
+  .hero__name {
+    order: 1;
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: clamp(2.75rem, 14vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .hero__name-line {
+    display: block;
+  }
+
+  /* Lapisan teks tidak punya kotak di mobile supaya tagline dan tombol bisa
+     disisipkan di sekitar foto lewat "order". */
+  .hero__text {
+    display: contents;
+  }
+
+  .hero__tagline {
+    order: 2;
+    position: relative;
+    z-index: 3;
+    margin: 12px 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--color-text-2);
+  }
+
+  .hero__photo {
+    order: 3;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    flex: 1 1 0;
+    min-height: 12rem;
+    margin-top: 8px;
+    margin-bottom: -48px;
+  }
+
+  .hero__photo :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    /* Kaki memudar ke latar supaya tidak ada tepi potong di tengah layar */
+    -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+  }
+
+  .hero__actions {
+    order: 4;
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  /* ---------- Animasi pembuka: kondisi awal hanya bila JS aktif dan gerak tidak dikurangi ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js:not([data-hero-ready])) [data-layer='glow'],
+    :global(html.js:not([data-hero-ready])) [data-layer='name'],
+    :global(html.js:not([data-hero-ready])) [data-layer='photo'],
+    :global(html.js:not([data-hero-ready])) [data-layer='text'] > * {
+      opacity: 0;
+    }
+  }
+
+  /* ---------- Desktop ≥ 768px: teks kiri, foto kanan, nama masuk ke belakang kepala ---------- */
+  @media (min-width: 768px) {
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: var(--nav-h) auto auto 1fr;
+      column-gap: 24px;
+      align-items: start;
+      padding: 0 40px;
+    }
+
+    .hero__glow {
+      top: 14%;
+      left: auto;
+      right: 0;
+      margin-inline: auto 4vw;
+      width: min(54vw, 46rem);
+    }
+
+    .hero__name {
+      grid-area: 2 / 1 / 3 / -1;
+      padding-top: 6vh;
+      font-size: clamp(3rem, 9vw, 7rem);
+      line-height: 0.95;
+      white-space: nowrap;
+      text-wrap: nowrap;
+    }
+
+    .hero__text {
+      grid-area: 3 / 1 / 4 / 2;
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-top: 24px;
+    }
+
+    .hero__tagline {
+      margin: 0;
+      max-width: 26rem;
+      font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+    }
+
+    .hero__actions {
+      margin: 0;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      width: fit-content;
+    }
+
+    .hero__photo {
+      grid-area: 1 / 2 / -1 / 3;
+      align-self: end;
+      justify-content: flex-end;
+      flex: none;
+      min-height: 0;
+      height: auto;
+      margin: 0;
+    }
+
+    /* Foto sedikit lebih besar: puncak topi tetap di bawah navbar, kaki keluar
+       dari tepi bawah layar (dipotong overflow hero). */
+    .hero__photo :global(img) {
+      position: static;
+      width: auto;
+      height: auto;
+      max-height: calc(100dvh - var(--nav-h) + 8vh);
+      margin-bottom: -8vh;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+
+  /* ≥ 1280px: gutter samping 80px supaya isi tidak menempel ke tepi layar lebar */
+  @media (min-width: 1280px) {
+    .hero {
+      padding-inline: 80px;
+    }
+
+    .hero__name {
+      font-size: clamp(7rem, 12vw, 15rem);
+    }
+  }
+</style>

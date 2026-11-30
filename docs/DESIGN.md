@@ -57,7 +57,7 @@ Kontras terukur (WCAG, batas teks biasa 4,5:1):
 - Di-host sendiri lewat paket Fontsource (bukan dimuat dari Google), format WOFF2, subset Latin, `font-display: swap`. Hanya bobot yang dipakai yang dimuat. [default]
 - Maksimal dua bobot per font.
 - Ukuran (dasar, boleh disesuaikan saat build selama aturan di bawah dipenuhi) [default]:
-  - Nama di hero: `clamp(1.75rem, 7.5vw, 7.5rem)`. Di 375px boleh pecah jadi dua baris, tidak boleh terpotong.
+  - Nama di hero: dua baris ("Muhammad" / "Fakhri Nur"). Desktop ≥1280px `clamp(7rem, 12vw, 15rem)`, 768–1279px `clamp(3rem, 9vw, 7rem)`, mobile `clamp(2.75rem, 14vw, 4.5rem)`. Tidak boleh terpotong di 320px.
   - Judul section: `clamp(1.75rem, 4vw, 2.5rem)`.
   - Isi: 16px, tinggi baris 1,6. Teks kecil (tanggal, meta): minimal 12px. Tidak ada teks di bawah 12px.
   - Lebar baris teks panjang maksimal sekitar 65 karakter.
@@ -69,7 +69,7 @@ Semua nilai di bagian ini adalah [default].
 
 - Skala jarak berbasis 8px: 4, 8, 12, 16, 24, 32, 48, 64, 96.
 - Jarak vertikal antar section: 96px di desktop, 64px di mobile.
-- Gutter samping: 24px di mobile, 40px di desktop.
+- Gutter samping: 24px di mobile, 40px di 768–1279px, 80px di ≥1280px. [Fakhri]
 - Radius: kontrol dan tombol 8px, kartu 12px, pil navbar dan chip 999px.
 - Tidak ada drop shadow. Kedalaman dibuat dari garis tepi dan lapisan latar.
 - Cincin fokus: 2px `#5aa9ff` dengan jarak 2–4px, terlihat di semua elemen yang bisa difokus.
@@ -87,7 +87,7 @@ Semua nilai di bagian ini adalah [default].
 
 **Hero** (urutan: nama → tagline → tombol; chip status **dihapus** [Fakhri])
 - Desktop: teks di kiri, foto cutout di kanan keluar dari tepi bawah layar. Nama sedikit masuk ke belakang kepala. Lapisan dari belakang ke depan: cahaya latar → nama besar → foto → tagline dan tombol.
-- Mobile: nama, tagline (dua baris), foto, dua tombol ditumpuk. Nama tidak masuk ke belakang kepala.
+- Mobile: nama, tagline, foto, dua tombol sama lebar berdampingan (ditumpuk di layar sangat sempit). Foto mengisi sisa tinggi layar, kakinya memudar ke latar di belakang tombol. Nama tidak masuk ke belakang kepala.
 - Tagline: "Lulusan Teknik Informatika ITERA yang berfokus pada UI/UX design."
 - Foto: 8.jpg dipotong dari latar putih. Teks alternatif jelas. Nama, peran, dan tombol harus terlihat tanpa scroll di 375px dan 1280px.
 
