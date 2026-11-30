@@ -1,4 +1,5 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
+import { settleReveal } from './helpers';
 
 /*
  * Kontrak markup Task 3 (dipenuhi oleh About.astro dan Timeline.astro):
@@ -227,6 +228,7 @@ test.describe('revisi tampilan About', () => {
     await expect(logos).toHaveCount(6);
     for (const img of await logos.all()) {
       await img.scrollIntoViewIfNeeded();
+      await settleReveal(img);
       const nama = (await img.getAttribute('alt')) ?? 'logo';
       const bingkai = (await img.locator('xpath=..').boundingBox())!;
       const gambar = (await img.boundingBox())!;

@@ -9,7 +9,7 @@ const magang = experience.filter((item) => item.group === 'magang');
 const organisasi = experience.filter((item) => item.group === 'organisasi');
 ---
 
-<div class="timeline">
+<div class="timeline" data-reveal>
   <section class="timeline__col" aria-labelledby="tl-pendidikan">
     <h3 id="tl-pendidikan" class="timeline__title">Pendidikan</h3>
     <TimelineGroup group="pendidikan" items={education} />
