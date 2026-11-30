@@ -87,6 +87,7 @@ Semua nilai di bagian ini adalah [default].
 
 **Hero** (urutan: nama → tagline → tombol; chip status **dihapus** [Fakhri])
 - Desktop: teks di kiri, foto cutout di kanan keluar dari tepi bawah layar. Nama sedikit masuk ke belakang kepala. Lapisan dari belakang ke depan: cahaya latar → nama besar → foto → tagline dan tombol.
+- Layar lebar tapi portrait (iPad tegak, "situs desktop" di HP): tinggi hero dibatasi 46rem, kaki foto memudar di dasar hero. Posisi foto di kasus ini belum punya wireframe; sengaja dibiarkan sampai ada acuan dari Figma. [Fakhri]
 - Mobile: nama, tagline, foto, dua tombol sama lebar berdampingan (ditumpuk di layar sangat sempit). Foto mengisi sisa tinggi layar, kakinya memudar ke latar di belakang tombol. Nama tidak masuk ke belakang kepala.
 - Tagline: "Lulusan Teknik Informatika ITERA yang berfokus pada UI/UX design."
 - Foto: 8.jpg dipotong dari latar putih. Teks alternatif jelas. Nama, peran, dan tombol harus terlihat tanpa scroll di 375px dan 1280px.
