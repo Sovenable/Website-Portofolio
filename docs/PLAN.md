@@ -327,7 +327,7 @@ test('tidak ada animasi CSS dengan iteration-count infinite', ...)
 ```
 - [ ] **Step 2:** Jalankan tes. Harapan: GAGAL.
 - [ ] **Step 3: Implementasikan `initReveal()` dan `initNavActive()`.** Kondisi awal tersembunyi hanya lewat kelas `js` dan hanya bila tidak ada `prefers-reduced-motion: reduce`.
-- [ ] **Step 4:** Telusuri semua gerak di Task 1–6 dan perbaiki yang melanggar Global Constraints.
+- [ ] **Step 4:** Telusuri semua gerak di Task 1–6 dan perbaiki yang melanggar Global Constraints. (Scroll halus dan titik berhenti menu sudah dikerjakan di `fix/scroll-navigasi`, tes di `tests/scroll.spec.ts`.)
 - [ ] **Step 5:** Jalankan semua tes. Harapan: LULUS.
 - [ ] **Step 6:** Commit `feat/gerak`, push, PR.
 
