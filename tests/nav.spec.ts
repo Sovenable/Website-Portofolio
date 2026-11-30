@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 
 const nav = (page: Page) => page.getByRole('navigation', { name: 'Utama' });
-const LINKS = ['Home', 'About', 'Portofolio', 'Contact'];
+const LINKS = ['Beranda', 'Tentang', 'Portofolio', 'Kontak'];
 
 async function expectHitTargets(page: Page) {
   const items = await nav(page).locator('a:visible, button:visible').all();
@@ -17,7 +17,7 @@ async function expectHitTargets(page: Page) {
 test.describe('desktop 1280', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('Home, About, Portofolio, Contact, dan CV terlihat', async ({ page }) => {
+  test('Beranda, Tentang, Portofolio, Kontak, dan CV terlihat', async ({ page }) => {
     await page.goto('/');
     for (const name of [...LINKS, 'CV']) {
       await expect(nav(page).getByRole('link', { name, exact: true })).toBeVisible();
@@ -28,7 +28,7 @@ test.describe('desktop 1280', () => {
   test('link CV menuju /cv.pdf dan link section menuju id-nya', async ({ page }) => {
     await page.goto('/');
     await expect(nav(page).getByRole('link', { name: 'CV', exact: true })).toHaveAttribute('href', '/cv.pdf');
-    await expect(nav(page).getByRole('link', { name: 'About', exact: true })).toHaveAttribute('href', '#about');
+    await expect(nav(page).getByRole('link', { name: 'Tentang', exact: true })).toHaveAttribute('href', '#about');
     await expect(nav(page).getByRole('link', { name: 'Portofolio', exact: true })).toHaveAttribute('href', '#portfolio');
   });
 
@@ -43,7 +43,7 @@ test.describe('desktop 1280', () => {
       document.body.style.minHeight = '3000px';
       window.scrollTo({ top: 1500, behavior: 'instant' });
     });
-    const box = await nav(page).getByRole('link', { name: 'Home', exact: true }).boundingBox();
+    const box = await nav(page).getByRole('link', { name: 'Beranda', exact: true }).boundingBox();
     expect(box!.y).toBeLessThan(100);
     expect(box!.y).toBeGreaterThanOrEqual(0);
   });
@@ -76,7 +76,7 @@ test.describe('mobile 375', () => {
     }
     await page.keyboard.press('Escape');
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await expect(nav(page).getByRole('link', { name: 'Home', exact: true })).toBeHidden();
+    await expect(nav(page).getByRole('link', { name: 'Beranda', exact: true })).toBeHidden();
     await expect(toggle).toBeFocused();
   });
 
@@ -87,7 +87,7 @@ test.describe('mobile 375', () => {
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await toggle.click();
-    await nav(page).getByRole('link', { name: 'About', exact: true }).click();
+    await nav(page).getByRole('link', { name: 'Tentang', exact: true }).click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   });
 

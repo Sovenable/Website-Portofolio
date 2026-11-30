@@ -12,7 +12,7 @@ Urutan prioritas kalau dua aturan bentrok: BRIEF.md (tujuan) > IA.md (struktur) 
 - **Satu tanda khas: hero berlapis.** Nama besar di belakang, foto cutout di depan, teks di atas, semuanya di atas latar gradien abstrak gelap. Bagian lain sengaja tenang supaya hero yang diingat. [Fakhri, sudah dilihat di simulasi]
 - **Latar abstrak dari gradien CSS berlapis** (cahaya indigo di belakang foto, ungu di sudut kanan, navy di bawah, tepi digelapkan). Tanpa gambar, ukuran nol, tajam di layar apa pun. [default]
 - **Kartu kaca ringan:** isi putih 6%, garis tepi putih 12%, tanpa blur berat. Alasan: blur besar plus parallax menyendatkan HP kelas menengah dan mengganggu skor Lighthouse mobile. [default]
-- **Referensi hanya sumber pola** (hero berlapis, animasi scroll, kartu folder, timeline dua kolom). Tidak disalin. Kekurangan referensi yang dihindari: navigasi menimpa judul "About Me".
+- **Referensi hanya sumber pola** (hero berlapis, animasi scroll, kartu folder, timeline dua kolom). Tidak disalin. Kekurangan referensi yang dihindari: navigasi menimpa judul "Tentang Saya".
 
 ## 2. Warna
 
@@ -77,7 +77,7 @@ Semua nilai di bagian ini adalah [default].
 ## 5. Komponen
 
 **Navbar**
-- Desktop: pil kaca ringan berisi Home · About · Portofolio · Contact, dan pil terpisah "CV". Menempel di atas saat scroll. Item aktif diisi `#0f6ae0` dengan teks putih (bukan cuma beda warna).
+- Desktop: pil kaca ringan berisi Beranda · Tentang · Portofolio · Kontak, dan pil terpisah "CV". Menempel di atas saat scroll. Item aktif diisi `#0f6ae0` dengan teks putih (bukan cuma beda warna).
 - Navbar selebar layar. Hanya isi halaman yang dibatasi lebar 1280px.
 - Mobile: ikon burger di **kanan atas**. Panel menu meluncur dari kanan (200 ms), berisi link besar dan CV. Tertutup lewat tombol X, tombol Esc, atau ketukan pada salah satu link. Fokus terkunci di panel selama terbuka dan kembali ke tombol burger saat tertutup. [Fakhri memilih burger]
 
@@ -105,7 +105,7 @@ Semua nilai di bagian ini adalah [default].
 - Mobile: dua kolom ditumpuk, tanpa scroll di dalam scroll.
 - Strip Skill dan Tools: deretan chip kaca ringan (Figma sebagai utama, Maze, Canva, HTML dan CSS dasar) dan tiga kelompok kemampuan (research, design, evaluation). [default; isi masih dicek ulang di CONTENT.md]
 
-**Menggulung dari menu** [Fakhri, 30 Nov 2026]: klik Home/About/Portofolio/Contact menggulung dengan animasi halus (CSS `scroll-behavior: smooth`, mati di "kurangi gerakan") dan berhenti tepat di tepi atas section, sehingga section sebelumnya tidak mengintip. `scroll-padding-top` = 0; supaya judul tidak tertutup navbar, setiap section memberi `padding-top` ≥ 96px (berlaku juga untuk Contact nanti).
+**Menggulung dari menu** [Fakhri, 30 Nov 2026]: klik Beranda/Tentang/Portofolio/Kontak menggulung dengan animasi halus (CSS `scroll-behavior: smooth`, mati di "kurangi gerakan") dan berhenti tepat di tepi atas section, sehingga section sebelumnya tidak mengintip. `scroll-padding-top` = 0; supaya judul tidak tertutup navbar, setiap section memberi `padding-top` ≥ 96px (berlaku juga untuk Contact nanti).
 
 **Portofolio: kartu folder**
 - Dua folder berdampingan di tengah, **Projects (3)** dan **Certificates (4)**. Tidak ada folder Awards. Judul section: "Portofolio" [default, mengikuti label menu].
@@ -123,6 +123,8 @@ Semua nilai di bagian ini adalah [default].
 Susunan halaman detail (30 Nov 2026): tombol "Kembali ke Portofolio" di atas, judul dan ringkasan, kotak meta (Peran, Durasi, Tools, Pengerjaan individu/tim, Konteks bila ada), lalu Masalah, isi proses dari file project, Hasil, dan Tautan. Bagian yang datanya belum ada tidak dirender (mis. ChroniCare+ belum punya Tautan). Tombol tautan luar berawalan kata kerja ("Buka prototype lo-fi"). Di bawahnya kartu project sebelumnya/berikutnya berdasar urutan `order`; project pertama tanpa "Sebelumnya", terakhir tanpa "Berikutnya". Kolom isi maksimal 70 karakter per baris. Gambar proses ditambahkan nanti, halaman sudah rapi tanpanya.
 
 Aturan menulis isi proses: tiap tahap satu `##`, sub-bagian `###`, daftar poin atau bernomor boleh. Gambar ditaruh di samping tahapnya dengan `![alt](../../assets/projects/<slug>/01-nama.png)`, diikuti satu paragraf miring sebagai keterangan. Gambar selebar kolom isi dan tidak pernah melebihi layar. Satu gambar per tahap, bukan tangkapan seluruh halaman PDF (teksnya tidak terbaca di HP).
+
+**Bahasa antarmuka** [Fakhri, 30 Nov 2026, atas saran teman]: semua menu dan judul memakai bahasa Indonesia supaya konsisten dan tidak tercampur saat halaman diterjemahkan browser: Beranda, Tentang, Portofolio, Kontak; "Tentang Saya", "Keahlian dan Alat"; folder "Project" dan "Sertifikat". Anchor URL tetap `#home`, `#about`, `#portfolio`, `#contact`. Nama proper seperti "About – Kabinet" (halaman di desain KM ITERA) tidak diterjemahkan. Dijaga oleh `tests/bahasa.spec.ts`.
 
 **Contact:** email (dirakit lewat JavaScript supaya tidak mudah diambil bot), LinkedIn, tombol CV. Tanpa formulir. Tanpa nomor HP dan alamat rumah. Tata letak (30 Nov 2026, [Fakhri minta lebih "waw"]): ≥1280px dua kolom, teks di kiri (judul, kalimat pembuka besar dengan font heading, kalimat pengantar) dan panel kaca di kanan berisi alamat email besar, tombol "Salin email" (konfirmasi lewat teks "Tersalin", bukan gerak), lalu "Buka LinkedIn" dan "Unduh CV" (tombol utama). Di bawah 1280px panel turun di bawah teks. Cahaya indigo di belakang seperti hero. Tanpa JavaScript: blok email hilang dan pesan cadangan mengarah ke LinkedIn.
 

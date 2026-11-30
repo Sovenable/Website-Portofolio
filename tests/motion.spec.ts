@@ -107,13 +107,13 @@ test.describe('reveal saat scroll (desktop 1280)', () => {
 test.describe('menu aktif (aria-current)', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('di paling atas: Home aktif, tepat satu link aktif', async ({ page }) => {
+  test('di paling atas: Beranda aktif, tepat satu link aktif', async ({ page }) => {
     await page.goto('/');
     await expect(navLink(page, '#home')).toHaveAttribute('aria-current', 'true');
     await expect(page.locator('nav[aria-label="Utama"] [aria-current]')).toHaveCount(1);
   });
 
-  test('scroll ke #about: link "About" punya aria-current="true", Home tidak', async ({ page }) => {
+  test('scroll ke #about: link "Tentang" punya aria-current="true", Beranda tidak', async ({ page }) => {
     await page.goto('/');
     await jumpTo(page, 'about');
     await expect(navLink(page, '#about')).toHaveAttribute('aria-current', 'true');
@@ -128,7 +128,7 @@ test.describe('menu aktif (aria-current)', () => {
     await expect(navLink(page, '#about')).not.toHaveAttribute('aria-current', 'true');
   });
 
-  test('di paling bawah: Contact aktif walau section-nya pendek', async ({ page }) => {
+  test('di paling bawah: Kontak aktif walau section-nya pendek', async ({ page }) => {
     await page.goto('/');
     await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
     await expect(navLink(page, '#contact')).toHaveAttribute('aria-current', 'true');

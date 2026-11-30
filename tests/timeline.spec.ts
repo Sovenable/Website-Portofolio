@@ -3,7 +3,7 @@ import { settleReveal } from './helpers';
 
 /*
  * Kontrak markup Task 3 (dipenuhi oleh About.astro dan Timeline.astro):
- *   <section id="about"> dengan <h2>About Me</h2>
+ *   <section id="about"> dengan <h2>Tentang Saya</h2>
  *   ol[data-group="pendidikan" | "magang" | "organisasi"] berisi li[data-item]
  *   di tiap item: [data-role="number" | "title" | "subtitle" | "period" | "tag" | "logo"]
  *   item pengalaman = <details> dengan <summary>; isi detail di [data-role="details"]
@@ -154,7 +154,7 @@ test.describe('isi timeline (desktop 1280)', () => {
     await expect(about(page).locator('[data-role="tag"]')).toHaveCount(1);
   });
 
-  test('About: teks perkenalan, foto, dan strip Skill & Tools', async ({ page }) => {
+  test('About: teks perkenalan, foto, dan strip Keahlian dan Alat', async ({ page }) => {
     await openAbout(page);
     await expect(about(page).getByText('Saya Fakhri, lulusan Teknik Informatika ITERA tahun 2026.')).toBeVisible();
     const foto = about(page).locator('img[data-role="about-photo"]');
@@ -213,7 +213,7 @@ test.describe('navigasi ke #about', () => {
       await page.goto('/#about');
       await expect(page.locator('#about')).toBeAttached();
       await page.waitForTimeout(300);
-      const judul = (await about(page).getByRole('heading', { level: 2, name: 'About Me' }).boundingBox())!;
+      const judul = (await about(page).getByRole('heading', { level: 2, name: 'Tentang Saya' }).boundingBox())!;
       const header = (await page.locator('.site-header').boundingBox())!;
       expect(judul.y, `${viewport.width}px: judul harus di bawah navbar`).toBeGreaterThanOrEqual(header.y + header.height - 1);
     }

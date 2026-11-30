@@ -48,14 +48,14 @@ const FIGMA_PRO_BAGIAN: readonly (readonly [string, string])[] = [
 test.describe('folder dan isi (desktop 1280)', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('judul section "Portofolio"; dua folder: Projects (3) dan Certificates (4), tanpa Awards', async ({ page }) => {
+  test('judul section "Portofolio"; dua folder: Project (3) dan Sertifikat (4), tanpa Awards', async ({ page }) => {
     await openPortfolio(page);
     await expect(portfolio(page).getByRole('heading', { level: 2, name: 'Portofolio' })).toBeVisible();
     const folders = portfolio(page).locator('[data-folders] button[data-folder]');
     await expect(folders).toHaveCount(2);
-    await expect(folder(page, 'projects')).toContainText('Projects');
+    await expect(folder(page, 'projects')).toContainText('Project');
     await expect(folder(page, 'projects')).toContainText('3');
-    await expect(folder(page, 'certificates')).toContainText('Certificates');
+    await expect(folder(page, 'certificates')).toContainText('Sertifikat');
     await expect(folder(page, 'certificates')).toContainText('4');
     await expect(portfolio(page)).not.toContainText('Awards');
   });
