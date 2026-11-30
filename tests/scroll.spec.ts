@@ -25,16 +25,16 @@ const sampleScroll = (page: Page, ms: number) =>
 test.describe('menggulung dari navbar (desktop 1280)', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('klik About: section sebelumnya (Home) sudah tidak terlihat; judul About di bawah navbar', async ({ page }) => {
+  test('klik Tentang: section sebelumnya (Beranda) sudah tidak terlihat; judul Tentang di bawah navbar', async ({ page }) => {
     await page.goto('/');
-    await link(page, 'About').click();
+    await link(page, 'Tentang').click();
     await expect.poll(() => bottomOf(page, '#home'), { timeout: 5000 }).toBeLessThanOrEqual(1);
-    const judul = (await page.locator('#about').getByRole('heading', { level: 2, name: 'About Me' }).boundingBox())!;
+    const judul = (await page.locator('#about').getByRole('heading', { level: 2, name: 'Tentang Saya' }).boundingBox())!;
     const header = (await page.locator('.site-header').boundingBox())!;
     expect(judul.y).toBeGreaterThanOrEqual(header.y + header.height - 1);
   });
 
-  test('klik Portofolio: About sudah tidak terlihat; judul Portofolio di bawah navbar', async ({ page }) => {
+  test('klik Portofolio: Tentang sudah tidak terlihat; judul Portofolio di bawah navbar', async ({ page }) => {
     await page.goto('/');
     await link(page, 'Portofolio').click();
     await expect.poll(() => bottomOf(page, '#about'), { timeout: 5000 }).toBeLessThanOrEqual(1);
@@ -43,9 +43,9 @@ test.describe('menggulung dari navbar (desktop 1280)', () => {
     expect(judul.y).toBeGreaterThanOrEqual(header.y + header.height - 1);
   });
 
-  test('klik Home dari bawah: kembali ke paling atas', async ({ page }) => {
+  test('klik Beranda dari bawah: kembali ke paling atas', async ({ page }) => {
     await page.goto('/#portfolio');
-    await link(page, 'Home').click();
+    await link(page, 'Beranda').click();
     await expect.poll(() => page.evaluate(() => Math.round(window.scrollY)), { timeout: 5000 }).toBeLessThanOrEqual(1);
   });
 
@@ -53,7 +53,7 @@ test.describe('menggulung dari navbar (desktop 1280)', () => {
     await page.goto('/');
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe('smooth');
     const sampel = sampleScroll(page, 600);
-    await link(page, 'About').click();
+    await link(page, 'Tentang').click();
     const posisi = await sampel;
     expect(new Set(posisi).size, `posisi scroll yang terekam: ${posisi.join(',')}`).toBeGreaterThan(4);
   });
@@ -65,7 +65,7 @@ test.describe('kurangi gerakan', () => {
   test('scroll-behavior kembali ke auto (langsung pindah, tanpa animasi)', async ({ page }) => {
     await page.goto('/');
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe('auto');
-    await link(page, 'About').click();
+    await link(page, 'Tentang').click();
     await expect.poll(() => bottomOf(page, '#home'), { timeout: 5000 }).toBeLessThanOrEqual(1);
   });
 });

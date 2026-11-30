@@ -20,9 +20,9 @@ test.describe('Contact: isi', () => {
     expect(html).not.toContain('mailto:fakhrinur16');
   });
 
-  test('section #contact punya judul "Contact" dan teks pengantar', async ({ page }) => {
+  test('section #contact punya judul "Kontak" dan teks pengantar', async ({ page }) => {
     await page.goto('/');
-    await expect(contact(page).getByRole('heading', { level: 2, name: 'Contact' })).toBeVisible();
+    await expect(contact(page).getByRole('heading', { level: 2, name: 'Kontak' })).toBeVisible();
     await expect(contact(page).getByText(/UI\/UX designer/i)).toBeVisible();
   });
 
@@ -194,10 +194,10 @@ test.describe('Contact: tata letak', () => {
 test.describe('Contact: navigasi (desktop 1280)', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('klik Contact di navbar: judul terlihat dan berada di bawah navbar', async ({ page }) => {
+  test('klik Kontak di navbar: judul terlihat dan berada di bawah navbar', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('navigation', { name: 'Utama' }).getByRole('link', { name: 'Contact', exact: true }).click();
-    const heading = contact(page).getByRole('heading', { level: 2, name: 'Contact' });
+    await page.getByRole('navigation', { name: 'Utama' }).getByRole('link', { name: 'Kontak', exact: true }).click();
+    const heading = contact(page).getByRole('heading', { level: 2, name: 'Kontak' });
     await expect(heading).toBeInViewport({ timeout: 5000 });
     await expect
       .poll(

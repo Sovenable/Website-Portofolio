@@ -15,7 +15,7 @@ Disetujui Fakhri 30 Nov 2026, diperbarui 30 Nov 2026 setelah keputusan di DESIGN
 /projects/chronicare
 404                        halaman tidak ditemukan, ada tombol kembali ke beranda
 ```
-Nav: Home · About · Portofolio · Contact, plus tombol CV. Di desktop CV tetap di navbar (supaya terlihat saat scroll); di mobile CV ada di panel burger dan di tombol hero.
+Nav: Beranda · Tentang · Portofolio · Kontak, plus tombol CV. Di desktop CV tetap di navbar (supaya terlihat saat scroll); di mobile CV ada di panel burger dan di tombol hero.
 
 ## Perjalanan recruiter
 Hero → "Lihat Project" → folder Projects (sudah terbuka) → kartu → halaman detail → link prototype → project berikutnya → Contact.

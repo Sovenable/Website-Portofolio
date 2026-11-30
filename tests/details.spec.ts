@@ -57,8 +57,8 @@ for (const p of PROYEK) {
     test('navbar di halaman ini mengarah ke section beranda, bukan anchor kosong', async ({ page }) => {
       await page.goto(`/projects/${p.slug}/`);
       const nav = page.getByRole('navigation', { name: 'Utama' });
-      await expect(nav.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('href', '/#home');
-      await expect(nav.getByRole('link', { name: 'About', exact: true })).toHaveAttribute('href', '/#about');
+      await expect(nav.getByRole('link', { name: 'Beranda', exact: true })).toHaveAttribute('href', '/#home');
+      await expect(nav.getByRole('link', { name: 'Tentang', exact: true })).toHaveAttribute('href', '/#about');
       await expect(nav.getByRole('link', { name: 'Portofolio', exact: true })).toHaveAttribute('href', '/#portfolio');
     });
 
@@ -302,12 +302,12 @@ test.describe('navigasi antar project', () => {
 test.describe('404', () => {
   test.use({ viewport: { width: 375, height: 667 } });
 
-  test('/rute-ngawur membalas 404 dengan pesan singkat dan tombol ke Home', async ({ page }) => {
+  test('/rute-ngawur membalas 404 dengan pesan singkat dan tombol ke Beranda', async ({ page }) => {
     const res = await page.goto('/rute-ngawur');
     expect(res?.status()).toBe(404);
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toHaveText('Halaman tidak ditemukan');
-    const home = main(page).getByRole('link', { name: 'Kembali ke Home' });
+    const home = main(page).getByRole('link', { name: 'Kembali ke Beranda' });
     await expect(home).toHaveAttribute('href', '/');
     const box = (await home.boundingBox())!;
     expect(box.height).toBeGreaterThanOrEqual(44);
