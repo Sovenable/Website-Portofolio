@@ -8,8 +8,10 @@ interface Props {
 const { cert } = Astro.props;
 const total = cert.progress === 'selesai' ? 1 : cert.progress.total;
 const done = cert.progress === 'selesai' ? 1 : cert.progress.done;
-const status = cert.progress === 'selesai' ? 'Selesai' : `${done} dari ${total} ${cert.progress.unit ?? 'kursus'}`;
+const unit = cert.progress === 'selesai' ? 'kursus' : (cert.progress.unit ?? 'kursus');
+const status = cert.progress === 'selesai' ? 'Selesai' : `${done} dari ${total} ${unit}`;
 const meta = cert.year ? `${cert.issuer} · ${cert.year}` : cert.issuer;
+const courses = cert.courses ?? [];
 ---
 
 <article class="pf-card" data-card="certificate">
@@ -28,6 +30,41 @@ const meta = cert.year ? `${cert.issuer} · ${cert.year}` : cert.issuer;
     >
       {Array.from({ length: total }, (_, i) => <span class:list={['pf-cert__seg', { 'is-done': i < done }]} />)}
     </div>
+    {
+      courses.length > 0 && (
+        <details class="pf-cert__courses" data-role="courses">
+          <summary class="pf-cert__summary">
+            Lihat {courses.length} {unit}
+          </summary>
+          <ul class="pf-cert__list">
+            {courses.map((course) => (
+              <li>
+                <a
+                  class="pf-cert__course"
+                  data-role="verify-course"
+                  href={course.verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Verifikasi ${course.name} (tab baru)`}
+                >
+                  <span>{course.name}</span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+                    <path
+                      d="M7 17 17 7M9 7h8v8"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
     {
       cert.verifyUrl && (
         <a class="pf-card__btn" data-role="verify" href={cert.verifyUrl} target="_blank" rel="noopener noreferrer" aria-label={`Verifikasi ${cert.name} (tab baru)`}>
@@ -64,5 +101,90 @@ const meta = cert.year ? `${cert.issuer} · ${cert.year}` : cert.issuer;
 
   .pf-cert__seg.is-done {
     background: var(--color-link);
+  }
+
+  /* Daftar kursus: tertutup bawaan, dibuka dengan <details> (tanpa JavaScript).
+     Posisinya di dasar kartu, sejajar dengan tombol "Verifikasi" di kartu lain. */
+  .pf-cert__courses {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  /* Saat satu daftar kursus dibuka, kartu lain tidak ikut memanjang: baris kartu
+     berhenti meregang dan tiap kartu setinggi isinya. Semua tertutup: sama tinggi. */
+  .pf__track--certs:has(.pf-cert__courses[open]) {
+    align-items: flex-start;
+  }
+
+  .pf__track--certs:has(.pf-cert__courses[open]) .pf-card {
+    height: auto;
+  }
+
+  .pf-cert__summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--color-text);
+    border-radius: 8px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-text);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .pf-cert__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .pf-cert__summary:focus-visible,
+  .pf-cert__course:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+
+  .pf-cert__courses[open] .pf-cert__summary {
+    border-color: var(--color-link);
+  }
+
+  .pf-cert__list {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pf-cert__course {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    color: var(--color-link);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .pf-cert__course svg {
+    flex: none;
+  }
+
+  .pf-cert__list li:last-child .pf-cert__course {
+    border-bottom: 0;
+  }
+
+  @media (hover: hover) {
+    .pf-cert__summary:hover {
+      background: var(--color-card);
+    }
+
+    .pf-cert__course:hover span {
+      text-decoration: underline;
+    }
   }
 </style>
