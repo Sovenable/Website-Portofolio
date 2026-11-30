@@ -1,0 +1,202 @@
+---
+const LINKEDIN_URL = 'https://www.linkedin.com/in/m-fakhri-nur/';
+---
+
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="contact__inner">
+    <div class="contact__intro">
+      <h2 id="contact-title" class="contact__title">Contact</h2>
+      <p class="contact__statement">Saya sedang mencari posisi magang atau junior UI/UX designer.</p>
+      <p class="contact__lead">Silakan hubungi saya lewat email atau LinkedIn.</p>
+      <p class="contact__fallback">
+        Alamat email tampil kalau JavaScript aktif. Sementara itu, hubungi saya lewat LinkedIn.
+      </p>
+    </div>
+
+    <div class="contact__panel">
+      <div class="contact__email" data-email-group>
+        <a class="contact__address" data-email data-u="fakhrinur16" data-d="gmail.com">Email</a>
+        <button type="button" class="btn btn-secondary contact__copy" data-copy-email aria-live="polite">
+          Salin email
+        </button>
+      </div>
+
+      <div class="contact__actions">
+        <a class="btn btn-secondary" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">Buka LinkedIn</a>
+        <a class="btn btn-primary" href="/cv.pdf" target="_blank" rel="noopener noreferrer">Unduh CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initEmail, initCopyEmail } from '../scripts/email';
+  initEmail();
+  initCopyEmail();
+</script>
+
+<style is:global>
+  /* Gutter sama dengan section lain: 24px di HP, 40px di ≥768px, 80px di ≥1280px. */
+  .contact {
+    position: relative;
+    padding: 96px 24px 112px;
+    overflow: clip;
+  }
+
+  /* Cahaya indigo di belakang isi, seperti di hero, supaya penutup halaman
+     tidak terasa datar. Hanya hiasan: tidak mengandung teks. */
+  .contact::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    top: 38%;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: min(130vw, 46rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--color-glow-indigo), transparent);
+    pointer-events: none;
+  }
+
+  /* HP dan tablet: teks lalu panel, ditumpuk. ≥1280px: dua kolom. */
+  .contact__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .contact__title {
+    margin: 0 0 20px;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .contact__statement {
+    max-width: 40rem;
+    margin: 0 0 12px;
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .contact__lead,
+  .contact__fallback {
+    max-width: 40rem;
+    margin: 0 0 16px;
+    color: var(--color-text-2);
+  }
+
+  /* Tanpa JavaScript tidak ada alamat email: blok email disembunyikan dan
+     pesan cadangan (mengarah ke LinkedIn) tampil. Dengan JavaScript sebaliknya. */
+  .js .contact__fallback,
+  html:not(.js) .contact__email {
+    display: none;
+  }
+
+  /* Panel kaca berisi email dan tombol. */
+  .contact__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+    padding: 16px;
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+  }
+
+  .contact__email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+  }
+
+  .contact__address {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    max-width: 100%;
+    font-family: var(--font-heading);
+    font-size: clamp(1.125rem, 4.2vw, 1.875rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--color-link);
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  .contact__copy {
+    width: 100%;
+    padding-inline: 20px;
+  }
+
+  .contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  /* Garis pemisah hanya dibutuhkan bila blok email tampil di atasnya. */
+  html:not(.js) .contact__actions {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .contact__actions .btn {
+    flex: 1 1 12rem;
+  }
+
+  @media (min-width: 768px) {
+    .contact {
+      padding-inline: 40px;
+    }
+
+    .contact__panel {
+      padding: 28px;
+    }
+
+    .contact__copy {
+      width: auto;
+    }
+
+    /* Basis tetap 12rem (sama dengan HP) supaya dua tombol muat sebaris di
+       panel 1280px (ruang dalam ±454px); lebar maksimal menjaga tombol tidak melar. */
+    .contact__actions .btn {
+      max-width: 16rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .contact {
+      padding-inline: 80px;
+    }
+
+    .contact__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+
+    .contact__panel {
+      padding: 32px;
+    }
+  }
+
+  @media (hover: hover) {
+    .contact__address:hover {
+      color: var(--color-text);
+    }
+  }
+</style>
