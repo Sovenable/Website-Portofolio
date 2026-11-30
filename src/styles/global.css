@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -100px;
+  z-index: 100;
+  padding: 12px 16px;
+  background: #0f6ae0;
+  color: #fff;
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 8px;
+}

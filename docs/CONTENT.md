@@ -1,0 +1,151 @@
+# CONTENT — Portofolio Website Fakhri (DRAF)
+
+Draf 30 Nov 2026 (diperbarui setelah wireframe timeline dan logo diterima). Semua teks dan data yang tampil di situs ada di file ini. AI hanya boleh mengambil isi dari sini dan tidak boleh mengarang.
+Tanda [BELUM] = belum diisi, jangan ditebak.
+
+## Identitas
+- Nama: Muhammad Fakhri Nur, S.Kom
+- Lokasi: Bandar Lampung
+- Role yang dituju: UI/UX designer (magang / junior)
+- Tagline hero (dipilih Fakhri): Lulusan Teknik Informatika ITERA yang berfokus pada UI/UX design.
+- Chip status di bawah tagline: DIHAPUS dari desain (keputusan Fakhri, 30 Nov 2026)
+- Tidak ditampilkan: nomor HP, alamat rumah
+
+### Kontak (yang tampil di situs)
+- Email: fakhrinur16@gmail.com — dirakit lewat JavaScript supaya tidak terbaca bot spam di kode mentah
+- LinkedIn: https://www.linkedin.com/in/m-fakhri-nur/
+- Figma Community dan GitHub: TIDAK ditampilkan dulu (masih kosong / belum rapi). Ditambahkan nanti, lihat bagian "Setelah website jadi".
+- CV: sementara memakai salinan dari CV Siap Kerja (file asli dari Fakhri), dengan dua perubahan: nomor HP dihapus, dan tanggal sertifikasi hanya "November 2026" (rentang "– November 2060" adalah bug generator Siap Kerja). Salinan dibuat saat setup repo, disimpan sebagai file tetap (public/cv.pdf), akan ditimpa CV ATS baru setelah website kelar. Tombol CV aktif begitu file ada.
+
+### Foto (3 foto wisuda dari Fakhri; nama file asli 10.jpg, 8.jpg, 16.jpg)
+Peran (disetujui Fakhri):
+- 8.jpg (topi toga, menoleh ke kiri, latar tembok putih) → hero
+- 16.jpg (close-up dengan medali ITERA, latar hijau) → About
+- 10.jpg (berdiri formal, latar gelap) → cadangan
+Aturan: buang metadata EXIF (termasuk GPS) sebelum dipublish; kompres ke format web ringan (WebP/AVIF); hero butuh versi potongan tanpa latar untuk parallax. File foto asli (dengan EXIF) tidak boleh masuk repo; hanya hasil proses.
+
+## About
+Teks final dari Fakhri (30 Nov 2026). Bahasa pertama-orang, modest. Jangan ditambah klaim.
+
+> Saya Fakhri, lulusan Teknik Informatika ITERA tahun 2026. Saya ingin bekerja sebagai UI/UX designer.
+>
+> Saya mulai belajar desain di mata kuliah Interaksi Manusia dan Komputer (IMK) pada semester 5. Project kelompoknya, ChroniCare+, saya pimpin sebagai ketua. Setelah itu saya lanjut lewat kursus Google UX Design dan Figma, dan mengerjakan Lacak Mart sendirian, dari wawancara tujuh pengguna sampai dua putaran usability testing. Di KM ITERA saya merancang landing page dan halaman About kabinet di Figma. Di IKM dan HMIF, saya lebih sering membuat konten media sosial dan organigram, plus video profil di IKM.
+
+## Timeline (bentuk tampilan, keputusan Fakhri 30 Nov 2026)
+Tiap item di kedua kolom memakai pola yang sama:
+- Logo tempat/organisasi (di dalam bingkai terang, lihat bagian Logo)
+- **Judul = nama tempat atau organisasi** (huruf tebal)
+- Baris di bawahnya = jabatan/program (huruf kecil)
+- Lencana tahun di kanan; tag (mis. UI/UX) di samping tahun kalau muat, kalau sempit pindah ke baris jabatan
+- Item pengalaman punya panah buka (tertutup secara default); item pendidikan tidak punya detail
+- Nama lengkap organisasi/perusahaan ditaruh di detail yang terbuka
+
+## Timeline kiri: Pendidikan
+1. Institut Teknologi Sumatera (ITERA) — S1 Teknik Informatika — 2022–2026
+2. SMA Negeri 4 Bukittinggi — Jurusan MIPA — 2019–2022
+
+## Timeline kanan: Pengalaman
+Urutan: grup Magang dulu, lalu grup Organisasi; di tiap grup urut dari yang terbaru. Nomor di lingkaran berurutan 1, 2, 3 per grup.
+
+### Magang
+1. **Judul: Moratelindo** — baris bawah: Intern, Divisi Development
+   - Nama lengkap (tampil di detail): PT Mora Telematika Indonesia Tbk, Jakarta
+   - Periode: 9 Jun – 18 Jul 2025 (6 minggu, on-site) · Tag: Magang
+   - Ringkas: Mempelajari alur sistem CRM Retail dari Customer Care sampai teknisi lapangan, lalu mengembangkan tiga dashboard bersama satu rekan.
+   - Detail:
+     - Mempelajari alur kerja CRM Retail dari Customer Care, BOR, Dispatch, sampai teknisi IKR
+     - Mengembangkan Dashboard Dispatch (koordinasi work order dan monitoring progres)
+     - Mengembangkan Dashboard Admin Back Office (penjadwalan dan penugasan teknisi)
+     - Mengembangkan Dashboard Teknisi IKR (pelaporan lapangan dan update status)
+     - Mempresentasikan hasil ke tim IT dan menyusun laporan PKL
+   - Catatan: jangan tulis PHP/MySQL sebagai klaim skill. Jangan tulis "Pengembangan Web" (koreksi Fakhri: jabatannya Intern, Divisi Development). Nama pembimbing dan rekan tidak dimasukkan.
+
+### Organisasi
+2. **Judul: KM ITERA** — baris bawah: Staf Ahli Divisi Teknologi Informasi (Kabinet Resonara)
+   - Nama lengkap (tampil di detail): Keluarga Mahasiswa ITERA (sesuai versi PPT Fakhri)
+   - Periode: 2025–2026 (tulis "2025–2026" dengan tanda pisah, bukan spasi) · Tag: UI/UX
+   - Ringkas: Merancang UI/UX di Figma untuk website KM ITERA.
+   - Detail:
+     - Mendesain Landing Page
+     - Mendesain halaman About – Kabinet
+     - Merancang animasi masuk
+     - Memperbarui website 1 kabinet
+3. **Judul: IKM** — baris bawah: Ketua Divisi Publikasi dan Dokumentasi
+   - Nama lengkap (tampil di detail): Ikatan Keluarga Minangkabau
+   - Periode: 2024–2025 · Tag: Organisasi
+   - Ringkas: Memimpin 6 anggota divisi; membuat video profil, organigram BPH, recap kabinet, dan konten media sosial IKM.
+   - Detail (daftar final dari Fakhri):
+     - Memimpin 6 anggota divisi
+     - Membuat video profil IKM
+     - Membuat organigram BPH
+     - Membuat recap 1 kabinet
+     - Mengelola konten media sosial
+     - Mendokumentasikan 5 acara
+     - Membuat broadcast untuk setiap kegiatan IKM
+     - Membantu divisi lain terkait dokumentasi dan publikasi
+     - Mengarsipkan dokumentasi semua event IKM
+4. **Judul: HMIF** — baris bawah: Staf Divisi Publikasi dan Dokumentasi
+   - Nama lengkap (tampil di detail): Himpunan Mahasiswa Informatika
+   - Periode: 2024–2025 · Tag: Organisasi
+   - Ringkas: Membuat konten media sosial, broadcast, dan organigram BPH; mendokumentasikan 4 acara.
+   - Detail (daftar final dari Fakhri):
+     - Membuat konten media sosial
+     - Mendokumentasikan 4 acara
+     - Membuat broadcast untuk setiap kegiatan
+     - Membuat organigram BPH
+
+## Logo (untuk timeline)
+Enam logo diterima dari Fakhri pada 30 Nov 2026: HMIF.jpg, IKM.png, ITERA.png, KM_itera.jpg, MORATELINDO.jpg, SMA_4.jpg. Semuanya berlatar putih (bukan transparan), tidak masalah karena dipasang di bingkai putih.
+- Tiap logo ditaruh di bingkai kecil berwarna putih atau terang (sekitar 40–48 px, sudut membulat) supaya terlihat di latar gelap.
+- Logo dipakai apa adanya sebagai penanda tempat, tidak diubah warna atau bentuknya. Yang boleh: dipotong (crop) dan diubah ukuran.
+- HMIF dan IKM berbentuk lingkaran: potong sebagai lingkaran (HMIF punya sudut hitam, IKM sudut putih di file aslinya).
+- ITERA, KM ITERA, dan SMAN 4 punya ruang kosong lebar di sekitar lambang: potong rapat ke lambang secukupnya, lalu cek terbaca di 48 px. Moratelindo (huruf M biru tua) cukup diberi sedikit ruang.
+- Resolusi terendah 360 px cukup untuk tampil di 48 px, termasuk di layar 2×/3×.
+- Teks alternatif: nama tempat. Cadangan kalau logo tidak termuat: huruf inisial di lingkaran.
+
+## Skill & Tools (dari versi PPT, diperiksa ulang nanti)
+- Tools: Figma (utama), Maze (usability testing), Canva (desain grafis dasar)
+- Riset: wawancara, persona, user journey map, design thinking
+- Desain: wireframing, prototyping, UI/visual design, interaction design
+- Evaluasi: usability testing, analisis feedback
+- Teknis: HTML & CSS dasar
+
+## Project (dari versi PPT, diperiksa ulang nanti)
+Struktur tiap project: judul, 1 kalimat masalah, peran, tools, proses (3–4 poin), hasil, thumbnail, link prototype.
+
+1. Lacak Mart — aplikasi seluler toko bahan makanan lokal (cek stok dari rumah, cari letak barang di toko)
+   - Project kursus Google UX Design, individu, 5 Okt – 6 Nov 2026, Figma
+   - Wawancara 7 pengguna; asumsi awal soal belanja online keliru, keluhan utama stok habis dan sulit menemukan letak barang
+   - Proses: sketsa Crazy Eight → wireframe → prototype lo-fi dan hi-fi → dua putaran usability testing
+   - Perbaikan: peta rak dengan kode warna dan huruf per blok; tombol Daftar Belanja dinaikkan + drop shadow; status stok warna kontras + pencarian suara
+   - Link: Lo-Fi https://sl1nk.com/5m95kar · Hi-Fi https://sl1nk.com/isw4m0g
+   - Thumbnail: [BELUM]
+2. Website KM ITERA — website digitalisasi informasi dan profil Keluarga Mahasiswa ITERA
+   - Kerja tim, Figma, Kabinet Resonara 2025–2026
+   - Bagian yang dikerjakan: Landing Page, About – Kabinet, animasi masuk
+   - Link: https://km-itera.com
+   - Thumbnail: [BELUM]
+3. ChroniCare+ — aplikasi kesehatan mobile untuk informasi awal penyakit kronis (chatbot, chat dokter, health store, artikel)
+   - Kelompok 5 orang, mata kuliah IMK, semester 5 (2024), Figma dan Maze
+   - Hasil usability testing: keberhasilan 100% dari 3 skenario; misclick di health store (31,9%) dan chatbot (37,7%) masih tinggi
+   - Link Figma: [BELUM]
+   - Thumbnail: [BELUM]
+4. (Nanti) Website portofolio ini — bukti desain responsif HP dan desktop. Tulis jujur bahwa desain dari Fakhri dan implementasi kode dibantu AI. Ditambahkan setelah website jadi.
+
+## Sertifikat (folder Certificates, kartu per program)
+Tiap kartu: nama program, penerbit, status/progres, tahun, tombol "Verifikasi" (link verifikasi Coursera).
+1. Google UX Design Professional Certificate — 6 dari 8 kursus selesai (daftar kursus selesai tampil di dalam kartu) [daftar 6 kursus + link verifikasi: BELUM]
+2. Beginner Figma UI/UX Design Essentials — selesai, Coursera, 2026 [link: BELUM]
+3. Figma Pro — 2 dari 4 bagian selesai, Coursera, 2026 [link: BELUM]
+4. Generative AI for UI UX Design — IBM & SkillUp (Coursera), 23 Nov 2026 — verifikasi: https://coursera.org/verify/specialization/A1PTCTC1NKSD
+   - Jangan salin kalimat promosi "job-ready skills" dari sertifikat.
+
+## Tidak ditampilkan
+Folder Awards (belum ada), chip status di hero, nama pembimbing dan rekan PKL, klaim PHP/MySQL, nomor HP, alamat rumah, Figma Community dan GitHub (untuk sementara).
+
+## Setelah website jadi (daftar tugas Fakhri)
+- Rapikan Figma Community: nama lengkap, handle (misalnya fakhrinur), title "UI/UX designer"; isi dengan sesuatu yang layak dilihat
+- Rapikan GitHub (akun Sovenable): README profil singkat, pin repo website ini, jadikan repo tugas kosong/tidak relevan private
+- Buat CV ATS baru (dibantu Claude), timpa cv.pdf, ganti link portofolio di CV ke website
+- Tambahkan Figma Community dan GitHub ke blok Kontak
+- Tambahkan project ke-4 (website portofolio ini)
