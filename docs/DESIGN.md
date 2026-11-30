@@ -105,6 +105,8 @@ Semua nilai di bagian ini adalah [default].
 - Mobile: dua kolom ditumpuk, tanpa scroll di dalam scroll.
 - Strip Skill dan Tools: deretan chip kaca ringan (Figma sebagai utama, Maze, Canva, HTML dan CSS dasar) dan tiga kelompok kemampuan (research, design, evaluation). [default; isi masih dicek ulang di CONTENT.md]
 
+**Menggulung dari menu** [Fakhri, 30 Nov 2026]: klik Home/About/Portofolio/Contact menggulung dengan animasi halus (CSS `scroll-behavior: smooth`, mati di "kurangi gerakan") dan berhenti tepat di tepi atas section, sehingga section sebelumnya tidak mengintip. `scroll-padding-top` = 0; supaya judul tidak tertutup navbar, setiap section memberi `padding-top` ≥ 96px (berlaku juga untuk Contact nanti).
+
 **Portofolio: kartu folder**
 - Dua folder berdampingan di tengah, **Projects (3)** dan **Certificates (4)**. Tidak ada folder Awards. Judul section: "Portofolio" [default, mengikuti label menu].
 - **Bentuk folder** (pola dari referensi, kode sendiri) [Fakhri, 30 Nov 2026]: dua lapis. Panel belakang bertelinga di kanan, saku depan dari kaca bertelinga di kiri (menutupi ±⅔ bawah). Angka besar dan nama di kiri bawah saku, tombol kotak membulat berisi panah di kanan bawah (panah putar ke bawah di folder terpilih). Perbandingan 5:4, lebar maksimal 26rem; jarak antar folder 16px (HP), 48px (≥768px), 96px (≥1280px). Tiga kartu kecil bertumpuk mengintip dari saku; di ≥768px berisi nama isinya (nama project atau nama sertifikat). Nanti diganti thumbnail kalau sudah ada.

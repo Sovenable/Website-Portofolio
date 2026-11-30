@@ -37,8 +37,18 @@
   --nav-h: 76px;
 }
 
+/* Menu menggulung tepat ke tepi atas section (section sebelumnya tidak lagi
+   mengintip). Supaya judul tidak tertutup navbar, setiap section memberi
+   padding-top ≥ 96px. Perpindahan halus hanya kalau pengunjung tidak meminta
+   "kurangi gerakan". */
 html {
-  scroll-padding-top: var(--nav-h);
+  scroll-padding-top: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {

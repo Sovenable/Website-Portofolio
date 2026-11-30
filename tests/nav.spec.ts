@@ -41,7 +41,7 @@ test.describe('desktop 1280', () => {
     await page.goto('/');
     await page.evaluate(() => {
       document.body.style.minHeight = '3000px';
-      window.scrollTo(0, 1500);
+      window.scrollTo({ top: 1500, behavior: 'instant' });
     });
     const box = await nav(page).getByRole('link', { name: 'Home', exact: true }).boundingBox();
     expect(box!.y).toBeLessThan(100);
