@@ -119,20 +119,25 @@ Struktur tiap project: judul, 1 kalimat masalah, peran, tools, proses (3–4 poi
    - Wawancara 7 pengguna; asumsi awal soal belanja online keliru, keluhan utama stok habis dan sulit menemukan letak barang
    - Proses: sketsa Crazy Eight → wireframe → prototype lo-fi dan hi-fi → dua putaran usability testing
    - Perbaikan: peta rak dengan kode warna dan huruf per blok; tombol Daftar Belanja dinaikkan + drop shadow; status stok warna kontras + pencarian suara
-   - Link: Lo-Fi https://sl1nk.com/5m95kar · Hi-Fi https://sl1nk.com/isw4m0g
+   - Link: prototype Figma langsung (lo-fi dan hi-fi, file "Portofolio Project 1"; link pendek sl1nk.com diganti 30 Nov 2026 karena dialihkan lewat situs pemendek link) (tombol di halaman detail: "Buka prototype lo-fi" dan "Buka prototype hi-fi")
    - Peran di kartu: UI/UX designer (individu) [disusun dari keterangan di atas]
+   - Isi halaman detail (1 Des 2026): uraian lengkap tahap Empathize sampai Refine dari PDF portofolio Lacak Mart milik Fakhri (diringkas lewat Gemini), ditulis ulang orang pertama di `src/content/projects/lacak-mart.md`. Detail yang perlu Fakhri cocokkan dengan PDF: usia, pekerjaan, dan kota persona Sari (30, Jakarta Selatan) dan Rina (27, PNS, Lampung), serta urutan dua putaran tes. Keputusan Fakhri (1 Des 2026): ikon pin lokasi TIDAK diganti (paling umum; di tes hi-fi Maze hanya satu orang yang mempermasalahkan). Jangan tulis revisi ikon di halaman mana pun.
+   - Gambar di halaman detail (rencana Fakhri): persona, user journey, Crazy Eight, wireframe, mockup. Satu gambar per tahap, 5–6 gambar total.
    - Thumbnail: [BELUM]
 2. Website KM ITERA — website digitalisasi informasi dan profil Keluarga Mahasiswa ITERA
    - Kerja tim, Figma, Kabinet Resonara 2025–2026
    - Bagian yang dikerjakan: Landing Page, About – Kabinet, animasi masuk
-   - Link: https://km-itera.com
+   - Link: prototype Figma hi-fi (file "KM ITERA") dan website https://km-itera.com
    - Peran di kartu: UI/UX designer (tim) [disusun dari keterangan di atas]
+   - Isi halaman detail (1 Des 2026, dari jawaban Fakhri): tujuan = mengenalkan KM ITERA ke mahasiswa dan masyarakat; Landing Page dan About – Kabinet didesain sendiri, termasuk animasi gerak; referensi landing page dari TikTok dan Pinterest; animasi masuk = lingkaran ungu → 8 titik berputar → kuning → menyatu → logo kabinet bergeser dari tengah ke kanan (ide sendiri, tanpa referensi); feedback lewat rapat mingguan, presentasi progres, dinilai anggota lain; dipakai selama satu periode kabinet, respons pengurus baik tapi tidak diukur. Website sekarang sudah ganti ke Kabinet Garwasakha 2026 dengan sedikit pembaruan, dasar desain masih dari Fakhri. Perlu dicek Fakhri: "staf ahli dari divisi lain dan empat anggota tim lainnya".
    - Thumbnail: [BELUM]
 3. ChroniCare+ — aplikasi kesehatan mobile untuk informasi awal penyakit kronis (chatbot, chat dokter, health store, artikel)
    - Kelompok 5 orang, mata kuliah IMK, semester 5 (2024), Figma dan Maze
    - Peran di kartu: Ketua kelompok (dari teks About)
-   - Hasil usability testing: keberhasilan 100% dari 3 skenario; misclick di health store (31,9%) dan chatbot (37,7%) masih tinggi
-   - Link Figma: [BELUM]
+   - Hasil usability testing (Laporan Akhir IMK Kelompok 11 RB, Maze, 4 skenario): baca artikel 100% / 5,7 dtk / misclick 18,5%; health store 100% / 23,1 dtk / 31,9%; chat dokter 100% / 19,2 dtk / 23,2%; chatbot 90,9% / 36,4 dtk / 37,7%. Catatan 1 Des 2026: versi lama "100% dari 3 skenario" menyesatkan, yang benar 3 dari 4 skenario 100% dan chatbot 90,9%.
+   - Laporan akhir hanya memberi rekomendasi (sederhanakan alur, kurangi misclick, uji lagi). Fakhri (1 Des 2026): tidak ada perbaikan setelah pengujian, prototype belum direvisi. 11 partisipan Maze (kata Fakhri "kayanya 11"; konsisten dengan 90,9% = 10/11). Peran Fakhri: ketua, membagi halaman per anggota, mengerjakan homepage dan profil, menyusun persona, menjalankan usability testing, membantu anggota yang kesulitan. YouTube di lampiran = video iklan/promosi.
+   - Metode di laporan akhir: Design Thinking 5 tahap (proposal awal menulis UCD). Tiga persona: Dodi Pratama, Rini Anggraini, Joko Santoso. Fitur: chatbot, chat dokter (berbayar), health store, artikel.
+   - Link Figma: https://www.figma.com/design/29V5EksJoLFoOoU8xg5Npm/ChroniCare%2B?node-id=650-2550 (dari lampiran laporan; perlu dicek bisa dibuka publik). Link video promosi YouTube https://youtu.be/oBG4Fve_giw dipakai sebagai tombol "Tonton video promosi". Folder Drive di lampiran tidak dipakai.
    - Thumbnail: [BELUM]
 4. (Nanti) Website portofolio ini — bukti desain responsif HP dan desktop. Tulis jujur bahwa desain dari Fakhri dan implementasi kode dibantu AI. Ditambahkan setelah website jadi.
 
@@ -153,3 +158,13 @@ Folder Awards (belum ada), chip status di hero, nama pembimbing dan rekan PKL, k
 - Buat CV ATS baru (dibantu Claude), timpa cv.pdf, ganti link portofolio di CV ke website
 - Tambahkan Figma Community dan GitHub ke blok Kontak
 - Tambahkan project ke-4 (website portofolio ini)
+
+## Gambar project (Task 5)
+
+- File gambar ada di `src/assets/projects/<slug>/NN-nama.webp` (maks 1600px, WebP) dan `thumb.webp` (16:10) untuk kartu di Portofolio.
+- Lacak Mart (6 gambar): persona Sari dan Rina (bertumpuk, lebar penuh supaya teks slide terbaca), user journey map Rina, Crazy Eight, wireframe digital, mockup hi-fi. Narasi persona dan tiap sub-judul berbergambar dipangkas: gambar menunjukkan isinya, teks menyimpan keputusan dan alasannya.
+- ChroniCare+ (2 gambar): empat fitur utama dan homepage + profil. Tidak ada gambar persona dan hasil Maze (sudah dihapus dari akun gratis), jadi dua bagian itu tetap teks.
+- KM ITERA (3 gambar): landing page, About – Kabinet, dan urutan animasi masuk (disusun ulang dari lima frame jadi satu strip).
+- Nomor HP di layar profil ChroniCare+ sudah disensor.
+- Foto persona diambil Fakhri dari Pinterest (bukan stok berlisensi). Sebelum portofolio dipublikasikan luas, pertimbangkan ganti dengan foto stok (Unsplash/Pexels) atau ilustrasi; cukup timpa file `01-persona-sari.webp` / `02-persona-rina.webp` dengan nama sama.
+- Thumbnail Lacak Mart dan ChroniCare+ dibuat dari mockup transparan di atas latar lavender muda.

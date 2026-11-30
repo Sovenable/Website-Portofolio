@@ -119,9 +119,13 @@ Semua nilai di bagian ini adalah [default].
 
 **Halaman detail project:** judul, ringkasan satu kalimat, meta (peran, durasi, tools, individu/tim), masalah, proses dengan gambar, hasil, link prototype, project sebelumnya/berikutnya, tombol kembali ke Portofolio. Versi pertama 3–4 gambar per project, nanti 4–6.
 
+Susunan halaman detail (30 Nov 2026): tombol "Kembali ke Portofolio" di atas, judul dan ringkasan, kotak meta (Peran, Durasi, Tools, Pengerjaan individu/tim, Konteks bila ada), lalu Masalah, isi proses dari file project, Hasil, dan Tautan. Bagian yang datanya belum ada tidak dirender (mis. ChroniCare+ belum punya Tautan). Tombol tautan luar berawalan kata kerja ("Buka prototype lo-fi"). Di bawahnya kartu project sebelumnya/berikutnya berdasar urutan `order`; project pertama tanpa "Sebelumnya", terakhir tanpa "Berikutnya". Kolom isi maksimal 70 karakter per baris. Gambar proses ditambahkan nanti, halaman sudah rapi tanpanya.
+
+Aturan menulis isi proses: tiap tahap satu `##`, sub-bagian `###`, daftar poin atau bernomor boleh. Gambar ditaruh di samping tahapnya dengan `![alt](../../assets/projects/<slug>/01-nama.png)`, diikuti satu paragraf miring sebagai keterangan. Gambar selebar kolom isi dan tidak pernah melebihi layar. Satu gambar per tahap, bukan tangkapan seluruh halaman PDF (teksnya tidak terbaca di HP).
+
 **Contact:** email (dirakit lewat JavaScript supaya tidak mudah diambil bot), LinkedIn, tombol CV. Tanpa formulir. Tanpa nomor HP dan alamat rumah.
 
-**404:** pesan singkat dan tombol kembali ke Home.
+**404:** kode 404, judul "Halaman tidak ditemukan", satu kalimat penjelasan, dan tombol "Kembali ke Home".
 
 ## 6. Gerak
 
@@ -194,3 +198,9 @@ Aturan lintas lebar:
 - Link Figma ChroniCare+, daftar 6 kursus Google UX dan link verifikasi sertifikat (lihat CONTENT.md).
 - Teks "masalah satu kalimat" per project.
 - Isi akhir strip Skill dan Tools.
+
+## Gambar di halaman detail
+
+- Satu gambar per paragraf, selebar kolom isi (maks. ukuran aslinya). Slide persona sengaja tidak disejajarkan karena teksnya jadi tidak terbaca.
+- Tiap gambar wajib punya alt dan satu paragraf keterangan (`*miring*`) tepat di bawahnya; keterangan tampil kecil dan abu-abu.
+- Kartu project memakai `thumbnail` (frontmatter) dengan rasio 16:10; tanpa thumbnail kartu menampilkan blok netral.
