@@ -169,5 +169,5 @@ Folder Awards (belum ada), chip status di hero, nama pembimbing dan rekan PKL, k
 - ChroniCare+ (2 gambar): empat fitur utama dan homepage + profil. Tidak ada gambar persona dan hasil Maze (sudah dihapus dari akun gratis), jadi dua bagian itu tetap teks.
 - KM ITERA (3 gambar): landing page, About – Kabinet, dan urutan animasi masuk (disusun ulang dari lima frame jadi satu strip).
 - Nomor HP di layar profil ChroniCare+ sudah disensor.
-- Foto persona diambil Fakhri dari Pinterest (bukan stok berlisensi). Sebelum portofolio dipublikasikan luas, pertimbangkan ganti dengan foto stok (Unsplash/Pexels) atau ilustrasi; cukup timpa file `01-persona-sari.webp` / `02-persona-rina.webp` dengan nama sama.
+- Foto persona (1 Des 2026): diganti dari Pinterest ke dua foto Unsplash pilihan Fakhri (lisensi Unsplash: bebas dipakai, kredit tidak wajib). Sari memakai `sariii.jpg`, Rina memakai `satu_lagi.jpg`. Hanya area foto di slide yang diganti; teks persona tetap. Nama fotografer belum dicatat.
 - Thumbnail Lacak Mart dan ChroniCare+ dibuat dari mockup transparan di atas latar lavender muda.
