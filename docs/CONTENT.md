@@ -15,7 +15,7 @@ Tanda [BELUM] = belum diisi, jangan ditebak.
 - Email: fakhrinur16@gmail.com — dirakit lewat JavaScript supaya tidak terbaca bot spam di kode mentah
 - LinkedIn: https://www.linkedin.com/in/m-fakhri-nur/
 - Figma Community: https://www.figma.com/@fakhrinur dan GitHub: https://github.com/Sovenable (profil dirapikan 1 Des 2026, lalu ditambahkan ke blok Kontak). Tampil sebagai baris tautan kecil "Profil lain:" di bawah tombol LinkedIn dan CV.
-- CV: `public/cv.pdf`, CV ATS baru buatan 30 Nov 2026 (A4, satu halaman, satu kolom, teks bisa diseleksi). Versi publik tanpa nomor HP, lokasi hanya "Bandar Lampung", memuat link portofolio https://portofolio-fakhrinur.vercel.app/ dan LinkedIn. Versi untuk melamar (ada nomor HP) tidak dipasang di website. Isi CV tidak boleh menambah klaim di luar dokumen ini. Tombol CV aktif karena file ada.
+- CV: `public/cv.pdf`, CV ATS baru buatan 30 Nov 2026 (A4, satu halaman, satu kolom, teks bisa diseleksi). Versi publik tanpa nomor HP, lokasi hanya "Bandar Lampung", memuat link portofolio https://portofolio-fakhrinur.vercel.app/ dan LinkedIn. Versi untuk melamar (ada nomor HP) tidak dipasang di website. Isi CV tidak boleh menambah klaim di luar dokumen ini. Tombol CV aktif karena file ada. Diperbarui 1 Des 2026: tanggal diratakan ke kanan; Adobe Premiere Pro dicabut dari Tools dan dari poin IKM atas keputusan Fakhri; ChroniCare+ hanya bertanggal "2024". Versi ber-nomor-HP untuk lamaran disimpan Fakhri sendiri dan tidak boleh masuk repo. Dijaga oleh `tests/unit/cv.unit.mjs` (membaca teks PDF lewat `scripts/pdf-text.mjs`): tidak ada nomor HP, tidak ada Adobe Premiere Pro, tautan portofolio dan LinkedIn benar.
 
 ### Foto (3 foto wisuda dari Fakhri; nama file asli 10.jpg, 8.jpg, 16.jpg)
 Peran (disetujui Fakhri):
