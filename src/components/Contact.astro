@@ -1,5 +1,7 @@
 ---
 const LINKEDIN_URL = 'https://www.linkedin.com/in/m-fakhri-nur/';
+const FIGMA_URL = 'https://www.figma.com/@fakhrinur';
+const GITHUB_URL = 'https://github.com/Sovenable';
 ---
 
 <section id="contact" class="contact" aria-labelledby="contact-title">
@@ -24,6 +26,12 @@ const LINKEDIN_URL = 'https://www.linkedin.com/in/m-fakhri-nur/';
       <div class="contact__actions">
         <a class="btn btn-secondary" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">Buka LinkedIn</a>
         <a class="btn btn-primary" href="/cv.pdf" target="_blank" rel="noopener noreferrer">Unduh CV</a>
+      </div>
+
+      <div class="contact__more">
+        <span class="contact__more-label">Profil lain:</span>
+        <a class="contact__more-link" href={FIGMA_URL} target="_blank" rel="noopener noreferrer">Figma Community</a>
+        <a class="contact__more-link" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </div>
@@ -159,6 +167,30 @@ const LINKEDIN_URL = 'https://www.linkedin.com/in/m-fakhri-nur/';
     flex: 1 1 12rem;
   }
 
+  /* Baris tautan pelengkap di bawah tombol utama: Figma Community dan GitHub.
+     Sengaja berupa tautan biasa, bukan tombol, supaya LinkedIn dan CV tetap yang utama. */
+  .contact__more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 20px;
+  }
+
+  .contact__more-label {
+    color: var(--color-text-2);
+  }
+
+  .contact__more-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--color-link);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
   @media (min-width: 768px) {
     .contact {
       padding-inline: 40px;
@@ -195,7 +227,8 @@ const LINKEDIN_URL = 'https://www.linkedin.com/in/m-fakhri-nur/';
   }
 
   @media (hover: hover) {
-    .contact__address:hover {
+    .contact__address:hover,
+    .contact__more-link:hover {
       color: var(--color-text);
     }
   }

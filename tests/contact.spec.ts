@@ -3,12 +3,16 @@ import { VIEWPORTS, hasHorizontalOverflow } from './helpers';
 
 const EMAIL = 'fakhrinur16@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/m-fakhri-nur/';
+const FIGMA = 'https://www.figma.com/@fakhrinur';
+const GITHUB = 'https://github.com/Sovenable';
 // Pola nomor HP Indonesia yang sama dengan privacy.spec.ts.
 const PHONE = /(?:\+62|\b62|\b0)8[1-9][0-9]{7,10}\b/;
 
 const contact = (page: Page) => page.locator('#contact');
 const emailLink = (page: Page) => contact(page).locator('a[data-email]');
 const linkedinLink = (page: Page) => contact(page).locator(`a[href="${LINKEDIN}"]`);
+const figmaLink = (page: Page) => contact(page).getByRole('link', { name: 'Figma Community', exact: true });
+const githubLink = (page: Page) => contact(page).getByRole('link', { name: 'GitHub', exact: true });
 const cvLink = (page: Page) => contact(page).getByRole('link', { name: 'Unduh CV' });
 const copyButton = (page: Page) => contact(page).getByRole('button', { name: /^(Salin email|Tersalin)$/ });
 
@@ -47,6 +51,21 @@ test.describe('Contact: isi', () => {
     await expect(link).toHaveAttribute('target', '_blank');
     const rel = (await link.getAttribute('rel')) ?? '';
     expect(rel.split(/\s+/)).toEqual(expect.arrayContaining(['noopener', 'noreferrer']));
+  });
+
+  test('Figma Community dan GitHub menuju profil yang benar, satu tautan masing-masing, dengan rel="noopener noreferrer"', async ({ page }) => {
+    await page.goto('/');
+    for (const [nama, link, href] of [
+      ['Figma Community', figmaLink(page), FIGMA],
+      ['GitHub', githubLink(page), GITHUB],
+    ] as const) {
+      await expect(link, nama).toHaveCount(1);
+      await expect(link, nama).toBeVisible();
+      await expect(link, nama).toHaveAttribute('href', href);
+      await expect(link, nama).toHaveAttribute('target', '_blank');
+      const rel = (await link.getAttribute('rel')) ?? '';
+      expect(rel.split(/\s+/), nama).toEqual(expect.arrayContaining(['noopener', 'noreferrer']));
+    }
   });
 
   test('/cv.pdf membalas 200 dengan content-type application/pdf', async ({ request }) => {
@@ -113,6 +132,14 @@ test.describe('Contact: JavaScript mati', () => {
     await expect(cvLink(page)).toBeVisible();
     await expect(cvLink(page)).toHaveAttribute('href', '/cv.pdf');
   });
+
+  test('link Figma Community dan GitHub tetap ada tanpa JS', async ({ page }) => {
+    await page.goto('/');
+    await expect(figmaLink(page)).toBeVisible();
+    await expect(figmaLink(page)).toHaveAttribute('href', FIGMA);
+    await expect(githubLink(page)).toBeVisible();
+    await expect(githubLink(page)).toHaveAttribute('href', GITHUB);
+  });
 });
 
 test.describe('Contact: tata letak', () => {
@@ -136,7 +163,7 @@ test.describe('Contact: tata letak', () => {
         await page.goto('/');
         await contact(page).scrollIntoViewIfNeeded();
         const kontrol = contact(page).locator('a:visible, button:visible');
-        await expect(kontrol).toHaveCount(4);
+        await expect(kontrol).toHaveCount(6);
         for (const el of await kontrol.all()) {
           const box = (await el.boundingBox())!;
           expect(box.height).toBeGreaterThanOrEqual(44);
@@ -160,6 +187,20 @@ test.describe('Contact: tata letak', () => {
           }
         },
       );
+
+      test('Figma dan GitHub ada di bawah baris LinkedIn dan Unduh CV, tetap di dalam panel', async ({ page }) => {
+        await page.goto('/');
+        const linkedin = (await linkedinLink(page).boundingBox())!;
+        const cv = (await cvLink(page).boundingBox())!;
+        const panel = (await contact(page).locator('.contact__panel').boundingBox())!;
+        const bawahTombol = Math.max(linkedin.y + linkedin.height, cv.y + cv.height);
+        for (const link of [figmaLink(page), githubLink(page)]) {
+          const box = (await link.boundingBox())!;
+          expect(box.y).toBeGreaterThanOrEqual(bawahTombol - 1);
+          expect(box.x).toBeGreaterThanOrEqual(panel.x);
+          expect(box.x + box.width).toBeLessThanOrEqual(panel.x + panel.width);
+        }
+      });
 
       test(
         vp.width >= 1280
