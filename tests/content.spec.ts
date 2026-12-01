@@ -70,7 +70,10 @@ test('CV bisa diunduh: /cv.pdf membalas 200 sebagai PDF', async ({ request }) =>
   const res = await request.get('/cv.pdf');
   expect(res.status()).toBe(200);
   expect(res.headers()['content-type']).toContain('application/pdf');
-  expect((await res.body()).byteLength).toBeGreaterThan(5_000);
+  // CV ATS text-only satu halaman memang kecil (sekitar 5 KB), jadi yang dicek: header PDF asli dan bukan berkas kosong.
+  const isi = await res.body();
+  expect(isi.subarray(0, 5).toString('latin1'), 'berkas harus diawali header PDF').toBe('%PDF-');
+  expect(isi.byteLength, 'berkas CV tidak boleh kosong').toBeGreaterThan(1_000);
 });
 
 /** Seluruh teks halaman, termasuk isi <details> yang tertutup, tanpa script/style. */
