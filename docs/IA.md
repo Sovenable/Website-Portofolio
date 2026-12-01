@@ -8,7 +8,7 @@ Disetujui Fakhri 30 Nov 2026, diperbarui 30 Nov 2026 setelah keputusan di DESIGN
  ├─ #home       Hero
  ├─ #about      Teks About + foto · timeline Pendidikan | Pengalaman · strip Skill & Tools
  ├─ #portfolio  Folder Projects dan Certificates → carousel di bawah folder
- └─ #contact    Email · LinkedIn · tombol CV
+ └─ #contact    Email · LinkedIn · tombol CV · Figma Community · GitHub
 
 /projects/lacak-mart       halaman detail (case study)
 /projects/km-itera
@@ -43,7 +43,7 @@ Urutan elemen dari atas ke bawah: nama → tagline → dua tombol. (Chip status 
 - Kartu sertifikat: nama program, penerbit, progres, tahun, tombol "Verifikasi". Tidak punya halaman sendiri.
 
 ### Contact
-Email (dirakit lewat JavaScript), LinkedIn, tombol CV. Tanpa form, tanpa nomor HP, tanpa alamat.
+Email (dirakit lewat JavaScript), LinkedIn, tombol CV, lalu tautan Figma Community dan GitHub. Tanpa form, tanpa nomor HP, tanpa alamat.
 
 ### Halaman detail project (case study)
 Judul · ringkasan 1 kalimat · meta (peran, durasi, tools, individu/tim) · masalah · proses (langkah + gambar) · hasil · link prototype · navigasi project sebelumnya/berikutnya · tombol kembali ke Portfolio.

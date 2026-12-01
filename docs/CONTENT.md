@@ -14,7 +14,7 @@ Tanda [BELUM] = belum diisi, jangan ditebak.
 ### Kontak (yang tampil di situs)
 - Email: fakhrinur16@gmail.com — dirakit lewat JavaScript supaya tidak terbaca bot spam di kode mentah
 - LinkedIn: https://www.linkedin.com/in/m-fakhri-nur/
-- Figma Community dan GitHub: TIDAK ditampilkan dulu (masih kosong / belum rapi). Ditambahkan nanti, lihat bagian "Setelah website jadi".
+- Figma Community: https://www.figma.com/@fakhrinur dan GitHub: https://github.com/Sovenable (profil dirapikan 1 Des 2026, lalu ditambahkan ke blok Kontak). Tampil sebagai baris tautan kecil "Profil lain:" di bawah tombol LinkedIn dan CV.
 - CV: `public/cv.pdf`, CV ATS baru buatan 30 Nov 2026 (A4, satu halaman, satu kolom, teks bisa diseleksi). Versi publik tanpa nomor HP, lokasi hanya "Bandar Lampung", memuat link portofolio https://portofolio-fakhrinur.vercel.app/ dan LinkedIn. Versi untuk melamar (ada nomor HP) tidak dipasang di website. Isi CV tidak boleh menambah klaim di luar dokumen ini. Tombol CV aktif karena file ada.
 
 ### Foto (3 foto wisuda dari Fakhri; nama file asli 10.jpg, 8.jpg, 16.jpg)
@@ -154,12 +154,12 @@ Tiap kartu: nama program, penerbit, status/progres, tahun, tombol "Verifikasi" (
 - Gambar Google UX dan Figma Pro adalah sertifikat satu kursus, bukan sertifikat program. Kartunya tetap jujur: "6 dari 8 kursus" dan "2 dari 4 bagian". Ganti dengan sertifikat program begitu ada.
 
 ## Tidak ditampilkan
-Folder Awards (belum ada), chip status di hero, nama pembimbing dan rekan PKL, klaim PHP/MySQL, nomor HP, alamat rumah, Figma Community dan GitHub (untuk sementara).
+Folder Awards (belum ada), chip status di hero, nama pembimbing dan rekan PKL, klaim PHP/MySQL, nomor HP, alamat rumah.
 
 ## Setelah website jadi (daftar tugas Fakhri)
-- Rapikan Figma Community: nama lengkap, handle (misalnya fakhrinur), title "UI/UX designer"; isi dengan sesuatu yang layak dilihat
-- Rapikan GitHub (akun Sovenable): README profil singkat, pin repo website ini, jadikan repo tugas kosong/tidak relevan private
-- Tambahkan Figma Community dan GitHub ke blok Kontak
+- (selesai 1 Des 2026) Rapikan Figma Community: nama lengkap, handle (misalnya fakhrinur), title "UI/UX designer"; isi dengan sesuatu yang layak dilihat
+- (selesai 1 Des 2026) Rapikan GitHub (akun Sovenable): README profil singkat, pin repo website ini, jadikan repo tugas kosong/tidak relevan private
+- (selesai 1 Des 2026) Tambahkan Figma Community dan GitHub ke blok Kontak
 - Tambahkan project ke-4 (website portofolio ini)
 
 ## Gambar project (Task 5)
