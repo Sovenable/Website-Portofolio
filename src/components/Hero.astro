@@ -1,6 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import heroCutout from '../assets/hero-cutout.webp';
+// Foto hero dipisah dua lapis berukuran kanvas sama: badan dan rumbai topi.
+// Diam, hasilnya sama dengan foto semula; rumbai bisa berayun sendiri (hero.ts).
+import heroCutout from '../assets/hero-tanpa-rumbai.webp';
+import heroRumbai from '../assets/hero-rumbai.webp';
+
+const WIDTHS = [360, 480, 640, 792];
+const SIZES = '(min-width: 768px) 36vw, 72vw';
 
 const TAGLINE = 'Lulusan Teknik Informatika ITERA yang berfokus pada UI/UX design.';
 ---
@@ -11,14 +17,18 @@ const TAGLINE = 'Lulusan Teknik Informatika ITERA yang berfokus pada UI/UX desig
   <h1 class="hero__name" data-layer="name"><span class="hero__name-line">Muhammad</span> <span class="hero__name-line">Fakhri Nur</span></h1>
 
   <div class="hero__photo" data-layer="photo">
-    <Image
-      src={heroCutout}
-      alt="Muhammad Fakhri Nur mengenakan toga dan topi wisuda, menoleh ke kiri"
-      widths={[480, 720, 960]}
-      sizes="(min-width: 768px) 45vw, 90vw"
-      loading="eager"
-      fetchpriority="high"
-    />
+    <div class="hero__frame" data-frame>
+      <Image
+        src={heroCutout}
+        alt="Muhammad Fakhri Nur mengenakan toga dan topi wisuda, menoleh ke kiri"
+        widths={WIDTHS}
+        sizes={SIZES}
+        quality={78}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <Image class="hero__tassel" src={heroRumbai} alt="" widths={WIDTHS} sizes={SIZES} loading="eager" data-tassel />
+    </div>
   </div>
 
   <div class="hero__text" data-layer="text">
@@ -105,6 +115,11 @@ const TAGLINE = 'Lulusan Teknik Informatika ITERA yang berfokus pada UI/UX desig
     margin-bottom: -48px;
   }
 
+  .hero__frame {
+    position: absolute;
+    inset: 0;
+  }
+
   .hero__photo :global(img) {
     position: absolute;
     inset: 0;
@@ -127,12 +142,44 @@ const TAGLINE = 'Lulusan Teknik Informatika ITERA yang berfokus pada UI/UX desig
     margin-top: 16px;
   }
 
-  /* ---------- Animasi pembuka: kondisi awal hanya bila JS aktif dan gerak tidak dikurangi ---------- */
+  /* ---------- Animasi pembuka: sekali per muat, total sekitar 1,3 detik ----------
+     CSS murni, jadi tidak menunggu JavaScript. Nama langsung terbaca sejak awal
+     dan hanya bergeser naik; lapisan lain memudar masuk berurutan. Memakai
+     "translate", terpisah dari "transform" yang dipakai gerak scroll. */
   @media (prefers-reduced-motion: no-preference) {
-    :global(html.js:not([data-hero-ready])) [data-layer='glow'],
-    :global(html.js:not([data-hero-ready])) [data-layer='name'],
-    :global(html.js:not([data-hero-ready])) [data-layer='photo'],
-    :global(html.js:not([data-hero-ready])) [data-layer='text'] > * {
+    .hero__glow {
+      animation: hero-muncul 650ms var(--ease-reveal) backwards;
+    }
+    .hero__name {
+      --naik: 24px;
+      animation: hero-naik 650ms var(--ease-out) backwards;
+    }
+    .hero__frame {
+      --naik: 40px;
+      animation:
+        hero-naik 750ms var(--ease-reveal) 100ms backwards,
+        hero-muncul 550ms var(--ease-reveal) 100ms backwards;
+    }
+    .hero__tagline,
+    .hero__actions {
+      --naik: 16px;
+      animation:
+        hero-naik 600ms var(--ease-reveal) 350ms backwards,
+        hero-muncul 600ms var(--ease-reveal) 350ms backwards;
+    }
+    .hero__actions {
+      animation-delay: 450ms;
+    }
+  }
+
+  @keyframes hero-naik {
+    from {
+      translate: 0 var(--naik);
+    }
+  }
+
+  @keyframes hero-muncul {
+    from {
       opacity: 0;
     }
   }
@@ -157,7 +204,8 @@ const TAGLINE = 'Lulusan Teknik Informatika ITERA yang berfokus pada UI/UX desig
       left: auto;
       right: 0;
       margin-inline: auto 4vw;
-      width: min(54vw, 46rem);
+      /* Selalu habis memudar sebelum dasar hero, jadi tidak ada tepi terpotong. */
+      width: min(54vw, 46rem, calc(var(--hero-h) * 0.84));
     }
 
     .hero__name {
@@ -204,14 +252,29 @@ const TAGLINE = 'Lulusan Teknik Informatika ITERA yang berfokus pada UI/UX desig
 
     /* Foto sedikit lebih besar: puncak topi tetap di bawah navbar, kaki keluar
        dari tepi bawah layar (dipotong overflow hero). */
-    .hero__photo :global(img) {
-      position: static;
-      width: auto;
-      height: auto;
-      max-height: calc(var(--hero-h) - var(--nav-h) + var(--hero-h) * 0.08);
+    .hero__frame {
+      --foto-h: calc(var(--hero-h) - var(--nav-h) + var(--hero-h) * 0.08);
+      position: relative;
+      inset: auto;
+      width: min(100%, 45vw, calc(var(--foto-h) * 792 / 1288));
+      aspect-ratio: 792 / 1288;
       margin-bottom: calc(var(--hero-h) * -0.08);
+    }
+
+    .hero__photo :global(img) {
       -webkit-mask-image: none;
       mask-image: none;
+    }
+
+    /* Tombol yang sedang difokus keyboard selalu terlihat. */
+    .hero__text:focus-within {
+      opacity: 1 !important;
+    }
+
+    /* Titik gantung rumbai: ujung pita di tepi topi. */
+    .hero__photo :global(.hero__tassel) {
+      transform-origin: 28.8% 16.1%;
+      transition: transform 700ms var(--ease-reveal);
     }
   }
 

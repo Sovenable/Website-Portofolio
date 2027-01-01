@@ -1,73 +1,102 @@
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-// Kecepatan parallax tiap lapisan relatif terhadap scroll (1 = ikut scroll biasa).
-const SPEED = { glow: 0.3, name: 0.6 } as const;
+// Gerak hero. Animasi pembuka ada di CSS (Hero.astro), jadi mulai tanpa menunggu
+// JavaScript. GSAP hanya untuk gerak saat scroll di layar ≥ 768px dan diunduh
+// belakangan; HP tidak mengunduhnya sama sekali.
+const LEBAR = '(min-width: 768px) and (prefers-reduced-motion: no-preference)';
+const KURSOR = '(hover: hover) and (pointer: fine) and (min-width: 768px) and (prefers-reduced-motion: no-preference)';
 
 export function initHero(): void {
-  const root = document.documentElement;
   const hero = document.getElementById('home');
-  const ready = () => {
-    root.dataset.heroReady = 'true';
-  };
-
-  if (!hero) return ready();
-
-  // Pengaman: apa pun yang terjadi, lapisan yang disembunyikan CSS ikut tampil.
-  const safety = window.setTimeout(ready, 4000);
-
-  const layer = (name: string) => hero.querySelector<HTMLElement>(`[data-layer="${name}"]`);
-  const glow = layer('glow');
-  const name = layer('name');
-  const photo = layer('photo');
-  const textItems = Array.from(hero.querySelectorAll<HTMLElement>('[data-layer="text"] > *'));
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion || !glow || !name || !photo) {
-    window.clearTimeout(safety);
-    return ready();
-  }
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  // Animasi pembuka: satu-satunya gerak "wow", sekali per muat halaman.
-  // Tiap lapisan 650 ms, masuk berurutan (ease-out), total sekitar 1,3 detik.
-  const D = 0.65;
-  const ease = 'power2.out';
-  const intro = gsap.timeline({
-    defaults: { duration: D, ease },
-    onComplete: () => {
-      window.clearTimeout(safety);
-      [glow, name, photo, ...textItems].forEach((el) => gsap.set(el, { clearProps: 'all' }));
-      setupParallax(hero, glow, name);
-      ready();
-    },
+  if (!hero) return;
+  // Penanda untuk tes otomatis: animasi pembuka sudah selesai (atau tidak ada).
+  void Promise.all(hero.getAnimations({ subtree: true }).map((a) => a.finished.catch(() => undefined))).then(() => {
+    document.documentElement.dataset.heroReady = 'true';
   });
-  intro
-    .fromTo(glow, { opacity: 0 }, { opacity: 1 }, 0)
-    .fromTo(name, { opacity: 0, y: 24 }, { opacity: 1, y: 0 }, 0.15)
-    .fromTo(photo, { opacity: 0, y: 40 }, { opacity: 1, y: 0 }, 0.3)
-    .fromTo(textItems, { opacity: 0, y: 16 }, { opacity: 1, y: 0, stagger: 0.1 }, 0.55);
+  if (window.matchMedia(LEBAR).matches) void setupScroll(hero);
+  if (window.matchMedia(KURSOR).matches) setupTassel(hero);
 }
 
-// Parallax hanya di layar ≥ 768px dan hanya bila gerak tidak dikurangi.
-// Foto dan teks bergerak normal (1×); cahaya (0,3×) dan nama (0,6×) tertinggal.
-function setupParallax(hero: HTMLElement, glow: HTMLElement, name: HTMLElement): void {
+/** Tepi kanan tulisan baris kedua nama ("Fakhri Nur"), bukan tepi kotaknya. */
+function tepiNama(name: HTMLElement): number {
+  const range = document.createRange();
+  range.selectNodeContents(name.lastElementChild ?? name);
+  return range.getBoundingClientRect().right;
+}
+
+async function setupScroll(hero: HTMLElement): Promise<void> {
+  const layer = (n: string) => hero.querySelector<HTMLElement>(`[data-layer="${n}"]`);
+  const name = layer('name');
+  const text = layer('text');
+  const frame = hero.querySelector<HTMLElement>('[data-frame]');
+  if (!name || !text || !frame) return;
+
+  // Tunggu animasi pembuka selesai: GSAP membaca posisi awal elemen, dan kalau
+  // dibaca saat masih bergeser, geserannya ikut tersimpan.
+  const pembuka = [name, text].flatMap((el) => el.getAnimations({ subtree: true }));
+  await Promise.all(pembuka.map((a) => a.finished.catch(() => undefined)));
+
+  const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
+  gsap.registerPlugin(ScrollTrigger);
+
   const mm = gsap.matchMedia();
-  mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
-    const drift = (el: HTMLElement, speed: number) =>
-      gsap.to(el, {
-        y: () => hero.offsetHeight * (1 - speed),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: hero,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-          invalidateOnRefresh: true,
-        },
+  mm.add(LEBAR, () => {
+    const H = () => hero.offsetHeight;
+    // Nama turun sampai "Nur" lepas dari balik lengan. Di layar yang namanya
+    // tidak tertutup foto (tablet tegak), geserannya kecil saja.
+    const tertutup = () => tepiNama(name) > frame.getBoundingClientRect().left;
+    const turun = () => H() * (tertutup() ? 0.27 : 0.06);
+    // Tagline dan tombol ikut turun supaya tidak tertimpa nama, sejauh masih
+    // muat di hero.
+    const ruang = () => Math.max(0, H() - (text.offsetTop + text.offsetHeight) - 16);
+    const turunTeks = () => Math.min(turun(), ruang());
+    // Layar pendek: ruangnya kurang, jadi teks memudar sebelum tertimpa.
+    const kurang = () => turun() - turunTeks() > 36;
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: hero,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
+    });
+    // Posisi dan durasi di garis waktu = bagian dari tinggi hero (0 sampai 1).
+    // sine.out: di awal nama hampir diam di layar sementara foto naik, lalu
+    // pelan-pelan ikut tergulung, tanpa sentakan.
+    tl.to(name, { y: turun, duration: 0.42, ease: 'sine.out' }, 0)
+      .to(text, { y: turunTeks, duration: 0.42, ease: 'sine.out' }, 0)
+      .to(text, { opacity: () => (kurang() ? 0 : 1), duration: 0.14, ease: 'none' }, 0.06)
+      // Cahaya di belakang foto sengaja diam, supaya latar tidak berubah saat digulung.
+      .to({}, { duration: 0.58 }, 0.42);
+  });
+}
+
+// Rumbai topi berayun tipis (maksimal 4 derajat) mengikuti kursor. Hanya di
+// perangkat dengan mouse dan lebar ≥ 768px.
+const MAX_SWING = 4;
+
+function setupTassel(hero: HTMLElement): void {
+  const tassel = hero.querySelector<HTMLElement>('[data-tassel]');
+  if (!tassel) return;
+
+  let queued = false;
+  let x = 0;
+  hero.addEventListener(
+    'pointermove',
+    (e) => {
+      x = e.clientX;
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(() => {
+        queued = false;
+        // Kursor di kiri layar: rumbai condong ke kiri, dan sebaliknya.
+        const angle = (0.5 - x / window.innerWidth) * 2 * MAX_SWING;
+        tassel.style.transform = `rotate(${angle.toFixed(2)}deg)`;
       });
-    drift(glow, SPEED.glow);
-    drift(name, SPEED.name);
+    },
+    { passive: true },
+  );
+  hero.addEventListener('pointerleave', () => {
+    tassel.style.transform = '';
   });
 }

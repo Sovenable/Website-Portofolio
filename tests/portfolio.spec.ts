@@ -48,23 +48,23 @@ const FIGMA_PRO_BAGIAN: readonly (readonly [string, string])[] = [
 test.describe('folder dan isi (desktop 1280)', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('judul section "Portofolio"; dua folder: Project (3) dan Sertifikat (4), tanpa Awards', async ({ page }) => {
+  test('judul section "Portofolio"; dua folder: Project (4) dan Sertifikat (4), tanpa Awards', async ({ page }) => {
     await openPortfolio(page);
     await expect(portfolio(page).getByRole('heading', { level: 2, name: 'Portofolio' })).toBeVisible();
     const folders = portfolio(page).locator('[data-folders] button[data-folder]');
     await expect(folders).toHaveCount(2);
     await expect(folder(page, 'projects')).toContainText('Project');
-    await expect(folder(page, 'projects')).toContainText('3');
+    await expect(folder(page, 'projects')).toContainText('4');
     await expect(folder(page, 'certificates')).toContainText('Sertifikat');
     await expect(folder(page, 'certificates')).toContainText('4');
     await expect(portfolio(page)).not.toContainText('Awards');
   });
 
-  test('Projects terbuka sejak awal: 3 kartu terlihat tanpa klik', async ({ page }) => {
+  test('Projects terbuka sejak awal: 4 kartu terlihat tanpa klik', async ({ page }) => {
     await openPortfolio(page);
     await expect(folder(page, 'projects')).toHaveAttribute('aria-pressed', 'true');
     await expect(folder(page, 'certificates')).toHaveAttribute('aria-pressed', 'false');
-    await expect(projectCards(page)).toHaveCount(3);
+    await expect(projectCards(page)).toHaveCount(4);
     for (const kartu of await projectCards(page).all()) await expect(kartu).toBeVisible();
     for (const kartu of await certCards(page).all()) await expect(kartu).toBeHidden();
   });
@@ -112,7 +112,7 @@ test.describe('folder dan isi (desktop 1280)', () => {
 
   test('kartu project: judul, peran, tombol "Lihat detail", dan thumbnail yang ke-load', async ({ page }) => {
     await openPortfolio(page);
-    await expect(projectCards(page).locator('h3')).toHaveText(['Lacak Mart', 'Website KM ITERA', 'ChroniCare+']);
+    await expect(projectCards(page).locator('h3')).toHaveText(['Lacak Mart', 'Website KM ITERA', 'ChroniCare+', 'Situs Belanja Gaming Gear']);
     await expect(projectCards(page).locator('[data-role="role"]')).toHaveText([
       'UI/UX designer (individu)',
       'UI/UX designer (tim)',
@@ -304,7 +304,7 @@ test.describe('gambar di kartu folder Projects', () => {
   test('nama project di kartu tetap di atas gambar (z-index lebih tinggi) dan teksnya benar', async ({ page }) => {
     await openPortfolio(page);
     const peeks = folder(page, 'projects').locator('[data-role="peek"]');
-    await expect(peeks.locator('.folder__peek-title')).toHaveText(['Lacak Mart', 'Website KM ITERA', 'ChroniCare+']);
+    await expect(peeks.locator('.folder__peek-title')).toHaveText(['Lacak Mart', 'Website KM ITERA', 'ChroniCare+', 'Situs Belanja Gaming Gear']);
     for (const peek of await peeks.all()) {
       const z = await peek.evaluate((el) => ({
         judul: Number(getComputedStyle(el.querySelector('.folder__peek-title')!).zIndex),
@@ -365,7 +365,7 @@ test.describe('JS mati', () => {
   test('kartu project dan kartu sertifikat sama-sama tampil, bertumpuk, tanpa tombol folder', async ({ page }) => {
     await page.goto('/');
     await expect(portfolio(page)).toBeAttached();
-    await expect(projectCards(page)).toHaveCount(3);
+    await expect(projectCards(page)).toHaveCount(4);
     await expect(certCards(page)).toHaveCount(4);
     for (const kartu of [...(await projectCards(page).all()), ...(await certCards(page).all())]) {
       await expect(kartu).toBeVisible();

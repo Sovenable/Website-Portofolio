@@ -25,7 +25,12 @@ export function initPortfolio(): void {
   };
 
   for (const folder of folders) {
-    folder.addEventListener('click', () => select(folder.dataset.folder!));
+    folder.addEventListener('click', () => {
+      // Tanda untuk CSS: kartu masuk berurutan hanya setelah pengunjung memilih,
+      // bukan saat halaman dimuat.
+      root.dataset.picked = 'true';
+      select(folder.dataset.folder!);
+    });
   }
 
   const awal = folders.find((folder) => folder.getAttribute('aria-pressed') === 'true')?.dataset.folder;

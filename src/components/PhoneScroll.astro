@@ -1,0 +1,107 @@
+---
+// HP Lacak Mart yang layarnya ikut tergulung saat panggungnya lewat di layar:
+// dari Beranda ke Peta rak. CSS murni (scroll-driven animation), tanpa JavaScript.
+// Tiga lapis: bingkai HP (dengan layar Beranda), isi layar yang bergeser, dan
+// bilah menu "Peta Rak" yang memudar masuk. Browser yang belum mendukung, atau
+// "kurangi gerakan", menampilkan Beranda yang diam.
+// Induk harus punya `view-timeline: --panggung`.
+import { Image } from 'astro:assets';
+import bingkai from '../assets/projects/lacak-mart/hp-bingkai.webp';
+import layar from '../assets/projects/lacak-mart/hp-layar.webp';
+import menuPeta from '../assets/projects/lacak-mart/hp-menu-peta.webp';
+---
+
+<div class="hp" role="img" aria-label="Aplikasi Lacak Mart: layar Beranda, lalu peta rak dengan blok huruf dan warna">
+  <Image class="hp__bingkai" src={bingkai} alt="" loading="lazy" quality={80} />
+  <div class="hp__jendela">
+    <Image class="hp__layar" src={layar} alt="" loading="lazy" quality={80} />
+  </div>
+  <Image class="hp__menu" src={menuPeta} alt="" loading="lazy" quality={80} />
+</div>
+
+<style is:global>
+  .hp {
+    position: relative;
+    width: min(100%, 15rem);
+    aspect-ratio: 478 / 982;
+  }
+
+  .hp__bingkai {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Angka persen: letak area isi layar di dalam gambar bingkai. */
+  .hp__jendela {
+    position: absolute;
+    left: 5.23%;
+    top: 13.24%;
+    width: 89.54%;
+    height: 74.95%;
+    overflow: clip;
+  }
+
+  .hp__layar {
+    display: block;
+    width: 100%;
+    height: 200%;
+    max-width: none;
+  }
+
+  .hp__menu {
+    position: absolute;
+    left: 8.37%;
+    top: 88.39%;
+    width: 83.26%;
+    height: 7.64%;
+    opacity: 0;
+  }
+
+  @media (min-width: 768px) {
+    .hp {
+      width: min(100%, 17rem);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .hp {
+      width: min(100%, 19rem);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hp__layar {
+        animation-name: hp-gulir;
+        animation-duration: auto;
+        animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+        animation-fill-mode: both;
+        animation-timeline: --panggung;
+        animation-range: cover 42% cover 66%;
+        will-change: transform;
+      }
+
+      .hp__menu {
+        animation-name: hp-menu;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --panggung;
+        animation-range: cover 52% cover 56%;
+      }
+    }
+  }
+
+  @keyframes hp-gulir {
+    to {
+      transform: translateY(-50%);
+    }
+  }
+
+  @keyframes hp-menu {
+    to {
+      opacity: 1;
+    }
+  }
+</style>
