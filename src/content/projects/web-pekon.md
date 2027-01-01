@@ -14,7 +14,7 @@ thumbnail: ../../assets/projects/web-pekon/thumb.webp
 ringkasan:
   masalah: Desanya belum punya media informasi resmi di internet. Web pertama yang saya buat juga masih berat di HP dan banyak alamat halamannya yang error.
   peran: Desain dan kode web pertamanya saya kerjakan sendiri. Versi barunya punya tampilan baru, menu aksesibilitas, dan halaman admin.
-  hasil: Web barunya sudah tayang dan isinya bisa diubah tanpa buka kode. Skor Lighthouse beranda di HP dari 75 jadi 91–95. Belum diuji ke warga.
+  hasil: Web barunya sudah tayang dan isinya bisa diubah tanpa buka kode. Skor Lighthouse beranda di HP dari 75 jadi 91–95.
 links:
   - label: Buka web pekon
     url: https://web-pekon-tanjung-jaya.vercel.app
@@ -83,9 +83,3 @@ Informasi dari web lama ikut dipindahkan, dan alamat web yang lama sekarang meng
 | Aksesibilitas halaman kegiatan | 73 | 100 |
 
 Angkanya dari Lighthouse di salinan kode masing-masing, bukan dari web yang tayang. Skor beranda yang baru ditulis sebagai rentang karena naik turun sedikit tiap diukur.
-
-## Yang belum
-
-Web barunya baru tayang 1 Januari 2027. Waktu halaman ini ditulis, pengelolaannya belum diserahkan ke desa.
-
-Menu aksesibilitasnya belum dicoba warga yang sudah berumur, dan belum dites dengan pembaca layar di HP. Saya juga belum punya data berapa orang yang memakai webnya, jadi belum tahu seberapa membantu buat desa.
