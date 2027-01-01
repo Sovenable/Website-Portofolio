@@ -1,6 +1,9 @@
 ---
 title: Website KM ITERA
 summary: Website digitalisasi informasi dan profil Keluarga Mahasiswa ITERA.
+tag:
+  - UI/UX Design
+  - Animasi
 role: UI/UX designer (tim)
 duration: Kabinet Resonara 2025–2026
 tools:

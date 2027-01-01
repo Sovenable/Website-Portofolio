@@ -3,6 +3,9 @@ title: Lacak Mart
 summary: Aplikasi seluler toko bahan makanan lokal untuk cek stok dari rumah dan mencari letak barang di toko.
 problem: Dari wawancara 7 pengguna, keluhan utama adalah stok habis dan sulit menemukan letak barang. Asumsi awal soal belanja online ternyata keliru.
 context: Project kursus Google UX Design.
+tag:
+  - UI/UX Design
+  - UX Research
 role: UI/UX designer (individu)
 duration: 5 Okt – 6 Nov 2026
 tools:

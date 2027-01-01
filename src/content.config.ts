@@ -23,6 +23,8 @@ const projects = defineCollection({
       links: z.array(z.object({ label: z.string(), url: z.url() })).optional(),
       result: z.string().optional(),
       /** Hanya untuk project yang belum selesai, tampil di kartu dan halaman detail. */
+      /** Label kecil di kartu: bagian yang dikerjakan Fakhri. */
+      tag: z.array(z.string()).max(3).default([]),
       status: z.string().optional(),
       /** Ringkasan tiga bagian di layar pertama halaman detail. Bila ada, bagian "Masalah" tidak diulang. */
       ringkasan: z.object({ masalah: z.string(), solusi: z.string(), hasil: z.string() }).optional(),

@@ -3,6 +3,9 @@ title: ChroniCare+
 summary: Aplikasi kesehatan mobile untuk informasi awal penyakit kronis, dengan chatbot, chat dokter, health store, dan artikel.
 problem: Informasi tentang penyakit kronis masih kurang dan sulit diakses, terutama di daerah terpencil. Aplikasi kesehatan yang ada juga belum banyak yang interaktif dan ramah pengguna.
 context: Kelompok 5 orang, mata kuliah Interaksi Manusia dan Komputer (IMK).
+tag:
+  - UI/UX Design
+  - Usability Testing
 role: Ketua kelompok
 duration: Semester 5 (2024)
 tools:

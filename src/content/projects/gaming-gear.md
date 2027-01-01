@@ -2,6 +2,9 @@
 title: Situs Belanja Gaming Gear
 summary: Situs belanja gaming gear untuk HP dan laptop, dengan halaman khusus buat membandingkan spek.
 status: Sedang dikerjakan
+tag:
+  - UI/UX Design
+  - UX Research
 role: UI/UX designer (individu)
 duration: Mulai 4 Desember 2026
 tools:
