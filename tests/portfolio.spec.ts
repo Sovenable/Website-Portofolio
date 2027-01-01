@@ -112,7 +112,7 @@ test.describe('folder dan isi (desktop 1280)', () => {
 
   test('kartu project: judul, peran, tombol "Lihat detail", dan thumbnail yang ke-load', async ({ page }) => {
     await openPortfolio(page);
-    await expect(projectCards(page).locator('h3')).toHaveText(['Lacak Mart', 'Website KM ITERA', 'ChroniCare+', 'Situs Belanja Gaming Gear', 'Web Pekon Tanjung Jaya']);
+    await expect(projectCards(page).locator('h3')).toHaveText(['Lacak Mart', 'Website KM ITERA', 'ChroniCare+', 'Situs Belanja Gaming Gear', 'Web Pekon Tanjung Jaya', 'Strong Fit Gym']);
     await expect(projectCards(page).locator('[data-role="role"]')).toHaveText([
       'UI/UX designer (individu)',
       'UI/UX designer (tim)',
@@ -133,7 +133,7 @@ test.describe('folder dan isi (desktop 1280)', () => {
     await openPortfolio(page);
     const tautan = projectCards(page).locator('a[data-role="detail"]');
     const semua = await tautan.evaluateAll((els) => els.map((el) => el.getAttribute('href')));
-    expect(semua).toEqual(['/projects/lacak-mart/', '/projects/km-itera/', '/projects/chronicare/', '/projects/gaming-gear/', '/projects/web-pekon/']);
+    expect(semua).toEqual(['/projects/lacak-mart/', '/projects/km-itera/', '/projects/chronicare/', '/projects/gaming-gear/', '/projects/web-pekon/', '/projects/strongfit-gym/']);
     for (const href of semua) expect(href).toMatch(/^\/projects\/[a-z0-9-]+\/$/);
   });
 

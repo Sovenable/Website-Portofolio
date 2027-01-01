@@ -143,7 +143,8 @@ Struktur tiap project: judul, 1 kalimat masalah, peran, tools, proses (3–4 poi
 4. Situs Belanja Gaming Gear (sedang dikerjakan, individu, mulai 4 Des 2026): riset 6 orang, persona, wireframe, dan prototype lo-fi HP dan laptop sudah jadi. Berikutnya usability testing, lalu hi-fi. Belum ada tautan publik.
 5. Web Pekon Tanjung Jaya (KKN PPM ITERA kelompok 21, tag Web Development): versi pertama Januari 2025, informasi desa dikumpulkan bertiga, desain dan kode dikerjakan Fakhri sendiri. Versi baru Januari 2027 (Next.js, Supabase, halaman admin). Angka dari audit dan pengukuran Lighthouse di salinan kode. Jangan tampilkan foto warga dan anak-anak. Belum ada uji ke warga atau data pemakaian.
    - Tombol: "Buka web pekon" ke https://web-pekon-tanjung-jaya.vercel.app
-6. (Nanti) Website portofolio ini — bukti desain responsif HP dan desktop. Tulis jujur bahwa desain dari Fakhri dan implementasi kode dibantu AI. Ditambahkan setelah website jadi.
+6. Strong Fit Gym (tugas akhir ITERA 2026, individu, tag Web Development): web admin gym dengan presensi sidik jari (React, Node.js, Firebase). Angka dari laporan tugas akhir. Nilai UEQ-S 6,31 dari 7 selalu ditulis bersama konteksnya: dua admin, mencoba bersama sekitar satu jam. Gambar digambar ulang dari kode tampilannya dengan data karangan; jangan tampilkan data member asli. Nama pemilik dan admin gym tidak disebut. Belum ada tautan.
+7. (Nanti) Website portofolio ini — bukti desain responsif HP dan desktop. Tulis jujur bahwa desain dari Fakhri dan implementasi kode dibantu AI. Ditambahkan setelah website jadi.
 
 ## Sertifikat (folder Certificates, kartu per program)
 Tiap kartu: nama program, penerbit, status/progres, tahun, tombol "Verifikasi" (link verifikasi Coursera).
