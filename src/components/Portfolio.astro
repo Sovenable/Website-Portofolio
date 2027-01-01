@@ -138,8 +138,14 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     scrollbar-color: rgb(255 255 255 / 0.24) transparent;
   }
 
-  /* Mouse: baris bisa ditarik (src/scripts/geser.ts). */
+  /* Mouse: baris bisa ditarik (src/scripts/geser.ts), dan skrip itu yang
+     menghentikannya tepat di awal kartu. Snap bawaan browser dimatikan di sini
+     karena bisa menarik baris balik ke kartu sebelumnya saat fokus berpindah. */
   @media (hover: hover) and (pointer: fine) {
+    .pf__track {
+      scroll-snap-type: none;
+    }
+
     .pf__track[data-bisa-geser],
     .pf__track[data-bisa-geser] a::after {
       cursor: grab;
@@ -150,11 +156,6 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     .pf__track[data-ditarik] a::after {
       cursor: grabbing;
     }
-  }
-
-  .pf__track[data-ditarik],
-  .pf__track[data-bergerak] {
-    scroll-snap-type: none;
   }
 
   .pf__item {

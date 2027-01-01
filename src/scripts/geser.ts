@@ -57,7 +57,6 @@ export function initGeser(track: HTMLElement): void {
   const berhenti = () => {
     window.cancelAnimationFrame(gerak);
     gerak = 0;
-    track.removeAttribute('data-bergerak');
   };
   const menuju = (tujuan: number) => {
     berhenti();
@@ -66,9 +65,6 @@ export function initGeser(track: HTMLElement): void {
       track.scrollLeft = tujuan;
       return;
     }
-    // Scroll-snap dimatikan selama bergerak (Portfolio.astro); tujuannya selalu
-    // tepat di awal kartu, jadi tidak ada loncatan saat snap menyala lagi.
-    track.setAttribute('data-bergerak', '');
     const mulai = performance.now();
     const langkah = (kini: number) => {
       const t = Math.min(1, (kini - mulai) / DURASI);
