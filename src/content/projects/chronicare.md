@@ -28,7 +28,7 @@ Saya ketua kelompok. Tugas saya membagi halaman ke tiap anggota, sedangkan homep
 
 ## Tentang aplikasi
 
-Nama ChroniCare+ gabungan dari chronic dan care. Tanda plus menandai nilai tambahnya: aplikasi tidak cuma memberi informasi, tapi juga menyediakan chatbot, konsultasi dokter, dan edukasi kesehatan.
+Nama ChroniCare+ gabungan dari chronic dan care. Tanda plus menandai nilai tambahnya: di aplikasi ini ada chatbot, konsultasi dokter, dan edukasi kesehatan.
 
 Ada empat fitur utama:
 

@@ -293,9 +293,9 @@ test.describe('navigasi antar project', () => {
   });
 
   test('project terakhir tanpa "berikutnya"', async ({ page }) => {
-    await page.goto('/projects/chronicare/');
+    await page.goto('/projects/web-pekon/');
     await expect(pager(page).locator('[data-role="next"]')).toHaveCount(0);
-    await expect(pager(page).locator('[data-role="prev"]')).toHaveAttribute('href', '/projects/km-itera/');
+    await expect(pager(page).locator('[data-role="prev"]')).toHaveAttribute('href', '/projects/gaming-gear/');
   });
 
   test('klik "Lihat detail" di kartu Portofolio membuka halaman detail', async ({ page }) => {

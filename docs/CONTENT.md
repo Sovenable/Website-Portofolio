@@ -141,7 +141,9 @@ Struktur tiap project: judul, 1 kalimat masalah, peran, tools, proses (3–4 poi
    - Thumbnail: [BELUM]
    - Tombol halaman detail tiap project (1 Jan 2027, urutan = utama dulu): Lacak Mart hi-fi lalu lo-fi; KM ITERA website lalu Figma; ChroniCare+ prototype lalu video promosi.
 4. Situs Belanja Gaming Gear (sedang dikerjakan, individu, mulai 4 Des 2026): riset 6 orang, persona, wireframe, dan prototype lo-fi HP dan laptop sudah jadi. Berikutnya usability testing, lalu hi-fi. Belum ada tautan publik.
-5. (Nanti) Website portofolio ini — bukti desain responsif HP dan desktop. Tulis jujur bahwa desain dari Fakhri dan implementasi kode dibantu AI. Ditambahkan setelah website jadi.
+5. Web Pekon Tanjung Jaya (KKN PPM ITERA kelompok 21, tag Web Development): versi pertama Januari 2025, informasi desa dikumpulkan bertiga, desain dan kode dikerjakan Fakhri sendiri. Versi baru Januari 2027 (Next.js, Supabase, halaman admin). Angka dari audit dan pengukuran Lighthouse di salinan kode. Jangan tampilkan foto warga dan anak-anak. Belum ada uji ke warga atau data pemakaian.
+   - Tombol: "Buka web pekon" ke https://web-pekon-tanjung-jaya.vercel.app
+6. (Nanti) Website portofolio ini — bukti desain responsif HP dan desktop. Tulis jujur bahwa desain dari Fakhri dan implementasi kode dibantu AI. Ditambahkan setelah website jadi.
 
 ## Sertifikat (folder Certificates, kartu per program)
 Tiap kartu: nama program, penerbit, status/progres, tahun, tombol "Verifikasi" (link verifikasi Coursera).

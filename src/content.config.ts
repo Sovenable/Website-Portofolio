@@ -16,7 +16,8 @@ const projects = defineCollection({
       role: z.string(),
       duration: z.string().optional(),
       tools: z.array(z.string()),
-      team: z.enum(['individu', 'tim']),
+      /** Dikosongkan bila pembagian kerjanya lebih pas dijelaskan di isi halaman. */
+      team: z.enum(['individu', 'tim']).optional(),
       order: z.number(),
       /** Belum ada: kartu memakai blok netral. */
       thumbnail: image().optional(),

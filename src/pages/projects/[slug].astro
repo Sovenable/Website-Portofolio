@@ -113,10 +113,14 @@ const utama = links?.[0];
           <dt>Tools</dt>
           <dd>{tools.join(', ')}</dd>
         </div>
-        <div class="case__meta-row">
-          <dt>Pengerjaan</dt>
-          <dd>{team === 'individu' ? 'Individu' : 'Tim'}</dd>
-        </div>
+        {
+          team && (
+            <div class="case__meta-row">
+              <dt>Pengerjaan</dt>
+              <dd>{team === 'individu' ? 'Individu' : 'Tim'}</dd>
+            </div>
+          )
+        }
         {
           context && (
             <div class="case__meta-row case__meta-row--wide">

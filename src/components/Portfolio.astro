@@ -267,9 +267,13 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       gap: 24px;
     }
 
-    /* Empat project dan empat sertifikat: semua terlihat tanpa digeser. */
+    /* Empat kartu: semua terlihat tanpa digeser. Mulai lima kartu, kartu
+       berikutnya mengintip di tepi kanan supaya kelihatan barisnya bisa digeser. */
     .pf__item {
       flex-basis: calc((100% - 72px) / 4);
+    }
+    .pf__track:has(> .pf__item:nth-child(5)) .pf__item {
+      flex-basis: calc((100% - 96px) / 4.25);
     }
   }
 
