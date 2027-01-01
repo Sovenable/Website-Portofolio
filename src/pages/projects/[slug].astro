@@ -22,7 +22,7 @@ const { entry, prev, next } = Astro.props;
 const { title, summary, problem, result, role, duration, tools, team, context, links, thumbnail, ringkasan, asumsi, layarBerjalan, status } = entry.data;
 const { Content } = await render(entry);
 const hasBody = Boolean(entry.body?.trim());
-const hasLinks = Boolean(links && links.length > 0);
+const utama = links?.[0];
 ---
 
 <Base title={`${title} | Muhammad Fakhri Nur`} description={summary}>
@@ -45,7 +45,39 @@ const hasLinks = Boolean(links && links.length > 0);
         <h1 class="case__title">{title}</h1>
         {status && <p class="case__status" data-role="status">{status}</p>}
         <p class="case__summary">{summary}</p>
+        {
+          links && (
+            <ul class="case__links" data-role="links">
+              {links.map((link, i) => (
+                <li>
+                  <a class:list={['btn', i ? 'btn-secondary' : 'btn-primary']} href={link.url} target="_blank" rel="noopener noreferrer">
+                    {link.label}
+                    <span class="sr-only"> (dibuka di tab baru)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
       </div>
+      {
+        ringkasan && (
+          <dl class="case__ringkas" data-role="ringkasan">
+            <div>
+              <dt>Masalah</dt>
+              <dd>{ringkasan.masalah}</dd>
+            </div>
+            <div>
+              <dt>Peran saya</dt>
+              <dd>{ringkasan.peran}</dd>
+            </div>
+            <div>
+              <dt>{status ? 'Sejauh ini' : 'Hasil'}</dt>
+              <dd>{ringkasan.hasil}</dd>
+            </div>
+          </dl>
+        )
+      }
       {
         thumbnail && (
           <Image
@@ -62,25 +94,6 @@ const hasLinks = Boolean(links && links.length > 0);
         )
       }
     </header>
-
-    {
-      ringkasan && (
-        <dl class="case__ringkas" data-role="ringkasan">
-          <div>
-            <dt>Masalah</dt>
-            <dd>{ringkasan.masalah}</dd>
-          </div>
-          <div>
-            <dt>Solusi</dt>
-            <dd>{ringkasan.solusi}</dd>
-          </div>
-          <div>
-            <dt>{status ? 'Sejauh ini' : 'Hasil'}</dt>
-            <dd>{ringkasan.hasil}</dd>
-          </div>
-        </dl>
-      )
-    }
 
     <div class="case__layout">
       <dl class="case__meta" data-role="meta">
@@ -152,24 +165,18 @@ const hasLinks = Boolean(links && links.length > 0);
         }
 
         {
-          hasLinks && (
+          utama && (
             <section class="case__section" aria-labelledby="case-links">
-              <h2 id="case-links">Tautan</h2>
+              <h2 id="case-links">Lihat langsung</h2>
               {layarBerjalan && (
                 <div class="case__panggung">
                   <PhoneScroll />
                 </div>
               )}
-              <ul class="case__links">
-                {links!.map((link) => (
-                  <li>
-                    <a class="btn btn-secondary" href={link.url} target="_blank" rel="noopener noreferrer">
-                      {link.label}
-                      <span class="sr-only"> (dibuka di tab baru)</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <a class="btn btn-primary case__utama" href={utama.url} target="_blank" rel="noopener noreferrer">
+                {utama.label}
+                <span class="sr-only"> (dibuka di tab baru)</span>
+              </a>
             </section>
           )
         }
@@ -236,9 +243,11 @@ const hasLinks = Boolean(links && links.length > 0);
     }
   }
 
+  /* Layar pertama: judul, tombol, dan ringkasan. Di HP gambarnya menyusul di
+     bawah ringkasan, mulai 768px ada di samping judul. */
   .case__head {
     display: grid;
-    gap: 24px;
+    gap: 32px;
     margin-bottom: 40px;
   }
 
@@ -247,6 +256,12 @@ const hasLinks = Boolean(links && links.length > 0);
       grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
       gap: 40px;
       align-items: center;
+    }
+    .case__gambar {
+      grid-area: 1 / 2;
+    }
+    .case__ringkas {
+      grid-column: 1 / -1;
     }
   }
 
@@ -280,7 +295,7 @@ const hasLinks = Boolean(links && links.length > 0);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
-    margin: 0 0 40px;
+    margin: 0;
   }
 
   .case__ringkas div {
@@ -566,8 +581,8 @@ const hasLinks = Boolean(links && links.length > 0);
   .case__links {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
-    margin: 0;
+    gap: 12px;
+    margin: 24px 0 0;
     padding: 0;
     list-style: none;
   }

@@ -13,7 +13,7 @@ order: 1
 thumbnail: ../../assets/projects/lacak-mart/thumb.webp
 ringkasan:
   masalah: Stok sering habis dan letak barang susah ditemukan. Dua hal itu keluhan utama dari wawancara 7 pengguna.
-  solusi: Pengguna mengecek stok dari rumah, lalu mengikuti peta rak sampai ke barangnya di dalam toko.
+  peran: Saya kerjakan sendiri, mulai dari riset pengguna, prototype lo-fi dan hi-fi, sampai dua putaran tes.
   # Angka dari laporan Maze "Usability Testing HI FI" (kiriman Fakhri, 31 Des 2026). Tesnya SEBELUM tombol dipindah (kata Fakhri, 1 Jan 2027), jadi angka ini alasan perubahan, bukan hasilnya.
   hasil: "Di tes Maze, 10 dari 10 peserta berhasil membuat daftar belanja, tapi misclick-nya 58,3%. Setelah itu tombol Daftar Belanja saya naikkan menjauhi bilah menu. Posisi barunya belum saya tes lagi."
 asumsi:
@@ -21,17 +21,15 @@ asumsi:
   ternyata: Mereka justru senang datang langsung ke toko.
 layarBerjalan: true
 links:
-  - label: Buka prototype lo-fi
-    url: "https://www.figma.com/proto/0sbfpcoMPDdAqcQl3FTT1b/Portofolio-Project-1?node-id=66-2&p=f&t=3DyBmhBhg9FD7AZu-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=66%3A2"
   - label: Buka prototype hi-fi
     url: "https://www.figma.com/proto/0sbfpcoMPDdAqcQl3FTT1b/Portofolio-Project-1?node-id=232-129&p=f&t=Z5UGwTGOmjBTEa9r-1&scaling=min-zoom&content-scaling=fixed&page-id=228%3A56&starting-point-node-id=232%3A129"
+  - label: Buka prototype lo-fi
+    url: "https://www.figma.com/proto/0sbfpcoMPDdAqcQl3FTT1b/Portofolio-Project-1?node-id=66-2&p=f&t=3DyBmhBhg9FD7AZu-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=66%3A2"
 ---
 
-## Peran dan tujuan
+## Tujuan
 
-Saya mengerjakan Lacak Mart sendirian, dari riset pengguna sampai mockup. Wireframe, prototype, dan usability testing juga saya pegang.
-
-Tujuannya dua. Aplikasi bisa mengecek stok secara real-time, dan di dalam toko ada peta rak yang menuntun pengguna ke barangnya.
+Ada dua. Aplikasi bisa mengecek stok secara real-time, dan di dalam toko ada peta rak yang menuntun pengguna ke barangnya.
 
 ## Memahami pengguna
 

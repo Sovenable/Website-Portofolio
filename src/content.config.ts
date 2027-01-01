@@ -20,14 +20,15 @@ const projects = defineCollection({
       order: z.number(),
       /** Belum ada: kartu memakai blok netral. */
       thumbnail: image().optional(),
+      /** Tampil sebagai tombol di bawah judul. Yang pertama jadi tombol utama dan diulang di akhir halaman. */
       links: z.array(z.object({ label: z.string(), url: z.url() })).optional(),
       result: z.string().optional(),
-      /** Hanya untuk project yang belum selesai, tampil di kartu dan halaman detail. */
       /** Satu label kecil di kartu: bidang yang dikerjakan Fakhri. */
       tag: z.string().optional(),
+      /** Hanya untuk project yang belum selesai, tampil di kartu dan halaman detail. */
       status: z.string().optional(),
       /** Ringkasan tiga bagian di layar pertama halaman detail. Bila ada, bagian "Masalah" tidak diulang. */
-      ringkasan: z.object({ masalah: z.string(), solusi: z.string(), hasil: z.string() }).optional(),
+      ringkasan: z.object({ masalah: z.string(), peran: z.string(), hasil: z.string() }).optional(),
       /** Lacak Mart saja: HP yang layarnya bergulir di atas tautan prototype. */
       layarBerjalan: z.boolean().optional(),
       /** Asumsi awal yang terbantah riset, ditaruh paling depan di isi halaman. */

@@ -13,7 +13,7 @@ order: 4
 thumbnail: ../../assets/projects/gaming-gear/thumb.webp
 ringkasan:
   masalah: Spek dan harga gear di marketplace mirip-mirip, barangnya tidak bisa dicoba dulu, dan ulasannya belum tentu bisa dipercaya.
-  solusi: Halaman Bandingin yang menaruh spek berdampingan, ulasan yang jelas siapa pemakainya, dan status pesanan yang gampang dicek.
+  peran: Saya kerjakan sendiri. Fokusnya halaman Bandingin yang menaruh spek berdampingan, ulasan yang jelas siapa pemakainya, dan pelacakan pesanan.
   hasil: Riset, wireframe, dan prototype lo-fi untuk HP dan laptop sudah jadi. Berikutnya usability testing, lalu desain hi-fi.
 ---
 

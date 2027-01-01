@@ -9,12 +9,16 @@ tools:
 team: tim
 order: 2
 thumbnail: ../../assets/projects/km-itera/thumb.webp
+ringkasan:
+  masalah: KM ITERA butuh website untuk mengenalkan diri ke mahasiswa ITERA dan masyarakat umum.
+  peran: Di dalam tim, saya mendesain landing page, halaman About Kabinet, dan animasi masuknya.
+  hasil: Desainnya dipakai satu periode kabinet. Tanggapan pengurus baik, tapi tidak diukur secara resmi.
 result: "Desainnya dipakai sebagai website KM ITERA selama satu periode kabinet (Resonara 2025–2026). Tanggapan dari pengurus baik, tapi tidak diukur secara resmi. Setelah pergantian kabinet, website yang sekarang memuat identitas Kabinet Garwasakha 2026 dan sedikit diperbarui, dengan dasar desain yang tetap dari kabinet saya."
 links:
-  - label: Buka prototype Figma
-    url: "https://www.figma.com/proto/4ItlALkSFBFz34kDNAvB9E/KM-ITERA?node-id=39-3&t=xc4bGC3D72ox6hs7-1&scaling=min-zoom&content-scaling=fixed&page-id=39%3A2&starting-point-node-id=39%3A146"
   - label: Buka website
     url: https://km-itera.com
+  - label: Buka prototype Figma
+    url: "https://www.figma.com/proto/4ItlALkSFBFz34kDNAvB9E/KM-ITERA?node-id=39-3&t=xc4bGC3D72ox6hs7-1&scaling=min-zoom&content-scaling=fixed&page-id=39%3A2&starting-point-node-id=39%3A146"
 ---
 
 ## Tujuan dan pengguna
