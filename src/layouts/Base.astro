@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
+import fontJudul from '@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2?url';
+import fontIsi from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -23,6 +25,8 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#131a2f" />
+    <link rel="preload" href={fontJudul} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontIsi} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={title} />
@@ -37,12 +41,61 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
       document.documentElement.classList.add('js');
+      // Transisi kartu project ke halaman detail dan sebaliknya: hanya gambar
+      // project yang dibuka yang diberi nama, dan hanya kalau terlihat di layar.
+      // Selain itu, halaman cukup memudar.
+      (function () {
+        function slug(url) {
+          var m = url && /^\/projects\/([^/]+)/.exec(new URL(url).pathname);
+          return m ? m[1] : '';
+        }
+        function tandai(dari, ke, vt) {
+          var a = slug(dari), b = slug(ke);
+          if (!a === !b) return null; // bukan beranda <-> detail
+          var el = document.querySelector('[data-gambar="' + (a || b) + '"]');
+          if (!el) return null;
+          // Halaman dimuat ulang saat kembali: geseran daftar kartu dipulihkan dulu.
+          var daftar = el.closest('[data-track]');
+          if (daftar && vt.kembali && !daftar.scrollLeft) daftar.scrollLeft = Number(sessionStorage.getItem('geser') || 0);
+          if (daftar && !vt.kembali) sessionStorage.setItem('geser', String(daftar.scrollLeft));
+          var r = el.getBoundingClientRect();
+          if (r.width === 0 || r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) return null;
+          el.style.viewTransitionName = 'gambar';
+          vt.finished.finally(function () { el.style.viewTransitionName = ''; });
+          return el;
+        }
+        window.addEventListener('pageswap', function (e) {
+          if (e.viewTransition && e.activation) tandai(location.href, e.activation.entry && e.activation.entry.url, e.viewTransition);
+        });
+        window.addEventListener('pagereveal', function (e) {
+          if (!e.viewTransition) return;
+          // Semua isi langsung tampil, supaya gambar tujuan tidak transparan.
+          document.documentElement.setAttribute('data-reveal-off', '');
+          var akt = window.navigation && window.navigation.activation;
+          if (!akt || !akt.from) return;
+          e.viewTransition.kembali = true;
+          tandai(akt.from.url, location.href, e.viewTransition);
+        });
+      })();
+      // "Kembali ke Portofolio": kalau pengunjung memang datang dari beranda,
+      // mundur di riwayat, jadi beranda muncul di posisi scroll tadi.
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('[data-role="back"]');
+        if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var nav = window.navigation;
+        var lalu = nav && nav.currentEntry && nav.entries()[nav.currentEntry.index - 1];
+        if (lalu && lalu.url && new URL(lalu.url).pathname === '/') {
+          e.preventDefault();
+          history.back();
+        }
+      });
       // Pengaman: kalau skrip reveal tidak pernah jalan, konten tidak dibiarkan tersembunyi.
       window.setTimeout(function () {
         var root = document.documentElement;
         if (!root.dataset.revealInit) root.setAttribute('data-reveal-off', '');
       }, 4000);
     </script>
+    <script is:inline type="speculationrules" set:html={JSON.stringify({ prerender: [{ where: { href_matches: '/projects/*' }, eagerness: 'moderate' }] })} />
   </head>
   <body>
     <a class="skip-link" href="#main">Lewati ke konten</a>

@@ -7,14 +7,14 @@ type Proyek = {
   peran: string;
   pengerjaan: 'Individu' | 'Tim';
   tools: string[];
-  masalah: boolean;
   hasil: boolean;
+  tombol: string[];
 };
 
 const PROYEK: Proyek[] = [
-  { slug: 'lacak-mart', judul: 'Lacak Mart', peran: 'UI/UX designer (individu)', pengerjaan: 'Individu', tools: ['Figma'], masalah: true, hasil: false },
-  { slug: 'km-itera', judul: 'Website KM ITERA', peran: 'UI/UX designer (tim)', pengerjaan: 'Tim', tools: ['Figma'], masalah: false, hasil: true },
-  { slug: 'chronicare', judul: 'ChroniCare+', peran: 'Ketua kelompok', pengerjaan: 'Tim', tools: ['Figma', 'Maze'], masalah: true, hasil: true },
+  { slug: 'lacak-mart', judul: 'Lacak Mart', peran: 'UI/UX designer (individu)', pengerjaan: 'Individu', tools: ['Figma'], hasil: false, tombol: ['Buka prototype hi-fi', 'Buka prototype lo-fi'] },
+  { slug: 'km-itera', judul: 'Website KM ITERA', peran: 'UI/UX designer (tim)', pengerjaan: 'Tim', tools: ['Figma'], hasil: true, tombol: ['Buka website', 'Buka prototype Figma'] },
+  { slug: 'chronicare', judul: 'ChroniCare+', peran: 'Ketua kelompok', pengerjaan: 'Tim', tools: ['Figma', 'Maze'], hasil: false, tombol: ['Buka prototype Figma', 'Tonton video promosi'] },
 ];
 
 const main = (page: Page) => page.locator('main');
@@ -41,9 +41,19 @@ for (const p of PROYEK) {
       await expect(meta(page, 'Durasi')).not.toBeEmpty();
     });
 
-    test('bagian tanpa data tidak dirender (Masalah dan Hasil hanya bila ada isinya)', async ({ page }) => {
+    test('tombol tautan dan ringkasan ada di kepala halaman, satu tombol utama, diulang sekali di akhir', async ({ page }) => {
       await page.goto(`/projects/${p.slug}/`);
-      await expect(main(page).getByRole('heading', { level: 2, name: 'Masalah', exact: true })).toHaveCount(p.masalah ? 1 : 0);
+      const tombol = page.locator('[data-role="links"] a');
+      await expect(tombol).toHaveCount(p.tombol.length);
+      for (const [i, label] of p.tombol.entries()) await expect(tombol.nth(i)).toContainText(label);
+      await expect(page.locator('[data-role="links"] .btn-primary')).toHaveCount(1);
+      await expect(page.locator('.case__utama')).toHaveAttribute('href', (await tombol.first().getAttribute('href'))!);
+      await expect(page.locator('[data-role="ringkasan"] dt')).toHaveText(['Masalah', 'Peran saya', 'Hasil']);
+    });
+
+    test('bagian Hasil hanya dirender bila ada isinya, dan Masalah tidak diulang di luar ringkasan', async ({ page }) => {
+      await page.goto(`/projects/${p.slug}/`);
+      await expect(main(page).getByRole('heading', { level: 2, name: 'Masalah', exact: true })).toHaveCount(0);
       await expect(main(page).getByRole('heading', { level: 2, name: 'Hasil', exact: true })).toHaveCount(p.hasil ? 1 : 0);
     });
 
@@ -107,7 +117,7 @@ test.describe('isi per project', () => {
   test('Lacak Mart menampilkan link lo-fi dan hi-fi', async ({ page }) => {
     await page.goto('/projects/lacak-mart/');
     const lofi = main(page).getByRole('link', { name: /lo-fi/i });
-    const hifi = main(page).getByRole('link', { name: /hi-fi/i });
+    const hifi = main(page).getByRole('link', { name: /hi-fi/i }).first();
     await expect(lofi).toHaveAttribute('href', /^https:\/\/www\.figma\.com\/proto\/0sbfpcoMPDdAqcQl3FTT1b\/.*node-id=66-2/);
     await expect(hifi).toHaveAttribute('href', /^https:\/\/www\.figma\.com\/proto\/0sbfpcoMPDdAqcQl3FTT1b\/.*node-id=232-129/);
     await expect(lofi).toHaveAttribute('rel', 'noopener noreferrer');
@@ -117,15 +127,15 @@ test.describe('isi per project', () => {
   test('Lacak Mart menjelaskan tiap tahap proses secara rinci, urut dari riset sampai pelajaran', async ({ page }) => {
     await page.goto('/projects/lacak-mart/');
     await expect(main(page).locator('h2')).toHaveText([
-      'Masalah',
-      'Peran dan tujuan',
+      'Asumsi awal saya keliru',
+      'Tujuan',
       'Memahami pengguna',
       'Persona dan problem statement',
       'Sketsa, wireframe, dan prototype lo-fi',
       'Usability testing',
       'Perbaikan dan prototype hi-fi',
       'Yang saya pelajari',
-      'Tautan',
+      'Lihat langsung',
     ]);
     await expect(main(page).getByRole('heading', { level: 3, name: /Sari/ })).toBeVisible();
     await expect(main(page).getByRole('heading', { level: 3, name: /Rina/ })).toBeVisible();
@@ -158,7 +168,7 @@ test.describe('isi per project', () => {
       'Animasi masuk',
       'Kerja tim dan feedback',
       'Hasil',
-      'Tautan',
+      'Lihat langsung',
     ]);
     const isi = page.locator('.case__prose');
     await expect(isi).toContainText('Landing Page');
@@ -168,7 +178,7 @@ test.describe('isi per project', () => {
     await expect(isi).toContainText('delapan titik');
     await expect(isi).toContainText('rapat');
     await expect(main(page)).toContainText('Kabinet Garwasakha');
-    await expect(main(page).getByRole('link', { name: /website/i })).toHaveAttribute('href', 'https://km-itera.com');
+    await expect(main(page).getByRole('link', { name: /website/i }).first()).toHaveAttribute('href', 'https://km-itera.com');
     const proto = main(page).getByRole('link', { name: /prototype/i });
     await expect(proto).toHaveCount(1);
     await expect(proto).toHaveAttribute('href', /^https:\/\/www\.figma\.com\/proto\/4ItlALkSFBFz34kDNAvB9E\//);
@@ -178,14 +188,12 @@ test.describe('isi per project', () => {
   test('ChroniCare+ memuat hasil usability test per skenario sesuai laporan akhir', async ({ page }) => {
     await page.goto('/projects/chronicare/');
     await expect(main(page).locator('h2')).toHaveText([
-      'Masalah',
       'Peran saya',
       'Tentang aplikasi',
       'Pendekatan dan persona',
       'Prototype',
       'Usability testing',
-      'Hasil',
-      'Tautan',
+      'Lihat langsung',
     ]);
     const isi = page.locator('.case__prose');
     for (const angka of ['5,7 detik', '18,5%', '23,1 detik', '31,9%', '19,2 detik', '23,2%', '36,4 detik', '37,7%', '90,9%']) {
@@ -215,8 +223,7 @@ test.describe('isi per project', () => {
 
   test('ChroniCare+ menaut ke prototype Figma dengan rel="noopener noreferrer"', async ({ page }) => {
     await page.goto('/projects/chronicare/');
-    const figma = main(page).getByRole('link', { name: /figma/i });
-    await expect(figma).toHaveCount(1);
+    const figma = main(page).getByRole('link', { name: /figma/i }).first();
     await expect(figma).toHaveAttribute('href', /^https:\/\/www\.figma\.com\/design\/29V5EksJoLFoOoU8xg5Npm\//);
     await expect(figma).toHaveAttribute('rel', 'noopener noreferrer');
   });
@@ -286,9 +293,9 @@ test.describe('navigasi antar project', () => {
   });
 
   test('project terakhir tanpa "berikutnya"', async ({ page }) => {
-    await page.goto('/projects/chronicare/');
+    await page.goto('/projects/strongfit-gym/');
     await expect(pager(page).locator('[data-role="next"]')).toHaveCount(0);
-    await expect(pager(page).locator('[data-role="prev"]')).toHaveAttribute('href', '/projects/km-itera/');
+    await expect(pager(page).locator('[data-role="prev"]')).toHaveAttribute('href', '/projects/web-pekon/');
   });
 
   test('klik "Lihat detail" di kartu Portofolio membuka halaman detail', async ({ page }) => {

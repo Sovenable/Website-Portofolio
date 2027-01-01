@@ -7,6 +7,8 @@ const links = [
   { label: 'Portofolio', href: '#portfolio' },
   { label: 'Kontak', href: '#contact' },
 ];
+// Halaman detail adalah bagian dari Portofolio. Di beranda, nav.ts yang mengatur.
+const aktif = Astro.url.pathname.startsWith('/projects/') ? '#portfolio' : '';
 ---
 
 <header class="site-header">
@@ -27,7 +29,7 @@ const links = [
         {
           links.map((link) => (
             <li>
-              <a class="nav-link" href={`${prefix}${link.href}`}>
+              <a class="nav-link" href={`${prefix}${link.href}`} aria-current={link.href === aktif ? 'true' : undefined}>
                 {link.label}
               </a>
             </li>
@@ -52,6 +54,7 @@ const links = [
     inset: 0 0 auto 0;
     z-index: 50;
     pointer-events: none;
+    view-transition-name: menu;
   }
 
   .nav {

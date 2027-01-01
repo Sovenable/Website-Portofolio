@@ -4,6 +4,7 @@ import { certificates } from '../data/certificates';
 import FolderCard from './FolderCard.astro';
 import ProjectCard from './ProjectCard.astro';
 import CertCard from './CertCard.astro';
+import PanahGeser from './PanahGeser.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -28,6 +29,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           ))
         }
       </ul>
+      <PanahGeser isi="project" />
     </div>
 
     <div class="pf__panel" id="panel-certificates" data-panel="certificates" data-active="false" role="group" aria-labelledby="folder-certificates">
@@ -41,13 +43,16 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           ))
         }
       </ul>
+      <PanahGeser isi="sertifikat" />
     </div>
   </div>
 </section>
 
 <script>
   import { initPortfolio } from '../scripts/portfolio';
+  import { initGeser } from '../scripts/geser';
   initPortfolio();
+  document.querySelectorAll<HTMLElement>('#portfolio [data-track]').forEach(initGeser);
 </script>
 
 <style is:global>
@@ -133,6 +138,26 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     scrollbar-color: rgb(255 255 255 / 0.24) transparent;
   }
 
+  /* Mouse: baris bisa ditarik (src/scripts/geser.ts), dan skrip itu yang
+     menghentikannya tepat di awal kartu. Snap bawaan browser dimatikan di sini
+     karena bisa menarik baris balik ke kartu sebelumnya saat fokus berpindah. */
+  @media (hover: hover) and (pointer: fine) {
+    .pf__track {
+      scroll-snap-type: none;
+    }
+
+    .pf__track[data-bisa-geser],
+    .pf__track[data-bisa-geser] a::after {
+      cursor: grab;
+      user-select: none;
+    }
+
+    .pf__track[data-ditarik],
+    .pf__track[data-ditarik] a::after {
+      cursor: grabbing;
+    }
+  }
+
   .pf__item {
     flex: 0 0 min(82%, 20rem);
     scroll-snap-align: start;
@@ -148,6 +173,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     border: 1px solid var(--color-line);
     border-radius: 16px;
     background: var(--color-card);
+    transition: border-color var(--dur-150) var(--ease-out);
   }
 
   .pf-card:has(a:focus-visible) {
@@ -241,12 +267,46 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       gap: 24px;
     }
 
-    .pf__track--projects .pf__item {
-      flex-basis: calc((100% - 48px) / 3);
+    /* Empat kartu: semua terlihat tanpa digeser. Mulai lima kartu, kartu
+       berikutnya mengintip di tepi kanan supaya kelihatan barisnya bisa digeser. */
+    .pf__item {
+      flex-basis: calc((100% - 72px) / 4);
+    }
+    .pf__track:has(> .pf__item:nth-child(5)) .pf__item {
+      flex-basis: calc((100% - 96px) / 4.25);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Setelah folder dipilih, kartunya masuk satu per satu dari kiri. */
+    .pf[data-picked='true'] .pf__panel[data-active='true'] .pf__item {
+      animation: pf-masuk 320ms var(--ease-kipas) backwards;
+    }
+    .pf[data-picked='true'] .pf__panel[data-active='true'] .pf__item:nth-child(2) {
+      animation-delay: 50ms;
+    }
+    .pf[data-picked='true'] .pf__panel[data-active='true'] .pf__item:nth-child(3) {
+      animation-delay: 100ms;
+    }
+    .pf[data-picked='true'] .pf__panel[data-active='true'] .pf__item:nth-child(4) {
+      animation-delay: 150ms;
     }
 
-    .pf__track--certs .pf__item {
-      flex-basis: calc((100% - 72px) / 4);
+    /* Ketukan pada kartu project terasa sebelum halaman berpindah. */
+    .pf-card[data-card='project'] {
+      transition:
+        border-color var(--dur-150) var(--ease-out),
+        scale var(--dur-150) var(--ease-out);
+    }
+    .pf__track:not([data-ditarik]) .pf-card[data-card='project']:active {
+      scale: 0.985;
+    }
+  }
+
+  @keyframes pf-masuk {
+    from {
+      opacity: 0;
+      translate: 0 14px;
     }
   }
 

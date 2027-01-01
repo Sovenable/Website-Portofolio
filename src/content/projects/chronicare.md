@@ -1,8 +1,8 @@
 ---
 title: ChroniCare+
 summary: Aplikasi kesehatan mobile untuk informasi awal penyakit kronis, dengan chatbot, chat dokter, health store, dan artikel.
-problem: Informasi tentang penyakit kronis masih kurang dan sulit diakses, terutama di daerah terpencil. Aplikasi kesehatan yang ada juga belum banyak yang interaktif dan ramah pengguna.
 context: Kelompok 5 orang, mata kuliah Interaksi Manusia dan Komputer (IMK).
+tag: UI/UX Design
 role: Ketua kelompok
 duration: Semester 5 (2024)
 tools:
@@ -11,7 +11,10 @@ tools:
 team: tim
 order: 3
 thumbnail: ../../assets/projects/chronicare/thumb.webp
-result: "Tiga dari empat skenario selesai 100%, chatbot 90,9%. Misclick masih tinggi, terutama di chatbot (37,7%) dan health store (31,9%)."
+ringkasan:
+  masalah: Informasi penyakit kronis sulit diakses, terutama di daerah terpencil. Aplikasi kesehatan yang ada juga belum banyak yang interaktif.
+  peran: Ketua kelompok 5 orang. Homepage, profil, persona, dan usability testing saya yang kerjakan.
+  hasil: Tiga dari empat skenario tes selesai 100%, chatbot 90,9%. Misclick-nya masih tinggi dan prototype belum direvisi.
 links:
   - label: Buka prototype Figma
     url: https://www.figma.com/design/29V5EksJoLFoOoU8xg5Npm/ChroniCare%2B?node-id=650-2550
@@ -21,13 +24,11 @@ links:
 
 ## Peran saya
 
-Saya ketua kelompok. Tugas saya membagi halaman ke tiap anggota. Halaman yang saya kerjakan sendiri adalah homepage dan profil.
-
-Di luar itu, saya menyusun persona dan menjalankan usability testing. Kalau ada anggota yang kesulitan mendesain halamannya, saya bantu.
+Saya ketua kelompok. Tugas saya membagi halaman ke tiap anggota, sedangkan homepage dan profil saya kerjakan sendiri. Saya juga menyusun persona dan menjalankan usability testing. Kalau ada anggota yang kesulitan mendesain halamannya, saya bantu.
 
 ## Tentang aplikasi
 
-Nama ChroniCare+ gabungan dari chronic dan care. Tanda plus menandai nilai tambahnya: aplikasi tidak cuma memberi informasi, tapi juga menyediakan chatbot, konsultasi dokter, dan edukasi kesehatan.
+Nama ChroniCare+ gabungan dari chronic dan care. Tanda plus menandai nilai tambahnya: di aplikasi ini ada chatbot, konsultasi dokter, dan edukasi kesehatan.
 
 Ada empat fitur utama:
 
@@ -62,12 +63,14 @@ Prototype di Figma mencakup halaman login (daftar lewat akun Google atau Faceboo
 
 ## Usability testing
 
-Tes dijalankan di Maze, tanpa pendampingan langsung, dengan 11 partisipan. Mereka menyelesaikan tugas sederhana di prototype dan mengisi survei sesudahnya. Ada empat skenario:
+Tes dijalankan di Maze, tanpa pendampingan langsung, dengan 11 partisipan. Mereka menyelesaikan tugas sederhana di prototype dan mengisi survei sesudahnya.
 
-- Membaca artikel kesehatan: berhasil 100%, rata-rata 5,7 detik, misclick 18,5%.
-- Membeli produk di health store: berhasil 100%, rata-rata 23,1 detik, misclick 31,9%.
-- Chat dengan dokter: berhasil 100%, rata-rata 19,2 detik, misclick 23,2%.
-- Memakai chatbot: berhasil 90,9%, rata-rata 36,4 detik, misclick 37,7%.
+| Skenario | Berhasil | Misclick | Rata-rata waktu |
+| --- | --- | --- | --- |
+| Membaca artikel | 100% | 18,5% | 5,7 detik |
+| Belanja di health store | 100% | 31,9% | 23,1 detik |
+| Chat dengan dokter | 100% | 23,2% | 19,2 detik |
+| Memakai chatbot | 90,9% | 37,7% | 36,4 detik |
 
 Misclick tertinggi ada di health store dan chatbot. Alur di dua fitur itu terdiri dari banyak tahap, dan itu yang menyulitkan sebagian pengguna.
 
