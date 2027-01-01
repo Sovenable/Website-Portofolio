@@ -25,8 +25,8 @@ const { title, summary, role, thumbnail, status, tag } = entry.data;
     <p class="pf-card__text">{summary}</p>
     <p class="pf-card__meta" data-role="role">{role}</p>
     <ul class="pf-card__tags" data-role="tags">
+      {tag && <li class="pf-card__tag">{tag}</li>}
       {status && <li class="pf-card__status" data-role="status">{status}</li>}
-      {tag.map((t) => <li class="pf-card__tag">{t}</li>)}
     </ul>
     <a class="pf-card__btn" data-role="detail" href={`/projects/${entry.id}/`} aria-label={`Lihat detail ${title}`}>
       Lihat detail
