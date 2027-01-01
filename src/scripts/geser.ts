@@ -108,12 +108,11 @@ export function initGeser(track: HTMLElement): void {
     if (!tarik.jalan) {
       if (Math.abs(dx) < AMBANG) return;
       tarik.jalan = true;
-      tarik.x = e.clientX; // mulai dari sini, supaya kartu tidak meloncat sejauh ambang
+      tarik.x += Math.sign(dx) * AMBANG; // ambang tidak ikut dihitung, supaya kartu tidak meloncat
       track.setPointerCapture(e.pointerId);
       track.setAttribute('data-ditarik', '');
-      return;
     }
-    track.scrollLeft = tarik.scroll - dx;
+    track.scrollLeft = tarik.scroll - (e.clientX - tarik.x);
     tarik.jejak.push({ x: e.clientX, t: e.timeStamp });
     while (tarik.jejak.length > 2 && e.timeStamp - tarik.jejak[0].t > 100) tarik.jejak.shift();
   });
