@@ -1,0 +1,75 @@
+---
+// Tombol panah untuk baris kartu. Hanya tampil untuk mouse dan keyboard di layar
+// ≥ 768px, dan hanya kalau masih ada kartu di luar layar. Kerjanya di
+// src/scripts/geser.ts.
+interface Props {
+  isi: string;
+}
+
+const { isi } = Astro.props;
+const arah = [
+  { nama: 'kiri', label: `Geser ${isi} ke kiri`, d: 'M19 12H5m6-6-6 6 6 6' },
+  { nama: 'kanan', label: `Geser ${isi} ke kanan`, d: 'M5 12h14m-6-6 6 6-6 6' },
+];
+---
+
+<div class="pf__panah">
+  {
+    arah.map((a) => (
+      <button type="button" data-panah={a.nama} aria-label={a.label} aria-disabled="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+          <path d={a.d} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    ))
+  }
+</div>
+
+<style>
+  .pf__panah {
+    display: none;
+  }
+
+  @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+    :global(.pf__track[data-bisa-geser]) + .pf__panah {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid var(--color-text);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-150) var(--ease-out),
+      opacity var(--dur-150) var(--ease-out),
+      scale var(--dur-150) var(--ease-out);
+  }
+
+  button:hover {
+    background: var(--color-card);
+  }
+
+  button[aria-disabled='true'] {
+    border-color: var(--color-line);
+    background: transparent;
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    button:not([aria-disabled='true']):active {
+      scale: 0.94;
+    }
+  }
+</style>

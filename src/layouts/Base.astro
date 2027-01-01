@@ -54,8 +54,12 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
           if (!a === !b) return null; // bukan beranda <-> detail
           var el = document.querySelector('[data-gambar="' + (a || b) + '"]');
           if (!el) return null;
+          // Halaman dimuat ulang saat kembali: geseran daftar kartu dipulihkan dulu.
+          var daftar = el.closest('[data-track]');
+          if (daftar && vt.kembali && !daftar.scrollLeft) daftar.scrollLeft = Number(sessionStorage.getItem('geser') || 0);
+          if (daftar && !vt.kembali) sessionStorage.setItem('geser', String(daftar.scrollLeft));
           var r = el.getBoundingClientRect();
-          if (r.width === 0 || r.bottom < 0 || r.top > window.innerHeight) return null;
+          if (r.width === 0 || r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) return null;
           el.style.viewTransitionName = 'gambar';
           vt.finished.finally(function () { el.style.viewTransitionName = ''; });
           return el;
@@ -68,7 +72,9 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
           // Semua isi langsung tampil, supaya gambar tujuan tidak transparan.
           document.documentElement.setAttribute('data-reveal-off', '');
           var akt = window.navigation && window.navigation.activation;
-          if (akt && akt.from) tandai(akt.from.url, location.href, e.viewTransition);
+          if (!akt || !akt.from) return;
+          e.viewTransition.kembali = true;
+          tandai(akt.from.url, location.href, e.viewTransition);
         });
       })();
       // "Kembali ke Portofolio": kalau pengunjung memang datang dari beranda,

@@ -4,6 +4,7 @@ import { certificates } from '../data/certificates';
 import FolderCard from './FolderCard.astro';
 import ProjectCard from './ProjectCard.astro';
 import CertCard from './CertCard.astro';
+import PanahGeser from './PanahGeser.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -28,6 +29,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           ))
         }
       </ul>
+      <PanahGeser isi="project" />
     </div>
 
     <div class="pf__panel" id="panel-certificates" data-panel="certificates" data-active="false" role="group" aria-labelledby="folder-certificates">
@@ -41,13 +43,16 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           ))
         }
       </ul>
+      <PanahGeser isi="sertifikat" />
     </div>
   </div>
 </section>
 
 <script>
   import { initPortfolio } from '../scripts/portfolio';
+  import { initGeser } from '../scripts/geser';
   initPortfolio();
+  document.querySelectorAll<HTMLElement>('#portfolio [data-track]').forEach(initGeser);
 </script>
 
 <style is:global>
@@ -131,6 +136,25 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     scroll-snap-type: x mandatory;
     scrollbar-width: thin;
     scrollbar-color: rgb(255 255 255 / 0.24) transparent;
+  }
+
+  /* Mouse: baris bisa ditarik (src/scripts/geser.ts). */
+  @media (hover: hover) and (pointer: fine) {
+    .pf__track[data-bisa-geser],
+    .pf__track[data-bisa-geser] a::after {
+      cursor: grab;
+      user-select: none;
+    }
+
+    .pf__track[data-ditarik],
+    .pf__track[data-ditarik] a::after {
+      cursor: grabbing;
+    }
+  }
+
+  .pf__track[data-ditarik],
+  .pf__track[data-bergerak] {
+    scroll-snap-type: none;
   }
 
   .pf__item {
@@ -269,7 +293,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
         border-color var(--dur-150) var(--ease-out),
         scale var(--dur-150) var(--ease-out);
     }
-    .pf-card[data-card='project']:active {
+    .pf__track:not([data-ditarik]) .pf-card[data-card='project']:active {
       scale: 0.985;
     }
   }
